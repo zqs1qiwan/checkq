@@ -83,7 +83,7 @@
   function loadIndex() {
     if (entries) return Promise.resolve(entries);
     if (!window.fetch) return Promise.reject(new Error('fetch unavailable'));
-    return fetch(base + 'search-index.json', { cache: 'no-cache' })
+    return fetch(root.getAttribute('data-search') || (base + 'search-index.json'), { cache: 'no-cache' })
       .then(function (r) { return r.json(); })
       .then(function (data) { entries = data; return data; });
   }
@@ -232,8 +232,8 @@
     })(blocks[b]);
   }
 
-  /* ---------- 本页目录滚动高亮 ---------- */
-  var tocLinks = doc.querySelectorAll('.toc-nav a');
+  /* ---------- 左侧三级菜单滚动高亮 ---------- */
+  var tocLinks = doc.querySelectorAll('.sidenav-subitem');
   if (tocLinks.length) {
     var targets = [];
     var seen = {};
@@ -245,6 +245,7 @@
       seen[id] = true;
       var el = doc.getElementById(id);
       if (el) targets.push(el);
+      tocLinks[t].addEventListener('click', function () { closeNav(); });
     }
     var current = '';
     function markActive(id) {

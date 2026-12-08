@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-mode="dark" data-base="./">
+<html lang="zh-CN" data-mode="dark" data-base="./" data-search="./search-index.json">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -28,20 +28,19 @@
 <link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png" />
 <link rel="stylesheet" href="./assets/style.css" />
 <link rel="sitemap" type="application/xml" href="https://zqs1qiwan.github.io/checkq/sitemap.xml" />
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zqs1qiwan.github.io/checkq/#website","url":"https://zqs1qiwan.github.io/checkq/","name":"CheckQ 文档","inLanguage":"zh-CN","description":"CheckQ 是开源的可视化 HTTP 自动化流程引擎：积木式流程、调度与失败重试、日志与通知、模板联动、REST API 与 MCP。","publisher":{"@type":"Organization","name":"CheckQ","url":"https://github.com/zqs1qiwan/checkq","logo":{"@type":"ImageObject","url":"https://zqs1qiwan.github.io/checkq/assets/brand/checkq-mark.svg","width":120,"height":120}}},{"@type":"TechArticle","@id":"https://zqs1qiwan.github.io/checkq/deploy.html#article","headline":"部署与备份","name":"部署与备份","description":"CheckQ 部署与备份：单容器 Docker 部署、数据目录结构与落盘行为、脱敏备份与完整备份、恢复与迁移注意事项。","url":"https://zqs1qiwan.github.io/checkq/deploy.html","mainEntityOfPage":"https://zqs1qiwan.github.io/checkq/deploy.html","inLanguage":"zh-CN","dateModified":"2026-11-27","isPartOf":{"@id":"https://zqs1qiwan.github.io/checkq/#website"},"image":"https://zqs1qiwan.github.io/checkq/assets/social-preview.png","publisher":{"@type":"Organization","name":"CheckQ","url":"https://github.com/zqs1qiwan/checkq"}}]}</script>
-<script>(function(){try{var k='checkq-wiki-theme';var s=window.localStorage.getItem(k);var m=(s==='light'||s==='dark')?s:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');document.documentElement.setAttribute('data-mode',m);}catch(e){}document.documentElement.classList.add('js');})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zqs1qiwan.github.io/checkq/#website","url":"https://zqs1qiwan.github.io/checkq/","name":"CheckQ 文档","inLanguage":"zh-CN","description":"CheckQ 是开源的可视化 HTTP 自动化流程引擎：积木式流程、调度与失败重试、日志与通知、模板联动、REST API 与 MCP。","publisher":{"@type":"Organization","name":"CheckQ","url":"https://github.com/zqs1qiwan/checkq","logo":{"@type":"ImageObject","url":"https://zqs1qiwan.github.io/checkq/assets/brand/checkq-mark.svg","width":120,"height":120}}},{"@type":"TechArticle","@id":"https://zqs1qiwan.github.io/checkq/deploy.html#article","headline":"部署与备份","name":"部署与备份","description":"CheckQ 部署与备份：单容器 Docker 部署、数据目录结构与落盘行为、脱敏备份与完整备份、恢复与迁移注意事项。","url":"https://zqs1qiwan.github.io/checkq/deploy.html","mainEntityOfPage":"https://zqs1qiwan.github.io/checkq/deploy.html","inLanguage":"zh-CN","dateModified":"2026-12-08","isPartOf":{"@id":"https://zqs1qiwan.github.io/checkq/#website"},"image":"https://zqs1qiwan.github.io/checkq/assets/social-preview.png","publisher":{"@type":"Organization","name":"CheckQ 文档","url":"https://github.com/zqs1qiwan/checkq"}}]}</script>
+<script>(function(){try{var k='checkq-wiki-theme';var s=window.localStorage.getItem(k);var m=(s==='light'||s==='dark')?s:'dark';document.documentElement.setAttribute('data-mode',m);}catch(e){}document.documentElement.classList.add('js');})();</script>
 <noscript><style>.copy-btn,.search{display:none !important}</style></noscript>
 </head>
 <body id="top">
 <a class="skip-link" href="#main">跳到正文</a>
 <header class="topbar">
-  <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="打开文档导航">
+  <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="文档">
     <svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
   </button>
   <a class="brand" href="./index.html">
     <img class="brand-mark" src="./assets/brand/checkq-mark.svg" width="26" height="26" alt="" />
     <span class="brand-word">Check<em>Q</em></span>
-    <span class="brand-ver">v0.6.6</span>
   </a>
   <span class="topbar-title">文档</span>
   <div class="topbar-links">
@@ -52,6 +51,7 @@
     <svg class="ico ico-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
     <svg class="ico ico-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
   </button>
+  <a class="lang-toggle" id="lang-toggle" href="./en/deploy.html" aria-label="Switch to English" title="Switch to English">EN</a>
 </header>
 <div class="shell">
   <aside class="sidenav" id="sidenav" aria-label="文档导航">
@@ -60,7 +60,7 @@
         <label class="sr-only" for="search">搜索文档</label>
         <input id="search" class="search-input" type="search" placeholder="搜索文档…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-haspopup="listbox" />
         <kbd class="search-hint" aria-hidden="true">/</kbd>
-        <div class="search-results" id="results" role="listbox" aria-label="搜索结果" hidden></div>
+        <div class="search-results" id="results" role="listbox" aria-label="搜索文档" hidden></div>
         <p class="sr-only" id="search-status" role="status" aria-live="polite"></p>
       </div>
       <nav class="sidenav-nav" aria-label="文档页面">
@@ -69,7 +69,17 @@
 <p class="nav-group">使用</p><a class="nav-link" href="./tasks.html">任务与流程<em>节点、变量、分组、调度、重试</em></a>
 <a class="nav-link" href="./logs.html">日志与通知<em>运行记录、连续日志、通知渠道</em></a>
 <a class="nav-link" href="./security.html">账号与安全<em>多用户、两步验证、凭据保护</em></a>
-<a class="nav-link is-active" href="./deploy.html" aria-current="page">部署与备份<em>Docker、数据目录、备份恢复</em></a>
+<a class="nav-link is-active" href="./deploy.html" aria-current="page">部署与备份<em>Docker、数据目录、备份恢复</em></a><div class="sidenav-subitems"><a class="sidenav-subitem" href="#1-交付形态" data-sec="1-交付形态">1. 交付形态</a>
+<a class="sidenav-subitem" href="#2-端口" data-sec="2-端口">2. 端口</a>
+<a class="sidenav-subitem" href="#3-docker-启动" data-sec="3-docker-启动">3. Docker 启动</a>
+<a class="sidenav-subitem" href="#4-环境变量" data-sec="4-环境变量">4. 环境变量</a>
+<a class="sidenav-subitem" href="#5-数据目录" data-sec="5-数据目录">5. 数据目录</a>
+<a class="sidenav-subitem" href="#6-首次管理员" data-sec="6-首次管理员">6. 首次管理员</a>
+<a class="sidenav-subitem" href="#7-反向代理与-https" data-sec="7-反向代理与-https">7. 反向代理与 HTTPS</a>
+<a class="sidenav-subitem" href="#8-备份与恢复" data-sec="8-备份与恢复">8. 备份与恢复</a>
+<a class="sidenav-subitem" href="#9-升级与回滚" data-sec="9-升级与回滚">9. 升级与回滚</a>
+<a class="sidenav-subitem" href="#10-运维注意" data-sec="10-运维注意">10. 运维注意</a>
+<a class="sidenav-subitem" href="#11-部署检查清单" data-sec="11-部署检查清单">11. 部署检查清单</a></div>
 <p class="nav-group">参考</p><a class="nav-link" href="./api.html">API 与 MCP<em>给外部程序 / Agent 用的接口</em></a>
 <a class="nav-link" href="./reference-api.html">API 参考<em>全部端点</em></a>
 <a class="nav-link" href="./reference-mcp.html">MCP 工具<em>工具清单与接入</em></a>
@@ -80,41 +90,80 @@
       </nav>
       <div class="sidenav-foot">
         <a href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
-        <a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">反馈问题</a>
+        <a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a>
       </div>
     </div>
   </aside>
   <div class="scrim" id="scrim" hidden></div>
   <main class="main" id="main" tabindex="-1">
-    <nav class="crumbs" aria-label="面包屑"><a href="./index.html">文档</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">部署与备份</span></nav>
-    <details class="toc-mobile">
-<summary>本页目录</summary>
-<nav class="toc-nav toc-nav-mobile" aria-label="本页目录"><p class="toc-title">本页目录</p>
-<a class="toc-l2" href="#部署">部署</a>
-<a class="toc-l2" href="#数据目录">数据目录</a>
-<a class="toc-l2" href="#备份与恢复">备份与恢复</a>
-</nav>
-</details>
+    <nav class="crumbs" aria-label="文档"><a href="./index.html">文档</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">部署与备份</span></nav>
     <article class="doc">
 <h1 id="部署与备份">部署与备份<a class="h-anchor" href="#部署与备份" aria-label="本节永久链接">#</a></h1>
-<p class="doc-meta"><span>v0.6.6</span><span>更新于 2026-11-27</span><a class="edit-link" href="https://github.com/zqs1qiwan/checkq/edit/main/tools/build-wiki.cjs" target="_blank" rel="noopener noreferrer">在 GitHub 编辑此页 ↗</a></p>
-<h2 id="部署">部署<a class="h-anchor" href="#部署" aria-label="本节永久链接">#</a></h2>
-<p>单容器（Docker），数据落在 <code>data/</code>（flows / runs / templates / meta / notifications），JSON 存储 + 原子写 + 立即落盘。</p>
-<p>官方镜像来自 Docker Hub：</p>
+<p class="doc-meta"><span>v0.6.6</span><span>更新于 2026-12-08</span><a class="edit-link" href="https://github.com/zqs1qiwan/checkq/edit/main/docs/wiki-src/deploy.md" target="_blank" rel="noopener noreferrer">在 GitHub 编辑此页 ↗</a></p>
+<p>CheckQ 是单容器、零数据库应用：前端构建产物打进镜像，服务端与面板同一个容器。数据全部是 <code>/data</code> 下的 JSON 文件。</p>
+<h2 id="1-交付形态">1. 交付形态<a class="h-anchor" href="#1-交付形态" aria-label="本节永久链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>项</th><th>事实</th></tr></thead><tbody><tr><td data-label="项">镜像</td><td data-label="事实"><code>zqs1qiwan/checkq:0.6.6</code>，<code>latest</code> 跟随最新稳定版</td></tr><tr><td data-label="项">技术栈</td><td data-label="事实">Fastify 5 / React 18 / @xyflow/react / jexl / croner；Node 22</td></tr><tr><td data-label="项">构建</td><td data-label="事实">多阶段：Node 22 Alpine 构建 web → 复制 <code>web/dist</code> 到 <code>/app/public</code></td></tr><tr><td data-label="项">运行用户</td><td data-label="事实">镜像仍以 root 运行</td></tr><tr><td data-label="项">健康检查</td><td data-label="事实"><code>GET /api/health</code> 免鉴权，返回 <code>{ok, version}</code>；Docker healthcheck 每 30 秒</td></tr></tbody></table></div>
+<h2 id="2-端口">2. 端口<a class="h-anchor" href="#2-端口" aria-label="本节永久链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>端口</th><th>用途</th></tr></thead><tbody><tr><td data-label="端口">容器 <code>8888</code></td><td data-label="用途">服务端默认端口</td></tr><tr><td data-label="端口">宿主 <code>18888</code> → 容器 <code>8888</code></td><td data-label="用途">开发 compose 的本地映射</td></tr><tr><td data-label="端口">宿主 <code>8888</code> → 容器 <code>8888</code></td><td data-label="用途">生产 compose 的直连口径</td></tr><tr><td data-label="端口"><code>5173</code></td><td data-label="用途">Vite 前端开发服务器，<code>/api</code> 代理到 8888</td></tr></tbody></table></div>
+<h2 id="3-docker-启动">3. Docker 启动<a class="h-anchor" href="#3-docker-启动" aria-label="本节永久链接">#</a></h2>
+<h3 id="镜像运行">镜像运行<a class="h-anchor" href="#镜像运行" aria-label="本节永久链接">#</a></h3>
 <div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" data-copy hidden>复制</button></div><pre class="code" tabindex="0"><code class="language-bash">docker pull zqs1qiwan/checkq:0.6.6
-docker run -d --name checkq --restart unless-stopped -p 8888:8888 \
-  -v /path/to/data:/data -e TZ=Asia/Shanghai \
-  -e PORT=8888 -e DATA_DIR=/data \
+docker run -d --name checkq --restart unless-stopped \
+  -p 18888:8888 \
+  -v &quot;$PWD/data:/data&quot; \
+  -e TZ=Asia/Shanghai \
+  -e ADMIN_PASSWORD=&#39;换成你自己的强密码&#39; \
   zqs1qiwan/checkq:0.6.6</code></pre></div>
-<p><code>latest</code> 跟随最新稳定版；升级前先备份 <code>data/</code>（含 <code>.secret</code>），再 <code>docker pull</code> 并重建容器。也可以从源码构建：<code>docker compose up -d --build</code>。</p>
-<p>端口可按需映射（例如 <code>-p 18888:8888</code>）；数据目录务必挂载到宿主机持久化。</p>
-<h2 id="数据目录">数据目录<a class="h-anchor" href="#数据目录" aria-label="本节永久链接">#</a></h2>
-<div class="table-wrap"><table><thead><tr><th>文件</th><th>内容</th></tr></thead><tbody><tr><td>flows.json</td><td>任务定义（含加密后的敏感变量）</td></tr><tr><td>runs.json</td><td>运行记录</td></tr><tr><td>templates.json</td><td>模板</td></tr><tr><td>meta.json</td><td>账号、API Key 摘要、审计、界面偏好</td></tr><tr><td>notifications.json</td><td>站内通知</td></tr><tr><td>.secret</td><td>凭据加密密钥（600，务必与数据一起备份）</td></tr></tbody></table></div>
-<h2 id="备份与恢复">备份与恢复<a class="h-anchor" href="#备份与恢复" aria-label="本节永久链接">#</a></h2>
-<ul><li>任务页「备份」→ 下载<strong>脱敏</strong>备份（敏感值清空，适合分享与存档）。</li><li>任务页「完整备份」→ 需再输一次当前密码，含明文凭据，用于自己迁移。</li><li>恢复：粘贴备份 JSON → 生成带「（恢复）」后缀的停用任务 → 手动启用。</li></ul>
-<aside class="callout callout-note" role="note"><p class="callout-title">迁移到新机器</p><p>请把 <code>data/.secret</code> 一并带走，否则已加密的凭据无法解密。</p></aside>
+<p>打开 <code>http://&lt;服务器IP&gt;:18888</code>。</p>
+<h3 id="docker-compose源码">Docker Compose（源码）<a class="h-anchor" href="#docker-compose源码" aria-label="本节永久链接">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" data-copy hidden>复制</button></div><pre class="code" tabindex="0"><code class="language-bash">git clone https://github.com/zqs1qiwan/checkq.git
+cd checkq
+export ADMIN_PASSWORD=&#39;换成你自己的强密码&#39;
+docker compose up -d --build</code></pre></div>
+<p>开发 compose 暴露 <code>18888:8888</code>；生产 compose 暴露 <code>8888:8888</code>；两者都挂载 <code>./data:/data</code>、设置 <code>TZ=Asia/Shanghai</code>。</p>
+<h3 id="本地开发">本地开发<a class="h-anchor" href="#本地开发" aria-label="本节永久链接">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" data-copy hidden>复制</button></div><pre class="code" tabindex="0"><code class="language-bash">cd server &amp;&amp; npm ci
+DATA_DIR=../data ADMIN_PASSWORD=&#39;change-me&#39; npm run dev
+# 另开终端
+cd web &amp;&amp; npm ci &amp;&amp; npm run dev</code></pre></div>
+<h2 id="4-环境变量">4. 环境变量<a class="h-anchor" href="#4-环境变量" aria-label="本节永久链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>名称</th><th>默认</th><th>必填</th><th>作用 / 边界</th></tr></thead><tbody><tr><td data-label="名称"><code>PORT</code></td><td data-label="默认"><code>8888</code></td><td data-label="必填">否</td><td data-label="作用 / 边界">服务端口</td></tr><tr><td data-label="名称"><code>DATA_DIR</code></td><td data-label="默认"><code>/data</code></td><td data-label="必填">否</td><td data-label="作用 / 边界">数据目录</td></tr><tr><td data-label="名称"><code>ADMIN_PASSWORD</code></td><td data-label="默认">首次随机 12 字节</td><td data-label="必填">否（强烈建议）</td><td data-label="作用 / 边界">仅首次建库时创建 <code>admin</code>；之后在设置页改密</td></tr><tr><td data-label="名称"><code>CHECKQ_SECRET</code></td><td data-label="默认">首次生成 <code>data/.secret</code></td><td data-label="必填">否</td><td data-label="作用 / 边界">凭据加密密钥；已有数据不要更换</td></tr><tr><td data-label="名称"><code>CHECKQ_MAX_CONCURRENCY</code></td><td data-label="默认"><code>4</code></td><td data-label="必填">否</td><td data-label="作用 / 边界">同时执行任务数，1–16</td></tr><tr><td data-label="名称"><code>CHECKQ_RUN_TIMEOUT_MS</code></td><td data-label="默认"><code>1800000</code></td><td data-label="必填">否</td><td data-label="作用 / 边界">单次运行超时，60 秒–24 小时</td></tr><tr><td data-label="名称"><code>CHECKQ_DEMO</code></td><td data-label="默认"><code>1</code></td><td data-label="必填">否</td><td data-label="作用 / 边界"><code>0</code> 关闭演练场</td></tr><tr><td data-label="名称"><code>CHECKQ_TRUST_PROXY</code></td><td data-label="默认">未设置</td><td data-label="必填">否</td><td data-label="作用 / 边界"><code>1</code> 信任全部 XFF；<code>0</code> 不信任；或 CIDR 列表</td></tr><tr><td data-label="名称"><code>CAMOFOX_URL</code></td><td data-label="默认"><code>http://checkq.local:9377</code></td><td data-label="必填">否</td><td data-label="作用 / 边界">统一浏览器登录地址</td></tr><tr><td data-label="名称"><code>TZ</code></td><td data-label="默认"><code>Asia/Shanghai</code></td><td data-label="必填">否</td><td data-label="作用 / 边界">容器时区，影响 cron 与每日汇总</td></tr></tbody></table></div>
+<p>服务端没有「必须设置否则不启动」的环境变量。<code>CHECKQ_URL</code> 是 MCP 客户端进程的必填项，不是服务端变量。</p>
+<h2 id="5-数据目录">5. 数据目录<a class="h-anchor" href="#5-数据目录" aria-label="本节永久链接">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy hidden>复制</button></div><pre class="code" tabindex="0"><code class="language-text">/data
+├── flows.json          任务定义（nodes / edges / vars / log / notify）
+├── runs.json           运行记录（每任务最近 500 条）
+├── templates.json      模板
+├── notifications.json  站内通知
+├── channels.json       系统通知渠道（敏感字段加密）
+├── meta.json           密码 hash / API Key / AI Key / 每日汇总
+└── .secret             凭据加密密钥（600，必须一起备份）</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>行为</th><th>事实</th></tr></thead><tbody><tr><td data-label="行为">写入</td><td data-label="事实">同步原子替换：临时文件 + rename</td></tr><tr><td data-label="行为">读取</td><td data-label="事实">启动时全量载入内存</td></tr><tr><td data-label="行为">退出</td><td data-label="事实">先停调度器，再 flush</td></tr><tr><td data-label="行为">运行保留</td><td data-label="事实">每任务 500 条</td></tr><tr><td data-label="行为">站内通知</td><td data-label="事实">200 条</td></tr><tr><td data-label="行为">审计</td><td data-label="事实">500 条</td></tr></tbody></table></div>
+<h2 id="6-首次管理员">6. 首次管理员<a class="h-anchor" href="#6-首次管理员" aria-label="本节永久链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>场景</th><th>行为</th></tr></thead><tbody><tr><td data-label="场景">首次启动且设置 <code>ADMIN_PASSWORD</code></td><td data-label="行为">创建 <code>admin</code>，密码用该值</td></tr><tr><td data-label="场景">首次启动未设置</td><td data-label="行为">生成随机 12 字节密码，启动日志打印一次</td></tr><tr><td data-label="场景">密码策略</td><td data-label="行为">≥10 位、至少两类字符、不在弱口令表、不含用户名</td></tr><tr><td data-label="场景">忘记密码</td><td data-label="行为">管理员重置；或容器内改 <code>meta.json</code> 并清空 2FA</td></tr></tbody></table></div>
+<h2 id="7-反向代理与-https">7. 反向代理与 HTTPS<a class="h-anchor" href="#7-反向代理与-https" aria-label="本节永久链接">#</a></h2>
+<p>应用只监听 HTTP。公网 / 跨不可信网络必须前置 HTTPS 反代。</p>
+<div class="table-wrap"><table><thead><tr><th>事项</th><th>说明</th></tr></thead><tbody><tr><td data-label="事项">TLS 终止</td><td data-label="说明">Nginx / Caddy / Traefik 均可；补 HSTS</td></tr><tr><td data-label="事项">Cookie <code>Secure</code></td><td data-label="说明">应用没有设置 <code>Secure</code>，需在反代层补</td></tr><tr><td data-label="事项">真实客户端 IP</td><td data-label="说明">默认只信任本机 / 私有网段的 XFF；公网直连不信任</td></tr><tr><td data-label="事项">反代信任</td><td data-label="说明">显式设 <code>CHECKQ_TRUST_PROXY=1</code> 或 CIDR 列表</td></tr><tr><td data-label="事项">Docker NAT</td><td data-label="说明">容器来源 IP 常是网关地址；需要真实 IP 时让反代带 XFF 或用 host 网络</td></tr></tbody></table></div>
+<h2 id="8-备份与恢复">8. 备份与恢复<a class="h-anchor" href="#8-备份与恢复" aria-label="本节永久链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>类型</th><th>内容</th><th>注意</th></tr></thead><tbody><tr><td data-label="类型">脱敏备份</td><td data-label="内容">不含明文凭据</td><td data-label="注意">可分享给他人排障</td></tr><tr><td data-label="类型">完整备份</td><td data-label="内容">含明文凭据</td><td data-label="注意">只放在可信位置</td></tr><tr><td data-label="类型">冷备</td><td data-label="内容">整个 <code>data/</code> 目录</td><td data-label="注意">必须包含 <code>.secret</code>，否则加密字段无法解密</td></tr><tr><td data-label="类型">恢复</td><td data-label="内容">导入备份文件，或停容器后替换 <code>data/</code></td><td data-label="注意">版本结构变更靠兼容读取</td></tr></tbody></table></div>
+<p><strong>没有自动定时备份。</strong> 建议用 cron / 宿主机快照定期复制 <code>data/</code>，并确认备份里同时有 JSON 与 <code>.secret</code>。</p>
+<h2 id="9-升级与回滚">9. 升级与回滚<a class="h-anchor" href="#9-升级与回滚" aria-label="本节永久链接">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" data-copy hidden>复制</button></div><pre class="code" tabindex="0"><code class="language-bash"># 升级
+docker pull zqs1qiwan/checkq:0.6.6
+docker stop checkq &amp;&amp; docker rm checkq
+# 用同样的 -v / -e 参数重新 run，或 docker compose up -d
+
+# 回滚
+# 1. 停容器
+# 2. 用旧版本镜像启动
+# 3. 如果旧版本不兼容新数据结构，恢复升级前的 data/ 备份</code></pre></div>
+<p>升级前先备份 <code>data/</code>。会话存内存，重启后需要重新登录。</p>
+<h2 id="10-运维注意">10. 运维注意<a class="h-anchor" href="#10-运维注意" aria-label="本节永久链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>事项</th><th>事实</th></tr></thead><tbody><tr><td data-label="事项">容器用户</td><td data-label="事实">仍为 root；切非 root 需迁移 <code>/data</code> 属主</td></tr><tr><td data-label="事项">会话</td><td data-label="事实">重启后全部失效</td></tr><tr><td data-label="事项">自动备份</td><td data-label="事实">无</td></tr><tr><td data-label="事项">迁移版本</td><td data-label="事实">无版本号 / 迁移脚本，靠兼容读取</td></tr><tr><td data-label="事项">健康检查</td><td data-label="事实"><code>/api/health</code> 免鉴权</td></tr><tr><td data-label="事项">日志轮转</td><td data-label="事实">无按天 / 按大小轮转</td></tr></tbody></table></div>
+<h2 id="11-部署检查清单">11. 部署检查清单<a class="h-anchor" href="#11-部署检查清单" aria-label="本节永久链接">#</a></h2>
+<ul><li>[ ] 固定镜像版本，不用 <code>latest</code> 上生产</li><li>[ ] <code>ADMIN_PASSWORD</code> 用强密码，登录后开 2FA</li><li>[ ] <code>data/</code> 挂载到持久盘，权限 600</li><li>[ ] <code>.secret</code> 与 JSON 一起备份</li><li>[ ] 公网访问前置 HTTPS + HSTS</li><li>[ ] 只暴露必要端口；不把 8888 直接开到公网</li><li>[ ] 设置 <code>CHECKQ_TRUST_PROXY</code> 与反代一致</li><li>[ ] 定期检查 <code>/api/health</code> 与磁盘空间</li></ul>
     </article>
-<nav class="pager" aria-label="页面翻页">
+<nav class="pager" aria-label="文档">
 <a class="pager-link prev" href="./security.html" rel="prev"><span class="dir">← 上一页</span><span class="ttl">账号与安全</span></a><a class="pager-link next" href="./api.html" rel="next"><span class="dir">下一页 →</span><span class="ttl">API 与 MCP</span></a>
 </nav>
     <footer class="site-foot" role="contentinfo">
@@ -145,18 +194,11 @@ docker run -d --name checkq --restart unless-stopped -p 8888:8888 \
         </div>
       </div>
       <div class="foot-meta">
-        <p>v0.6.6 · 生成于 2026-11-27 14:39 UTC · 由 <code>tools/build-wiki.cjs</code> 从 <code>docs/</code> 与内置页面生成</p>
+        <p>v0.6.6 · 生成于 2026-12-08 03:37 UTC · 由 <code>tools/build-wiki.cjs</code> 从 <code>docs/</code> 与内置页面生成</p>
         <p><a class="to-top" href="#top">↑ 返回顶部</a></p>
       </div>
     </footer>
   </main>
-  <aside class="toc-col" aria-label="本页目录">
-<nav class="toc-nav" aria-label="本页目录"><p class="toc-title">本页目录</p>
-<a class="toc-l2" href="#部署">部署</a>
-<a class="toc-l2" href="#数据目录">数据目录</a>
-<a class="toc-l2" href="#备份与恢复">备份与恢复</a>
-</nav>
-</aside>
 </div>
 <script src="./assets/site.js" defer></script>
 </body>

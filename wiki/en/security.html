@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" data-mode="dark" data-base="../" data-search="./search-index.json">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark light" />
+<meta name="theme-color" content="#0b0e11" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f3f5f6" media="(prefers-color-scheme: light)" />
+<title>Accounts &amp; security · CheckQ Docs</title>
+<meta name="description" content="CheckQ accounts and security: multiple users and roles, TOTP 2FA with recovery codes, sessions and API key scopes, IP allow/deny lists, AES-256-GCM credential encryption and web hardening." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://zqs1qiwan.github.io/checkq/en/security.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="CheckQ Docs" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Accounts &amp; security · CheckQ Docs" />
+<meta property="og:description" content="CheckQ accounts and security: multiple users and roles, TOTP 2FA with recovery codes, sessions and API key scopes, IP allow/deny lists, AES-256-GCM credential encryption and web hardening." />
+<meta property="og:url" content="https://zqs1qiwan.github.io/checkq/en/security.html" />
+<meta property="og:image" content="https://zqs1qiwan.github.io/checkq/assets/social-preview.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="640" />
+<meta property="og:image:alt" content="CheckQ Docs — open-source visual HTTP automation engine" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Accounts &amp; security · CheckQ Docs" />
+<meta name="twitter:description" content="CheckQ accounts and security: multiple users and roles, TOTP 2FA with recovery codes, sessions and API key scopes, IP allow/deny lists, AES-256-GCM credential encryption and web hardening." />
+<meta name="twitter:image" content="https://zqs1qiwan.github.io/checkq/assets/social-preview.png" />
+<link rel="icon" href="../assets/brand/checkq-mark.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" />
+<link rel="stylesheet" href="../assets/style.css" />
+<link rel="sitemap" type="application/xml" href="https://zqs1qiwan.github.io/checkq/sitemap.xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zqs1qiwan.github.io/checkq/#website","url":"https://zqs1qiwan.github.io/checkq/","name":"CheckQ Docs","inLanguage":"en","description":"CheckQ 是开源的可视化 HTTP 自动化流程引擎：积木式流程、调度与失败重试、日志与通知、模板联动、REST API 与 MCP。","publisher":{"@type":"Organization","name":"CheckQ","url":"https://github.com/zqs1qiwan/checkq","logo":{"@type":"ImageObject","url":"https://zqs1qiwan.github.io/checkq/assets/brand/checkq-mark.svg","width":120,"height":120}}},{"@type":"TechArticle","@id":"https://zqs1qiwan.github.io/checkq/en/security.html#article","headline":"Accounts & security","name":"Accounts & security","description":"CheckQ accounts and security: multiple users and roles, TOTP 2FA with recovery codes, sessions and API key scopes, IP allow/deny lists, AES-256-GCM credential encryption and web hardening.","url":"https://zqs1qiwan.github.io/checkq/en/security.html","mainEntityOfPage":"https://zqs1qiwan.github.io/checkq/en/security.html","inLanguage":"en","dateModified":"2026-12-08","isPartOf":{"@id":"https://zqs1qiwan.github.io/checkq/#website"},"image":"https://zqs1qiwan.github.io/checkq/assets/social-preview.png","publisher":{"@type":"Organization","name":"CheckQ Docs","url":"https://github.com/zqs1qiwan/checkq"}}]}</script>
+<script>(function(){try{var k='checkq-wiki-theme';var s=window.localStorage.getItem(k);var m=(s==='light'||s==='dark')?s:'dark';document.documentElement.setAttribute('data-mode',m);}catch(e){}document.documentElement.classList.add('js');})();</script>
+<noscript><style>.copy-btn,.search{display:none !important}</style></noscript>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="Docs">
+    <svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="./index.html">
+    <img class="brand-mark" src="../assets/brand/checkq-mark.svg" width="26" height="26" alt="" />
+    <span class="brand-word">Check<em>Q</em></span>
+  </a>
+  <span class="topbar-title">Docs</span>
+  <div class="topbar-links">
+    <a class="tb-link" href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="tb-link" href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+  </div>
+  <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle dark / light theme" title="Toggle dark / light theme">
+    <svg class="ico ico-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <svg class="ico ico-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+  </button>
+  <a class="lang-toggle" id="lang-toggle" href="../security.html" aria-label="切换到简体中文" title="切换到简体中文">中</a>
+</header>
+<div class="shell">
+  <aside class="sidenav" id="sidenav" aria-label="文档导航">
+    <div class="sidenav-inner">
+      <div class="search">
+        <label class="sr-only" for="search">Search docs</label>
+        <input id="search" class="search-input" type="search" placeholder="Search docs…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-haspopup="listbox" />
+        <kbd class="search-hint" aria-hidden="true">/</kbd>
+        <div class="search-results" id="results" role="listbox" aria-label="Search docs" hidden></div>
+        <p class="sr-only" id="search-status" role="status" aria-live="polite"></p>
+      </div>
+      <nav class="sidenav-nav" aria-label="文档页面">
+<p class="nav-group">Get started</p><a class="nav-link" href="./index.html">Overview<em>What CheckQ does</em></a>
+<a class="nav-link" href="./quickstart.html">Quick start<em>Your first task in 3 steps</em></a>
+<p class="nav-group">Usage</p><a class="nav-link" href="./tasks.html">Tasks &amp; flows<em>Nodes, variables, groups, scheduling, retries</em></a>
+<a class="nav-link" href="./logs.html">Logs &amp; notifications<em>Run records, streamed logs, channels</em></a>
+<a class="nav-link is-active" href="./security.html" aria-current="page">Accounts &amp; security<em>Multi-user, 2FA, credential protection</em></a><div class="sidenav-subitems"><a class="sidenav-subitem" href="#1-users-and-roles" data-sec="1-users-and-roles">1. Users and Roles</a>
+<a class="sidenav-subitem" href="#2-passwords" data-sec="2-passwords">2. Passwords</a>
+<a class="sidenav-subitem" href="#3-two-factor-authentication-totp" data-sec="3-two-factor-authentication-totp">3. Two-Factor Authentication (TOTP)</a>
+<a class="sidenav-subitem" href="#4-sessions" data-sec="4-sessions">4. Sessions</a>
+<a class="sidenav-subitem" href="#5-api-keys" data-sec="5-api-keys">5. API Keys</a>
+<a class="sidenav-subitem" href="#6-ip-controls" data-sec="6-ip-controls">6. IP Controls</a>
+<a class="sidenav-subitem" href="#7-credential-encryption" data-sec="7-credential-encryption">7. Credential Encryption</a>
+<a class="sidenav-subitem" href="#8-audit" data-sec="8-audit">8. Audit</a>
+<a class="sidenav-subitem" href="#9-web-hardening" data-sec="9-web-hardening">9. Web Hardening</a>
+<a class="sidenav-subitem" href="#10-known-risks-and-trade-offs" data-sec="10-known-risks-and-trade-offs">10. Known Risks and Trade-offs</a>
+<a class="sidenav-subitem" href="#11-hardening-checklist" data-sec="11-hardening-checklist">11. Hardening Checklist</a></div>
+<a class="nav-link" href="./deploy.html">Deploy &amp; backup<em>Docker, data dir, backup and restore</em></a>
+<p class="nav-group">Reference</p><a class="nav-link" href="./api.html">API &amp; MCP<em>Endpoints for programs / agents</em></a>
+<a class="nav-link" href="./reference-api.html">API reference<em>All endpoints</em></a>
+<a class="nav-link" href="./reference-mcp.html">MCP tools<em>Tool list and client setup</em></a>
+<a class="nav-link" href="./reference-agent.html">Agent access guide<em>What external agents get</em></a>
+<a class="nav-link" href="./reference-security.html">Security notes<em>Threats and defenses</em></a>
+<p class="nav-group">More</p><a class="nav-link" href="./faq.html">FAQ<em>Troubleshooting quick reference</em></a>
+<a class="nav-link" href="./changelog.html">Changelog<em>Features and fixes</em></a>
+      </nav>
+      <div class="sidenav-foot">
+        <a href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+      </div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main class="main" id="main" tabindex="-1">
+    <nav class="crumbs" aria-label="Docs"><a href="./index.html">Docs</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Accounts &amp; security</span></nav>
+    <article class="doc">
+<h1 id="accounts-and-security">Accounts and Security<a class="h-anchor" href="#accounts-and-security" aria-label="Link to this section">#</a></h1>
+<p class="doc-meta"><span>v0.6.6</span><span>Updated 2026-12-08</span><a class="edit-link" href="https://github.com/zqs1qiwan/checkq/edit/main/docs/wiki-src-en/security.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></p>
+<p>CheckQ is single-machine self-hosted by default: accounts, sessions, API keys, and credentials all stay local. The security boundary is layered as &quot;account → session → key → network → data&quot;.</p>
+<h2 id="1-users-and-roles">1. Users and Roles<a class="h-anchor" href="#1-users-and-roles" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Permissions</th><th>UI label</th></tr></thead><tbody><tr><td data-label="Role"><code>admin</code></td><td data-label="Permissions">Everything, including user management, audit, AI configuration, full backup</td><td data-label="UI label">Administrator</td></tr><tr><td data-label="Role"><code>operator</code></td><td data-label="Permissions">Tasks / runs / templates / notifications / system settings; cannot manage accounts</td><td data-label="UI label">Operator</td></tr><tr><td data-label="Role"><code>viewer</code></td><td data-label="Permissions">Read-only; any write operation returns 403</td><td data-label="UI label">Read-only</td></tr></tbody></table></div>
+<p>Protection rules:</p>
+<ul><li>Cannot lower your own admin privileges.</li><li>Cannot deactivate or delete yourself.</li><li>At least one admin must remain.</li><li>Admins can reset another user&#39;s password / 2FA; both revoke all of that user&#39;s sessions and write an audit entry.</li></ul>
+<h2 id="2-passwords">2. Passwords<a class="h-anchor" href="#2-passwords" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td data-label="Item">Storage</td><td data-label="Fact">scrypt (N=16384, r=8, p=1), 32-byte output, 16-byte random salt</td></tr><tr><td data-label="Item">Comparison</td><td data-label="Fact"><code>timingSafeEqual</code>; an equivalent scrypt is still run when the user does not exist</td></tr><tr><td data-label="Item">Plaintext</td><td data-label="Fact">Never written to disk; the initial password is printed once in the startup log</td></tr><tr><td data-label="Item">Policy</td><td data-label="Fact">≥10 characters; at least two character classes; weak-password list; must not contain the username</td></tr><tr><td data-label="Item">Change</td><td data-label="Fact">Requires the old password; the new password cannot match the current one; all other sessions expire immediately</td></tr></tbody></table></div>
+<h2 id="3-two-factor-authentication-totp">3. Two-Factor Authentication (TOTP)<a class="h-anchor" href="#3-two-factor-authentication-totp" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td data-label="Item">Parameters</td><td data-label="Fact">HMAC-SHA1 / 30 seconds / 6 digits</td></tr><tr><td data-label="Item">Compatibility</td><td data-label="Fact">Google Authenticator, Authy, Aegis, 1Password, etc.</td></tr><tr><td data-label="Item">Secret</td><td data-label="Fact">20 random bytes, shown in Base32, <code>otpauth://</code> URI</td></tr><tr><td data-label="Item">Enrollment</td><td data-label="Fact">Password → generate secret → enter 6-digit code → enable + 10 recovery codes</td></tr><tr><td data-label="Item">Verification</td><td data-label="Fact">Allows ±1 time step; records <code>lastLoginStep</code> to prevent replay</td></tr><tr><td data-label="Item">Recovery codes</td><td data-label="Fact">10 codes, <code>XXXX-XXXX-XXXX</code>; server stores only sha256, single use</td></tr><tr><td data-label="Item">Disable / reset</td><td data-label="Fact">Requires password + current TOTP code; admins can reset another user&#39;s 2FA</td></tr><tr><td data-label="Item">Rate limit</td><td data-label="Fact">5 failed 2FA confirm / disable / reset attempts per 10 minutes → 429</td></tr></tbody></table></div>
+<h2 id="4-sessions">4. Sessions<a class="h-anchor" href="#4-sessions" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td data-label="Item">Cookie</td><td data-label="Fact"><code>qsid</code>, <code>httpOnly</code> + <code>SameSite=Strict</code>, 7 days</td></tr><tr><td data-label="Item">Server side</td><td data-label="Fact">In-memory Map: user, creation time, last activity, IP, UA, expiry</td></tr><tr><td data-label="Item">Expiry</td><td data-label="Fact">Absolute 7 days + idle 24 hours</td></tr><tr><td data-label="Item">Management</td><td data-label="Fact">List, revoke a single session, sign out all devices</td></tr><tr><td data-label="Item">Revocation on</td><td data-label="Fact">Deactivate / delete account / password change / 2FA reset / username change</td></tr><tr><td data-label="Item">Restart</td><td data-label="Fact">Sessions are not persisted; all are invalidated after a restart</td></tr></tbody></table></div>
+<blockquote><p>The app itself listens only on HTTP, so cookies have no <code>Secure</code> flag. Public deployments must put an HTTPS reverse proxy in front and add HSTS and Secure at the proxy layer.</p></blockquote>
+<h2 id="5-api-keys">5. API Keys<a class="h-anchor" href="#5-api-keys" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td data-label="Item">Generation</td><td data-label="Fact"><code>cq_</code> + 24 random bytes in base64url; server stores only sha256</td></tr><tr><td data-label="Item">Plaintext</td><td data-label="Fact">Returned only once at creation</td></tr><tr><td data-label="Item">Scopes</td><td data-label="Fact"><code>read</code> / <code>run</code> / <code>write</code> / <code>secrets</code></td></tr><tr><td data-label="Item">Legacy keys</td><td data-label="Fact">Without declared scopes, default to <code>read/run/write</code>, excluding <code>secrets</code></td></tr><tr><td data-label="Item">Task scope</td><td data-label="Fact"><code>flowIds</code> or <code>groups</code>, union; both empty = all</td></tr><tr><td data-label="Item">Restricted keys</td><td data-label="Fact">Cannot create / clone tasks or templates; cannot bulk-change groups; cannot export a full backup</td></tr><tr><td data-label="Item">Expiry date</td><td data-label="Fact"><code>expiresAt</code>; expired keys are invalidated and deleted automatically, returning 401</td></tr><tr><td data-label="Item">IP allowlist</td><td data-label="Fact">Each key can set IP / CIDR; 403 if outside the list</td></tr><tr><td data-label="Item">Statistics</td><td data-label="Fact">Use count, last used time, last used IP; first use is audited</td></tr><tr><td data-label="Item">Management</td><td data-label="Fact">List, create, modify, revoke</td></tr></tbody></table></div>
+<h2 id="6-ip-controls">6. IP Controls<a class="h-anchor" href="#6-ip-controls" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Fact</th></tr></thead><tbody><tr><td data-label="Capability">Key-level allowlist</td><td data-label="Fact">Empty = unrestricted; supports IPv4 / IPv6 + CIDR</td></tr><tr><td data-label="Capability">Global blocklist</td><td data-label="Fact">Blocks both login and API keys; 403 on match</td></tr><tr><td data-label="Capability">Source IP</td><td data-label="Fact">By default, when the connection comes from localhost / a private range, take the first <code>X-Forwarded-For</code> address; direct public connections are untrusted</td></tr><tr><td data-label="Capability">Trust switch</td><td data-label="Fact"><code>CHECKQ_TRUST_PROXY=1/0/CIDR list</code></td></tr><tr><td data-label="Capability">UI</td><td data-label="Fact">Settings → Account Security → Access Control; API Key edit → Allowed IPs / CIDRs</td></tr></tbody></table></div>
+<p>Behind Docker NAT, the source address seen by the container is often the gateway address (e.g. <code>172.17.0.1</code>); to restrict by real client IP, have the reverse proxy pass XFF or use host networking.</p>
+<h2 id="7-credential-encryption">7. Credential Encryption<a class="h-anchor" href="#7-credential-encryption" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td data-label="Item">Algorithm</td><td data-label="Fact">AES-256-GCM (with authentication tag), format <code>enc:v1:&lt;base64(iv, tag, cipher)&gt;</code></td></tr><tr><td data-label="Item">Key</td><td data-label="Fact">Prefer <code>CHECKQ_SECRET</code> (≥8 characters, sha256-derived); otherwise <code>data/.secret</code> (32 random bytes, mode 600)</td></tr><tr><td data-label="Item">Encrypted scope</td><td data-label="Fact">Sensitive-name variables, HTTP nodes with inline credentials, notification nodes with credentials, notification channel token / key / pass / secret / url / user, AI API keys</td></tr><tr><td data-label="Item">Not encrypted</td><td data-label="Fact">Ordinary variables, flow diagrams, script code, log records</td></tr><tr><td data-label="Item">How it works</td><td data-label="Fact">Plaintext in memory, encrypted on write, decrypted on read; legacy plaintext is migrated gradually</td></tr><tr><td data-label="Item">Decryption failure</td><td data-label="Fact">Abort startup and keep the original file; never silently clear it</td></tr><tr><td data-label="Item">Backup</td><td data-label="Fact"><code>.secret</code> is excluded from web backups; cold backups must include it</td></tr></tbody></table></div>
+<h2 id="8-audit">8. Audit<a class="h-anchor" href="#8-audit" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td data-label="Item">Storage</td><td data-label="Fact"><code>meta.audit</code>, at most 500 entries, newest first</td></tr><tr><td data-label="Item">Content</td><td data-label="Fact">Time, action, details (≤300 characters), operator</td></tr><tr><td data-label="Item">Typical actions</td><td data-label="Fact">Login success / failure, 2FA failure, password change, user add/update/delete, API keys, IP rules, AI configuration, full backup, daily notifications</td></tr><tr><td data-label="Item">Viewing</td><td data-label="Fact"><code>GET /api/system/audit</code>, admins only, 100 entries by default</td></tr><tr><td data-label="Item">Boundary</td><td data-label="Fact">Records only actions and accounts, not values</td></tr></tbody></table></div>
+<h2 id="9-web-hardening">9. Web Hardening<a class="h-anchor" href="#9-web-hardening" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td data-label="Item">Response headers</td><td data-label="Fact"><code>nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy: same-origin</code>, <code>Permissions-Policy</code> disabling geolocation / microphone / camera</td></tr><tr><td data-label="Item">CSP</td><td data-label="Fact"><code>default-src &#39;self&#39;</code>; scripts only self; <code>frame-ancestors &#39;none&#39;</code></td></tr><tr><td data-label="Item">COOP</td><td data-label="Fact"><code>same-origin</code>, sent only over HTTPS or localhost</td></tr><tr><td data-label="Item">CSRF</td><td data-label="Fact">Write operations verify Origin and Host are same-origin; cross-site 403</td></tr><tr><td data-label="Item">Cookie</td><td data-label="Fact"><code>httpOnly</code> + <code>SameSite=Strict</code></td></tr><tr><td data-label="Item">Injection surface</td><td data-label="Fact">Template expressions go through an allowlist of functions + jexl, not eval</td></tr><tr><td data-label="Item">Login rate limit</td><td data-label="Fact">By IP: 5 failures in 10 minutes → 429; by account: 8 consecutive failures → 15-minute lockout</td></tr></tbody></table></div>
+<h2 id="10-known-risks-and-trade-offs">10. Known Risks and Trade-offs<a class="h-anchor" href="#10-known-risks-and-trade-offs" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Risk</th><th>Notes</th></tr></thead><tbody><tr><td data-label="Risk">Plaintext HTTP</td><td data-label="Notes">With direct HTTP, cookies / passwords travel in cleartext; HTTPS must be placed in front</td></tr><tr><td data-label="Risk">Single-machine JSON</td><td data-label="Notes">Possession of <code>meta.json</code> allows offline brute-forcing of password hashes; use mode 600, encryption, and keep it out of version control</td></tr><tr><td data-label="Risk">No Passkey</td><td data-label="Notes">Only password + TOTP</td></tr><tr><td data-label="Risk">No offsite backup</td><td data-label="Notes"><code>data/</code> is the only source of truth</td></tr><tr><td data-label="Risk">Local audit</td><td data-label="Notes">Can be modified by root</td></tr><tr><td data-label="Risk">In-memory sessions</td><td data-label="Notes">Invalidated on restart (deliberate trade-off)</td></tr><tr><td data-label="Risk">Container root</td><td data-label="Notes">The Dockerfile still runs as root</td></tr><tr><td data-label="Risk">No email recovery</td><td data-label="Notes">Forgotten passwords require an admin reset or editing <code>meta.json</code> inside the container</td></tr></tbody></table></div>
+<h2 id="11-hardening-checklist">11. Hardening Checklist<a class="h-anchor" href="#11-hardening-checklist" aria-label="Link to this section">#</a></h2>
+<ul><li>Public access: HTTPS reverse proxy + HSTS; do not expose 8888 directly.</li><li>Admins: strong password + TOTP; store recovery codes offline.</li><li>API keys: minimum scopes, restricted task scope, expiry dates and IP allowlists.</li><li>Data: mode 600 for <code>data/</code>; back up <code>.secret</code> together with the JSON.</li><li>Network: open only necessary ports; do not expose the container to the public internet with <code>--network host</code>.</li><li>Audit: regularly review failed logins, key usage and backup records.</li></ul>
+    </article>
+<nav class="pager" aria-label="Docs">
+<a class="pager-link prev" href="./logs.html" rel="prev"><span class="dir">← Previous</span><span class="ttl">Logs &amp; notifications</span></a><a class="pager-link next" href="./deploy.html" rel="next"><span class="dir">Next →</span><span class="ttl">Deploy &amp; backup</span></a>
+</nav>
+    <footer class="site-foot" role="contentinfo">
+      <div class="foot-grid">
+        <div class="foot-about">
+          <a class="foot-logo" href="./index.html"><img src="../assets/brand/checkq-mark.svg" width="22" height="22" alt="" /><span>Check<em>Q</em></span></a>
+          <p>Open-source visual HTTP automation engine. This site covers framework capabilities only — no sign-in scripts, site rules or account data.</p>
+        </div>
+        <div class="foot-links">
+          <p class="foot-title">Project</p>
+          <ul>
+            <li><a href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/releases" target="_blank" rel="noopener noreferrer">Releases</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/blob/main/docs/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a></li>
+          </ul>
+        </div>
+        <div class="foot-links">
+          <p class="foot-title">Docs</p>
+          <ul>
+            <li><a href="./quickstart.html">Quick start</a></li>
+            <li><a href="./reference-api.html">API reference</a></li>
+            <li><a href="./reference-mcp.html">MCP tools</a></li>
+            <li><a href="./faq.html">FAQ</a></li>
+            <li><a href="./changelog.html">Changelog</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-meta">
+        <p>v0.6.6 · built 2026-12-08 03:37 UTC · by <code>tools/build-wiki.cjs</code> from <code>docs/</code> and built-in pages</p>
+        <p><a class="to-top" href="#top">↑ Back to top</a></p>
+      </div>
+    </footer>
+  </main>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

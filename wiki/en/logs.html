@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" data-mode="dark" data-base="../" data-search="./search-index.json">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark light" />
+<meta name="theme-color" content="#0b0e11" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f3f5f6" media="(prefers-color-scheme: light)" />
+<title>Logs &amp; notifications · CheckQ Docs</title>
+<meta name="description" content="CheckQ logs and notifications: clean logs and debug mode, continuous log stream, per-attempt records for retries, plus 12 channels including in-app, Webhook, Bark, Telegram, DingTalk, Feishu and more." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://zqs1qiwan.github.io/checkq/en/logs.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="CheckQ Docs" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Logs &amp; notifications · CheckQ Docs" />
+<meta property="og:description" content="CheckQ logs and notifications: clean logs and debug mode, continuous log stream, per-attempt records for retries, plus 12 channels including in-app, Webhook, Bark, Telegram, DingTalk, Feishu and more." />
+<meta property="og:url" content="https://zqs1qiwan.github.io/checkq/en/logs.html" />
+<meta property="og:image" content="https://zqs1qiwan.github.io/checkq/assets/social-preview.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="640" />
+<meta property="og:image:alt" content="CheckQ Docs — open-source visual HTTP automation engine" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Logs &amp; notifications · CheckQ Docs" />
+<meta name="twitter:description" content="CheckQ logs and notifications: clean logs and debug mode, continuous log stream, per-attempt records for retries, plus 12 channels including in-app, Webhook, Bark, Telegram, DingTalk, Feishu and more." />
+<meta name="twitter:image" content="https://zqs1qiwan.github.io/checkq/assets/social-preview.png" />
+<link rel="icon" href="../assets/brand/checkq-mark.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" />
+<link rel="stylesheet" href="../assets/style.css" />
+<link rel="sitemap" type="application/xml" href="https://zqs1qiwan.github.io/checkq/sitemap.xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zqs1qiwan.github.io/checkq/#website","url":"https://zqs1qiwan.github.io/checkq/","name":"CheckQ Docs","inLanguage":"en","description":"CheckQ 是开源的可视化 HTTP 自动化流程引擎：积木式流程、调度与失败重试、日志与通知、模板联动、REST API 与 MCP。","publisher":{"@type":"Organization","name":"CheckQ","url":"https://github.com/zqs1qiwan/checkq","logo":{"@type":"ImageObject","url":"https://zqs1qiwan.github.io/checkq/assets/brand/checkq-mark.svg","width":120,"height":120}}},{"@type":"TechArticle","@id":"https://zqs1qiwan.github.io/checkq/en/logs.html#article","headline":"Logs & notifications","name":"Logs & notifications","description":"CheckQ logs and notifications: clean logs and debug mode, continuous log stream, per-attempt records for retries, plus 12 channels including in-app, Webhook, Bark, Telegram, DingTalk, Feishu and more.","url":"https://zqs1qiwan.github.io/checkq/en/logs.html","mainEntityOfPage":"https://zqs1qiwan.github.io/checkq/en/logs.html","inLanguage":"en","dateModified":"2026-12-08","isPartOf":{"@id":"https://zqs1qiwan.github.io/checkq/#website"},"image":"https://zqs1qiwan.github.io/checkq/assets/social-preview.png","publisher":{"@type":"Organization","name":"CheckQ Docs","url":"https://github.com/zqs1qiwan/checkq"}}]}</script>
+<script>(function(){try{var k='checkq-wiki-theme';var s=window.localStorage.getItem(k);var m=(s==='light'||s==='dark')?s:'dark';document.documentElement.setAttribute('data-mode',m);}catch(e){}document.documentElement.classList.add('js');})();</script>
+<noscript><style>.copy-btn,.search{display:none !important}</style></noscript>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="Docs">
+    <svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="./index.html">
+    <img class="brand-mark" src="../assets/brand/checkq-mark.svg" width="26" height="26" alt="" />
+    <span class="brand-word">Check<em>Q</em></span>
+  </a>
+  <span class="topbar-title">Docs</span>
+  <div class="topbar-links">
+    <a class="tb-link" href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="tb-link" href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+  </div>
+  <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle dark / light theme" title="Toggle dark / light theme">
+    <svg class="ico ico-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <svg class="ico ico-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+  </button>
+  <a class="lang-toggle" id="lang-toggle" href="../logs.html" aria-label="切换到简体中文" title="切换到简体中文">中</a>
+</header>
+<div class="shell">
+  <aside class="sidenav" id="sidenav" aria-label="文档导航">
+    <div class="sidenav-inner">
+      <div class="search">
+        <label class="sr-only" for="search">Search docs</label>
+        <input id="search" class="search-input" type="search" placeholder="Search docs…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-haspopup="listbox" />
+        <kbd class="search-hint" aria-hidden="true">/</kbd>
+        <div class="search-results" id="results" role="listbox" aria-label="Search docs" hidden></div>
+        <p class="sr-only" id="search-status" role="status" aria-live="polite"></p>
+      </div>
+      <nav class="sidenav-nav" aria-label="文档页面">
+<p class="nav-group">Get started</p><a class="nav-link" href="./index.html">Overview<em>What CheckQ does</em></a>
+<a class="nav-link" href="./quickstart.html">Quick start<em>Your first task in 3 steps</em></a>
+<p class="nav-group">Usage</p><a class="nav-link" href="./tasks.html">Tasks &amp; flows<em>Nodes, variables, groups, scheduling, retries</em></a>
+<a class="nav-link is-active" href="./logs.html" aria-current="page">Logs &amp; notifications<em>Run records, streamed logs, channels</em></a><div class="sidenav-subitems"><a class="sidenav-subitem" href="#1-clean-logs-and-debug-logs" data-sec="1-clean-logs-and-debug-logs">1. Clean Logs and Debug Logs</a>
+<a class="sidenav-subitem" href="#2-log-configuration-fields" data-sec="2-log-configuration-fields">2. Log Configuration Fields</a>
+<a class="sidenav-subitem" href="#3-live-and-continuous-logs" data-sec="3-live-and-continuous-logs">3. Live and Continuous Logs</a>
+<a class="sidenav-subitem" href="#4-retention-and-redaction" data-sec="4-retention-and-redaction">4. Retention and Redaction</a>
+<a class="sidenav-subitem" href="#5-failure-diagnosis" data-sec="5-failure-diagnosis">5. Failure Diagnosis</a>
+<a class="sidenav-subitem" href="#6-the-three-layers-of-notification" data-sec="6-the-three-layers-of-notification">6. The Three Layers of Notification</a>
+<a class="sidenav-subitem" href="#7-the-12-notification-channels" data-sec="7-the-12-notification-channels">7. The 12 Notification Channels</a>
+<a class="sidenav-subitem" href="#8-task-notification-configuration" data-sec="8-task-notification-configuration">8. Task Notification Configuration</a>
+<a class="sidenav-subitem" href="#9-system-notifications-and-daily-digest" data-sec="9-system-notifications-and-daily-digest">9. System Notifications and Daily Digest</a>
+<a class="sidenav-subitem" href="#10-noise-reduction" data-sec="10-noise-reduction">10. Noise Reduction</a>
+<a class="sidenav-subitem" href="#11-troubleshooting-order" data-sec="11-troubleshooting-order">11. Troubleshooting Order</a></div>
+<a class="nav-link" href="./security.html">Accounts &amp; security<em>Multi-user, 2FA, credential protection</em></a>
+<a class="nav-link" href="./deploy.html">Deploy &amp; backup<em>Docker, data dir, backup and restore</em></a>
+<p class="nav-group">Reference</p><a class="nav-link" href="./api.html">API &amp; MCP<em>Endpoints for programs / agents</em></a>
+<a class="nav-link" href="./reference-api.html">API reference<em>All endpoints</em></a>
+<a class="nav-link" href="./reference-mcp.html">MCP tools<em>Tool list and client setup</em></a>
+<a class="nav-link" href="./reference-agent.html">Agent access guide<em>What external agents get</em></a>
+<a class="nav-link" href="./reference-security.html">Security notes<em>Threats and defenses</em></a>
+<p class="nav-group">More</p><a class="nav-link" href="./faq.html">FAQ<em>Troubleshooting quick reference</em></a>
+<a class="nav-link" href="./changelog.html">Changelog<em>Features and fixes</em></a>
+      </nav>
+      <div class="sidenav-foot">
+        <a href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+      </div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main class="main" id="main" tabindex="-1">
+    <nav class="crumbs" aria-label="Docs"><a href="./index.html">Docs</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Logs &amp; notifications</span></nav>
+    <article class="doc">
+<h1 id="logs-and-notifications">Logs and Notifications<a class="h-anchor" href="#logs-and-notifications" aria-label="Link to this section">#</a></h1>
+<p class="doc-meta"><span>v0.6.6</span><span>Updated 2026-12-08</span><a class="edit-link" href="https://github.com/zqs1qiwan/checkq/edit/main/docs/wiki-src-en/logs.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></p>
+<p>Logs answer &quot;why did this run fail&quot;, notifications answer &quot;who tells me after a failure&quot;. Both can be configured per task.</p>
+<h2 id="1-clean-logs-and-debug-logs">1. Clean Logs and Debug Logs<a class="h-anchor" href="#1-clean-logs-and-debug-logs" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Mode</th><th>Behavior</th></tr></thead><tbody><tr><td data-label="Mode">Default (clean)</td><td data-label="Behavior">Show only <code>Log</code> nodes + failed steps; falls back to all steps when there are no log nodes</td></tr><tr><td data-label="Mode"><code>log-final</code></td><td data-label="Behavior">All log nodes merged into one &quot;summary&quot; + failed steps</td></tr><tr><td data-label="Mode"><code>record: all</code></td><td data-label="Behavior">One line per node</td></tr><tr><td data-label="Mode"><code>level: all</code></td><td data-label="Behavior">Record all steps in full</td></tr><tr><td data-label="Mode"><code>level: failure</code></td><td data-label="Behavior">Record only failed steps in full</td></tr><tr><td data-label="Mode"><code>level: summary</code></td><td data-label="Behavior">Record only title / keywords / duration</td></tr><tr><td data-label="Mode">Task-level debug</td><td data-label="Behavior">Record request / response details on every run; keep off for daily use</td></tr><tr><td data-label="Mode">Single-run debug</td><td data-label="Behavior">&quot;More → Debug Run&quot;, applies only to that run</td></tr><tr><td data-label="Mode">Breakpoint debug</td><td data-label="Behavior">Execute from the start up to and including the chosen node, then stop</td></tr></tbody></table></div>
+<h2 id="2-log-configuration-fields">2. Log Configuration Fields<a class="h-anchor" href="#2-log-configuration-fields" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Values / default</th><th>Description</th></tr></thead><tbody><tr><td data-label="Field"><code>level</code></td><td data-label="Values / default"><code>all</code> (default) / <code>failure</code> / <code>summary</code></td><td data-label="Description">Level of detail</td></tr><tr><td data-label="Field"><code>record</code></td><td data-label="Values / default"><code>all</code> / <code>log</code> (default) / <code>log-final</code></td><td data-label="Description">Which steps to show</td></tr><tr><td data-label="Field"><code>debug</code></td><td data-label="Values / default">On / Off</td><td data-label="Description">Record each step&#39;s request / response</td></tr><tr><td data-label="Field"><code>include.reqHeaders</code></td><td data-label="Values / default">On (default)</td><td data-label="Description">Request headers</td></tr><tr><td data-label="Field"><code>include.reqBody</code></td><td data-label="Values / default">On (default)</td><td data-label="Description">Request body</td></tr><tr><td data-label="Field"><code>include.resBody</code></td><td data-label="Values / default">On (default)</td><td data-label="Description">Response body</td></tr><tr><td data-label="Field"><code>include.varsSnapshot</code></td><td data-label="Values / default">On (default)</td><td data-label="Description">Variable snapshot after the run</td></tr><tr><td data-label="Field"><code>resBodyLimit</code></td><td data-label="Values / default">2000 characters (default, 0–100000)</td><td data-label="Description">Response body truncation length; 0 = do not record</td></tr><tr><td data-label="Field"><code>keywords[]</code></td><td data-label="Values / default"><code>{name, regex, from}</code></td><td data-label="Description">Matched values go into the run summary</td></tr></tbody></table></div>
+<blockquote><p><code>include</code> only takes effect at <code>level: all</code>; <code>failure</code> / <code>summary</code> force content switches to be ignored.</p></blockquote>
+<h2 id="3-live-and-continuous-logs">3. Live and Continuous Logs<a class="h-anchor" href="#3-live-and-continuous-logs" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Entry / behavior</th></tr></thead><tbody><tr><td data-label="Capability">Live stream</td><td data-label="Entry / behavior">Run a task with <code>stream:true</code>, SSE pushes <code>start</code> / <code>log</code> / <code>done</code></td></tr><tr><td data-label="Capability">Editor log drawer</td><td data-label="Entry / behavior">Opens automatically when you click &quot;Run&quot;, appending as it runs</td></tr><tr><td data-label="Capability">Continuous log stream</td><td data-label="Entry / behavior"><code>GET /api/flows/:id/logs?limit=&amp;before=</code>, default 200 entries (20–2000)</td></tr><tr><td data-label="Capability">Pagination</td><td data-label="Entry / behavior">At most 60 run summaries per page; when <code>hasMore</code>, pass <code>nextBefore</code> back as <code>before</code></td></tr><tr><td data-label="Capability">Filters</td><td data-label="Entry / behavior">&quot;All&quot; / &quot;Errors only&quot; / &quot;Load earlier&quot; / &quot;Refresh latest&quot;</td></tr><tr><td data-label="Capability">Export</td><td data-label="Entry / behavior">Export a single run&#39;s log as <code>.log</code>; a single HTTP run can be exported as <code>.har</code></td></tr></tbody></table></div>
+<h2 id="4-retention-and-redaction">4. Retention and Redaction<a class="h-anchor" href="#4-retention-and-redaction" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Facts</th></tr></thead><tbody><tr><td data-label="Item">Run records</td><td data-label="Facts">Last 500 per task</td></tr><tr><td data-label="Item">In-site notifications</td><td data-label="Facts">At most 200</td></tr><tr><td data-label="Item">Audit</td><td data-label="Facts">At most 500</td></tr><tr><td data-label="Item">Response body preview</td><td data-label="Facts">2000 characters by default, redacted before truncation</td></tr><tr><td data-label="Item">Time rotation</td><td data-label="Facts">No daily / size-based log rotation; archive yourself for long-term retention</td></tr><tr><td data-label="Item">Redaction scope</td><td data-label="Facts">Cookie, Set-Cookie, Authorization, API Key, URL userinfo, sensitive query, JSON / form bodies, extracted values, assertion evidence, keyword summaries</td></tr></tbody></table></div>
+<h2 id="5-failure-diagnosis">5. Failure Diagnosis<a class="h-anchor" href="#5-failure-diagnosis" aria-label="Link to this section">#</a></h2>
+<p>A failed run carries <code>run.diagnosis = {rule, cause, confidence, evidence[], actions[]}</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Rule</th><th>Trigger</th><th>Confidence</th></tr></thead><tbody><tr><td data-label="Rule"><code>missing-var</code></td><td data-label="Trigger">A step logged an undefined variable</td><td data-label="Confidence">high</td></tr><tr><td data-label="Rule"><code>credential</code></td><td data-label="Trigger">401 / 403 + redirect to login / credential signature</td><td data-label="Confidence">high</td></tr><tr><td data-label="Rule"><code>risk-control</code></td><td data-label="Trigger">403 + risk-control signature</td><td data-label="Confidence">medium</td></tr><tr><td data-label="Rule"><code>assert</code></td><td data-label="Trigger">Assertion failed</td><td data-label="Confidence">high</td></tr><tr><td data-label="Rule"><code>network</code></td><td data-label="Trigger">Network error / timeout / DNS</td><td data-label="Confidence">high</td></tr><tr><td data-label="Rule"><code>server-error</code></td><td data-label="Trigger">5xx</td><td data-label="Confidence">high</td></tr><tr><td data-label="Rule"><code>client-error</code></td><td data-label="Trigger">Other 4xx</td><td data-label="Confidence">high</td></tr><tr><td data-label="Rule"><code>engine</code></td><td data-label="Trigger">Configuration / engine error</td><td data-label="Confidence">medium</td></tr><tr><td data-label="Rule"><code>unknown</code></td><td data-label="Trigger">Fallback</td><td data-label="Confidence">low / medium</td></tr></tbody></table></div>
+<p>Available actions: <code>show-response</code>, <code>edit-vars</code>, <code>edit-assert</code>, <code>copy-issue</code>.</p>
+<h2 id="6-the-three-layers-of-notification">6. The Three Layers of Notification<a class="h-anchor" href="#6-the-three-layers-of-notification" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Layer</th><th>Where configured</th><th>Channels</th></tr></thead><tbody><tr><td data-label="Layer">In-flow notify node</td><td data-label="Where configured">Node parameters panel</td><td data-label="Channels">Webhook / Telegram / Bark</td></tr><tr><td data-label="Layer">Task notifications</td><td data-label="Where configured">Editor &quot;More → Notification Channels&quot;</td><td data-label="Channels">12 types</td></tr><tr><td data-label="Layer">System notifications / daily digest</td><td data-label="Where configured">Settings → Notifications and Pushes</td><td data-label="Channels">In-site + 11 external (max 10 entries)</td></tr></tbody></table></div>
+<h2 id="7-the-12-notification-channels">7. The 12 Notification Channels<a class="h-anchor" href="#7-the-12-notification-channels" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Channel</th><th>Required fields</th><th>Delivery</th></tr></thead><tbody><tr><td data-label="Channel">In-site notification</td><td data-label="Required fields">None</td><td data-label="Delivery">Written to the in-site bell</td></tr><tr><td data-label="Channel">Webhook</td><td data-label="Required fields"><code>url</code></td><td data-label="Delivery">POST; valid JSON uses <code>application/json</code>, otherwise text</td></tr><tr><td data-label="Channel">Bark</td><td data-label="Required fields"><code>url</code></td><td data-label="Delivery">GET <code>{url}/{title}/{body}</code></td></tr><tr><td data-label="Channel">Telegram</td><td data-label="Required fields"><code>token</code> + <code>chat</code></td><td data-label="Delivery">Bot API <code>sendMessage</code></td></tr><tr><td data-label="Channel">Server酱</td><td data-label="Required fields"><code>key</code></td><td data-label="Delivery"><code>sctapi.ftqq.com</code></td></tr><tr><td data-label="Channel">PushPlus</td><td data-label="Required fields"><code>token</code></td><td data-label="Delivery"><code>pushplus.plus</code></td></tr><tr><td data-label="Channel">DingTalk</td><td data-label="Required fields"><code>url</code>; optional <code>secret</code></td><td data-label="Delivery">Markdown; HMAC-SHA256 signature when secret is set</td></tr><tr><td data-label="Channel">WeCom</td><td data-label="Required fields"><code>url</code></td><td data-label="Delivery">Markdown</td></tr><tr><td data-label="Channel">Feishu</td><td data-label="Required fields"><code>url</code>; optional <code>secret</code></td><td data-label="Delivery">Text; signature when secret is set</td></tr><tr><td data-label="Channel">Gotify</td><td data-label="Required fields"><code>url</code> + <code>token</code>; <code>priority</code> 1–10</td><td data-label="Delivery"><code>{url}/message?token=</code></td></tr><tr><td data-label="Channel">ntfy</td><td data-label="Required fields"><code>topic</code>; <code>url</code> defaults to <code>https://ntfy.sh</code></td><td data-label="Delivery">POST <code>{url}/{topic}</code></td></tr><tr><td data-label="Channel">Email</td><td data-label="Required fields"><code>host</code> + <code>to</code>; port 465 / 587</td><td data-label="Delivery">Zero-dependency SMTP; 465 implicit TLS, 587 STARTTLS</td></tr></tbody></table></div>
+<blockquote><p>Task channels have no server-side required-field validation on save; missing fields return <code>{type, ok:false, error}</code> at send time. Click &quot;Test Send&quot; right after configuring.</p></blockquote>
+<h2 id="8-task-notification-configuration">8. Task Notification Configuration<a class="h-anchor" href="#8-task-notification-configuration" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Behavior</th></tr></thead><tbody><tr><td data-label="Field"><code>notify.onSuccess</code></td><td data-label="Behavior">Notify on success</td></tr><tr><td data-label="Field"><code>notify.onFailure</code></td><td data-label="Behavior">Notify on failure</td></tr><tr><td data-label="Field"><code>notify.template</code></td><td data-label="Behavior">Default <code>[CheckQ] {{flow.name}} {{status}}\n{{message}}</code>; supports <code>{{duration}}</code>, <code>{{time}}</code></td></tr><tr><td data-label="Field"><code>notify.channels[]</code></td><td data-label="Behavior">Multiple channels can be added</td></tr><tr><td data-label="Field">Trigger condition</td><td data-label="Behavior">Success with success notification on, or failure with failure notification on, and at least one channel</td></tr><tr><td data-label="Field">No notification</td><td data-label="Behavior">Cancelled runs, recovery probes</td></tr><tr><td data-label="Field">Result</td><td data-label="Behavior"><code>run.notify = {total, ok, failed[]}</code>; if all external channels fail, add an in-site alert</td></tr></tbody></table></div>
+<h2 id="9-system-notifications-and-daily-digest">9. System Notifications and Daily Digest<a class="h-anchor" href="#9-system-notifications-and-daily-digest" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Default / rule</th></tr></thead><tbody><tr><td data-label="Item">In-site notifications</td><td data-label="Default / rule">Always on, at most 200</td></tr><tr><td data-label="Item">External channels</td><td data-label="Default / rule">At most 10</td></tr><tr><td data-label="Item">Daily digest</td><td data-label="Default / rule">Off by default; <code>time</code> defaults to 08:00, <code>timezone</code> defaults to Asia/Shanghai</td></tr><tr><td data-label="Item">Statistics window</td><td data-label="Default / rule">Yesterday 00:00–23:59 in server local time</td></tr><tr><td data-label="Item">Empty day</td><td data-label="Default / rule"><code>skipEmpty</code> on by default, skip when there were no runs</td></tr><tr><td data-label="Item">Idempotency</td><td data-label="Default / rule">Send once per day; manual &quot;Send Now&quot; does not write the sent date</td></tr><tr><td data-label="Item">Catch-up</td><td data-label="Default / rule">Check 30 seconds after startup; send once if a stop caused a missed digest</td></tr></tbody></table></div>
+<h2 id="10-noise-reduction">10. Noise Reduction<a class="h-anchor" href="#10-noise-reduction" aria-label="Link to this section">#</a></h2>
+<ul><li>Check success / failure separately; by default only failures matter.</li><li>Skip empty days in the daily digest, do not repeat on the same day.</li><li>In-site notification cap of 200, dropping the oldest when exceeded.</li><li>All external channels failing → add one in-site notification to avoid &quot;silent notification failure&quot;.</li><li>Single-channel timeout is 15 seconds; each channel is sent once, with no automatic retry on failure.</li><li>No per-channel rate limit or cooldown; to reduce frequency, add jitter at the task scheduling layer or tighten notification conditions.</li></ul>
+<h2 id="11-troubleshooting-order">11. Troubleshooting Order<a class="h-anchor" href="#11-troubleshooting-order" aria-label="Link to this section">#</a></h2>
+<ol><li>Check the run state: <code>success</code> / <code>failed</code> / <code>cancelled</code>, and whether <code>timedOut</code> / <code>interrupted</code> is set.</li><li>Check the failed step&#39;s <code>errorType</code> and <code>run.diagnosis</code>.</li><li>Check assertion evidence: expected value, actual value, response snippet.</li><li>Check <code>run.attempts[]</code>: which attempt failed and whether backoff is still pending.</li><li>Notification not received: check <code>run.notify.failed[]</code> first, then &quot;Test Send&quot; to verify the channel configuration.</li></ol>
+    </article>
+<nav class="pager" aria-label="Docs">
+<a class="pager-link prev" href="./tasks.html" rel="prev"><span class="dir">← Previous</span><span class="ttl">Tasks &amp; flows</span></a><a class="pager-link next" href="./security.html" rel="next"><span class="dir">Next →</span><span class="ttl">Accounts &amp; security</span></a>
+</nav>
+    <footer class="site-foot" role="contentinfo">
+      <div class="foot-grid">
+        <div class="foot-about">
+          <a class="foot-logo" href="./index.html"><img src="../assets/brand/checkq-mark.svg" width="22" height="22" alt="" /><span>Check<em>Q</em></span></a>
+          <p>Open-source visual HTTP automation engine. This site covers framework capabilities only — no sign-in scripts, site rules or account data.</p>
+        </div>
+        <div class="foot-links">
+          <p class="foot-title">Project</p>
+          <ul>
+            <li><a href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/releases" target="_blank" rel="noopener noreferrer">Releases</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/blob/main/docs/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a></li>
+          </ul>
+        </div>
+        <div class="foot-links">
+          <p class="foot-title">Docs</p>
+          <ul>
+            <li><a href="./quickstart.html">Quick start</a></li>
+            <li><a href="./reference-api.html">API reference</a></li>
+            <li><a href="./reference-mcp.html">MCP tools</a></li>
+            <li><a href="./faq.html">FAQ</a></li>
+            <li><a href="./changelog.html">Changelog</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-meta">
+        <p>v0.6.6 · built 2026-12-08 03:37 UTC · by <code>tools/build-wiki.cjs</code> from <code>docs/</code> and built-in pages</p>
+        <p><a class="to-top" href="#top">↑ Back to top</a></p>
+      </div>
+    </footer>
+  </main>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

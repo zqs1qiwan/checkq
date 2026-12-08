@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-mode="dark" data-base="./">
+<html lang="zh-CN" data-mode="dark" data-base="./" data-search="./search-index.json">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -28,20 +28,19 @@
 <link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png" />
 <link rel="stylesheet" href="./assets/style.css" />
 <link rel="sitemap" type="application/xml" href="https://zqs1qiwan.github.io/checkq/sitemap.xml" />
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zqs1qiwan.github.io/checkq/#website","url":"https://zqs1qiwan.github.io/checkq/","name":"CheckQ 文档","inLanguage":"zh-CN","description":"CheckQ 是开源的可视化 HTTP 自动化流程引擎：积木式流程、调度与失败重试、日志与通知、模板联动、REST API 与 MCP。","publisher":{"@type":"Organization","name":"CheckQ","url":"https://github.com/zqs1qiwan/checkq","logo":{"@type":"ImageObject","url":"https://zqs1qiwan.github.io/checkq/assets/brand/checkq-mark.svg","width":120,"height":120}}},{"@type":"TechArticle","@id":"https://zqs1qiwan.github.io/checkq/tasks.html#article","headline":"任务与流程","name":"任务与流程","description":"CheckQ 任务与流程：节点类型、流程变量与表达式、任务分组与折叠、独立 cron 调度与任务级退避重试、模板自动跟随、编辑器效率与点选生成逻辑。","url":"https://zqs1qiwan.github.io/checkq/tasks.html","mainEntityOfPage":"https://zqs1qiwan.github.io/checkq/tasks.html","inLanguage":"zh-CN","dateModified":"2026-11-27","isPartOf":{"@id":"https://zqs1qiwan.github.io/checkq/#website"},"image":"https://zqs1qiwan.github.io/checkq/assets/social-preview.png","publisher":{"@type":"Organization","name":"CheckQ","url":"https://github.com/zqs1qiwan/checkq"}}]}</script>
-<script>(function(){try{var k='checkq-wiki-theme';var s=window.localStorage.getItem(k);var m=(s==='light'||s==='dark')?s:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');document.documentElement.setAttribute('data-mode',m);}catch(e){}document.documentElement.classList.add('js');})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zqs1qiwan.github.io/checkq/#website","url":"https://zqs1qiwan.github.io/checkq/","name":"CheckQ 文档","inLanguage":"zh-CN","description":"CheckQ 是开源的可视化 HTTP 自动化流程引擎：积木式流程、调度与失败重试、日志与通知、模板联动、REST API 与 MCP。","publisher":{"@type":"Organization","name":"CheckQ","url":"https://github.com/zqs1qiwan/checkq","logo":{"@type":"ImageObject","url":"https://zqs1qiwan.github.io/checkq/assets/brand/checkq-mark.svg","width":120,"height":120}}},{"@type":"TechArticle","@id":"https://zqs1qiwan.github.io/checkq/tasks.html#article","headline":"任务与流程","name":"任务与流程","description":"CheckQ 任务与流程：节点类型、流程变量与表达式、任务分组与折叠、独立 cron 调度与任务级退避重试、模板自动跟随、编辑器效率与点选生成逻辑。","url":"https://zqs1qiwan.github.io/checkq/tasks.html","mainEntityOfPage":"https://zqs1qiwan.github.io/checkq/tasks.html","inLanguage":"zh-CN","dateModified":"2026-12-08","isPartOf":{"@id":"https://zqs1qiwan.github.io/checkq/#website"},"image":"https://zqs1qiwan.github.io/checkq/assets/social-preview.png","publisher":{"@type":"Organization","name":"CheckQ 文档","url":"https://github.com/zqs1qiwan/checkq"}}]}</script>
+<script>(function(){try{var k='checkq-wiki-theme';var s=window.localStorage.getItem(k);var m=(s==='light'||s==='dark')?s:'dark';document.documentElement.setAttribute('data-mode',m);}catch(e){}document.documentElement.classList.add('js');})();</script>
 <noscript><style>.copy-btn,.search{display:none !important}</style></noscript>
 </head>
 <body id="top">
 <a class="skip-link" href="#main">跳到正文</a>
 <header class="topbar">
-  <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="打开文档导航">
+  <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="文档">
     <svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
   </button>
   <a class="brand" href="./index.html">
     <img class="brand-mark" src="./assets/brand/checkq-mark.svg" width="26" height="26" alt="" />
     <span class="brand-word">Check<em>Q</em></span>
-    <span class="brand-ver">v0.6.6</span>
   </a>
   <span class="topbar-title">文档</span>
   <div class="topbar-links">
@@ -52,6 +51,7 @@
     <svg class="ico ico-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
     <svg class="ico ico-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
   </button>
+  <a class="lang-toggle" id="lang-toggle" href="./en/tasks.html" aria-label="Switch to English" title="Switch to English">EN</a>
 </header>
 <div class="shell">
   <aside class="sidenav" id="sidenav" aria-label="文档导航">
@@ -60,13 +60,22 @@
         <label class="sr-only" for="search">搜索文档</label>
         <input id="search" class="search-input" type="search" placeholder="搜索文档…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-haspopup="listbox" />
         <kbd class="search-hint" aria-hidden="true">/</kbd>
-        <div class="search-results" id="results" role="listbox" aria-label="搜索结果" hidden></div>
+        <div class="search-results" id="results" role="listbox" aria-label="搜索文档" hidden></div>
         <p class="sr-only" id="search-status" role="status" aria-live="polite"></p>
       </div>
       <nav class="sidenav-nav" aria-label="文档页面">
 <p class="nav-group">入门</p><a class="nav-link" href="./index.html">概览<em>CheckQ 能做什么</em></a>
 <a class="nav-link" href="./quickstart.html">快速开始<em>3 步跑通第一个任务</em></a>
-<p class="nav-group">使用</p><a class="nav-link is-active" href="./tasks.html" aria-current="page">任务与流程<em>节点、变量、分组、调度、重试</em></a>
+<p class="nav-group">使用</p><a class="nav-link is-active" href="./tasks.html" aria-current="page">任务与流程<em>节点、变量、分组、调度、重试</em></a><div class="sidenav-subitems"><a class="sidenav-subitem" href="#1-节点类型" data-sec="1-节点类型">1. 节点类型</a>
+<a class="sidenav-subitem" href="#2-http-请求节点" data-sec="2-http-请求节点">2. HTTP 请求节点</a>
+<a class="sidenav-subitem" href="#3-条件赋值与提取" data-sec="3-条件赋值与提取">3. 条件、赋值与提取</a>
+<a class="sidenav-subitem" href="#4-变量与表达式" data-sec="4-变量与表达式">4. 变量与表达式</a>
+<a class="sidenav-subitem" href="#5-分组" data-sec="5-分组">5. 分组</a>
+<a class="sidenav-subitem" href="#6-调度" data-sec="6-调度">6. 调度</a>
+<a class="sidenav-subitem" href="#7-失败重试与自动停用" data-sec="7-失败重试与自动停用">7. 失败重试与自动停用</a>
+<a class="sidenav-subitem" href="#8-模板" data-sec="8-模板">8. 模板</a>
+<a class="sidenav-subitem" href="#9-导入与点选生成" data-sec="9-导入与点选生成">9. 导入与点选生成</a>
+<a class="sidenav-subitem" href="#10-运行状态" data-sec="10-运行状态">10. 运行状态</a></div>
 <a class="nav-link" href="./logs.html">日志与通知<em>运行记录、连续日志、通知渠道</em></a>
 <a class="nav-link" href="./security.html">账号与安全<em>多用户、两步验证、凭据保护</em></a>
 <a class="nav-link" href="./deploy.html">部署与备份<em>Docker、数据目录、备份恢复</em></a>
@@ -80,45 +89,59 @@
       </nav>
       <div class="sidenav-foot">
         <a href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
-        <a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">反馈问题</a>
+        <a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a>
       </div>
     </div>
   </aside>
   <div class="scrim" id="scrim" hidden></div>
   <main class="main" id="main" tabindex="-1">
-    <nav class="crumbs" aria-label="面包屑"><a href="./index.html">文档</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">任务与流程</span></nav>
-    <details class="toc-mobile">
-<summary>本页目录</summary>
-<nav class="toc-nav toc-nav-mobile" aria-label="本页目录"><p class="toc-title">本页目录</p>
-<a class="toc-l2" href="#节点类型">节点类型</a>
-<a class="toc-l2" href="#变量与表达式">变量与表达式</a>
-<a class="toc-l2" href="#任务分组-折叠">任务分组 / 折叠</a>
-<a class="toc-l2" href="#调度与失败重试">调度与失败重试</a>
-<a class="toc-l2" href="#模板">模板</a>
-<a class="toc-l2" href="#编辑器效率">编辑器效率</a>
-<a class="toc-l2" href="#点选生成逻辑">点选生成逻辑</a>
-</nav>
-</details>
+    <nav class="crumbs" aria-label="文档"><a href="./index.html">文档</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">任务与流程</span></nav>
     <article class="doc">
 <h1 id="任务与流程">任务与流程<a class="h-anchor" href="#任务与流程" aria-label="本节永久链接">#</a></h1>
-<p class="doc-meta"><span>v0.6.6</span><span>更新于 2026-11-27</span><a class="edit-link" href="https://github.com/zqs1qiwan/checkq/edit/main/tools/build-wiki.cjs" target="_blank" rel="noopener noreferrer">在 GitHub 编辑此页 ↗</a></p>
-<h2 id="节点类型">节点类型<a class="h-anchor" href="#节点类型" aria-label="本节永久链接">#</a></h2>
-<div class="table-wrap"><table><thead><tr><th>类型</th><th>用途</th></tr></thead><tbody><tr><td>HTTP 请求</td><td>方法 / URL / 头 / 体 / 断言 / 超时 / 后端(fetch·curl) / 编码 / 代理 / 重试</td></tr><tr><td>条件判断</td><td>jexl 表达式分流（真→true 出口，假→false 出口）</td></tr><tr><td>赋值</td><td>变量或表达式求值</td></tr><tr><td>提取</td><td>正则 / JSON 路径 / 响应头 / Set-Cookie</td></tr><tr><td>延迟 / 随机延迟</td><td>固定或区间等待（避开整点风控）</td></tr><tr><td>日志</td><td>输出人话日志（默认唯一可见的日志）</td></tr><tr><td>通知</td><td>流程内自定义推送</td></tr><tr><td>脚本</td><td>JS 沙箱（vars/last/steps 只读，1s 超时）</td></tr><tr><td>遍历</td><td>数组逐项循环（上限 50 轮）</td></tr></tbody></table></div>
-<h2 id="变量与表达式">变量与表达式<a class="h-anchor" href="#变量与表达式" aria-label="本节永久链接">#</a></h2>
-<ul><li>流程变量在编辑器「流程变量」面板维护；敏感值（cookie / token / 密码）<strong>落盘加密</strong>，API 返回明文以便编辑。</li><li>模板语法：<code>{{var}}</code>、<code>{{x|urlencode}}</code>、<code>{{x|num}}</code>、<code>{{x|sha256}}</code>、<code>{{now:%Y-%m-%d}}</code></li><li>表达式：<code>=last.json.code == 0</code>（<code>vars.xxx</code> 取变量，<code>last</code> 是上一个响应）</li></ul>
-<h2 id="任务分组-折叠">任务分组 / 折叠<a class="h-anchor" href="#任务分组-折叠" aria-label="本节永久链接">#</a></h2>
-<ul><li>每个任务可设置 <code>分组</code>（≤40 字符；留空=未分组）；批量勾选后「分组…」可一次归入。</li><li>列表按组折叠：组头显示任务数、启用数、今日成功 / 失败 / 成功率、下次调度；点击组头或「展开/折叠」切换。</li><li>≥8 个任务的分组默认收起；折叠状态保存在浏览器本地；搜索/筛选时自动展开，避免搜到的任务藏在收起组里。</li><li>只影响列表展示，不改变调度与执行；今日统计按服务器本地日期实时计算。</li></ul>
-<h2 id="调度与失败重试">调度与失败重试<a class="h-anchor" href="#调度与失败重试" aria-label="本节永久链接">#</a></h2>
-<ul><li>每个任务独立 cron + 时区 + 抖动（0-N 分钟）；空 cron = 只手动运行。</li><li>调度弹窗里可随时启用 / 停用；首页健康条显示「下一次调度」及是哪个任务。</li><li><strong>任务级失败重试</strong>（默认开启）：最多 3 次尝试、指数退避 5 秒起、随机抖动、单次等待上限 5 分钟；只有最后一次仍失败才判定任务失败。可选线性 / 固定间隔，也可关闭。</li><li>调试运行不重试；上一次运行或退避尚未结束时，调度会跳过这一拍，避免堆积。</li><li>节点级重试（http 节点配置）是同一次执行内立刻重发，与任务级重试互补。</li></ul>
-<h2 id="模板">模板<a class="h-anchor" href="#模板" aria-label="本节永久链接">#</a></h2>
-<ul><li>存为模板会带走节点 / 连线 / 变量 / 日志 / 通知。</li><li>派生任务 = 模板 + 各自参数：<strong>模板的流程图与日志配置一改，所有派生任务立刻跟随，无需任何同步操作</strong>；没有「更新到模板版本」按钮或「待更新」标记。通知渠道在创建时复制，之后各任务独立维护；默认变量只补缺、不覆盖任务已有值。</li><li>派生任务改了脚本内容（忽略节点坐标）会自动转成独立任务；变量值、通知渠道保留，日志配置随模板。</li><li>模板删除后，已建任务回退到自己保存的最后一份流程图，不受影响。</li><li>从模板创建任务时逐个覆盖变量；敏感默认值在模板导出时自动脱敏。</li><li>模板市场：「模板」页可从 JSON 索引地址批量导入。</li></ul>
-<aside class="callout callout-important" role="note"><p class="callout-title">模板就是唯一真相</p><p>模板一改，派生任务的流程图与日志配置立刻跟随；不存在也不需要「同步模板」这类手动操作。</p></aside>
-<h2 id="编辑器效率">编辑器效率<a class="h-anchor" href="#编辑器效率" aria-label="本节永久链接">#</a></h2>
-<ul><li><strong>撤销 / 重做</strong>：Ctrl+Z / Ctrl+Shift+Z（或 Ctrl+Y），保留 50 步；「更多」菜单也有按钮。</li><li><strong>复制 / 粘贴节点</strong>：Ctrl+C / Ctrl+V；复制选中节点与两端都在选区内的连线，粘贴自动偏移 24px。</li><li><strong>整理布局</strong>：按连线层级从左到右自动排列（「整理」按钮或「更多 → 整理布局」），完成后自动 fitView。</li><li><strong>MiniMap</strong>：右下角缩略图，可拖拽定位。</li><li><strong>画布 ↔ 日志联动</strong>：点击日志步骤 → 画布选中并居中；点击画布节点 → 日志抽屉滚到对应步骤并短暂高亮。</li><li><strong>导出 HAR</strong>：运行抽屉「导出 HAR」，只含本次运行的 HTTP 步骤，敏感值替换为 <code>***</code>，响应体沿用日志截断长度。</li></ul>
-<h2 id="点选生成逻辑">点选生成逻辑<a class="h-anchor" href="#点选生成逻辑" aria-label="本节永久链接">#</a></h2>
-<p>在编辑器里运行一次 → 日志里展开响应 → 点任意 JSON 值或划选文字 → 选择用途（存为变量 / 断言成功 / 记录到日志 / 加进通知）→ 自动生成标准节点并接到链尾。</p>
+<p class="doc-meta"><span>v0.6.6</span><span>更新于 2026-12-08</span><a class="edit-link" href="https://github.com/zqs1qiwan/checkq/edit/main/docs/wiki-src/tasks.md" target="_blank" rel="noopener noreferrer">在 GitHub 编辑此页 ↗</a></p>
+<p>CheckQ 的任务是一条从起点到出口的流程图。节点负责动作，连线决定走向，变量在节点之间传递数据。</p>
+<h2 id="1-节点类型">1. 节点类型<a class="h-anchor" href="#1-节点类型" aria-label="本节永久链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>类型</th><th>界面标签</th><th>出口</th><th>用途</th></tr></thead><tbody><tr><td data-label="类型"><code>http</code></td><td data-label="界面标签">HTTP 请求</td><td data-label="出口">成功 / 失败</td><td data-label="用途">发请求、断言、保存响应</td></tr><tr><td data-label="类型"><code>condition</code></td><td data-label="界面标签">条件判断</td><td data-label="出口">真 / 假</td><td data-label="用途">jexl 表达式分流</td></tr><tr><td data-label="类型"><code>set</code></td><td data-label="界面标签">赋值</td><td data-label="出口">下一步</td><td data-label="用途">文本模板或表达式写入变量</td></tr><tr><td data-label="类型"><code>extract</code></td><td data-label="界面标签">提取</td><td data-label="出口">下一步</td><td data-label="用途">正则 / JSON 路径 / 响应头 / Set-Cookie</td></tr><tr><td data-label="类型"><code>delay</code></td><td data-label="界面标签">延迟</td><td data-label="出口">下一步</td><td data-label="用途">固定等待 N 秒（≤300）</td></tr><tr><td data-label="类型"><code>random-delay</code></td><td data-label="界面标签">随机延迟</td><td data-label="出口">下一步</td><td data-label="用途">区间随机等待（≤300）</td></tr><tr><td data-label="类型"><code>log</code></td><td data-label="界面标签">日志</td><td data-label="出口">下一步</td><td data-label="用途">输出人话日志</td></tr><tr><td data-label="类型"><code>notify</code></td><td data-label="界面标签">通知</td><td data-label="出口">下一步</td><td data-label="用途">流程内推送（Webhook / Telegram / Bark）</td></tr><tr><td data-label="类型"><code>script</code></td><td data-label="界面标签">脚本（JS 沙箱）</td><td data-label="出口">下一步</td><td data-label="用途">独立子进程计算并返回变量</td></tr><tr><td data-label="类型"><code>foreach</code></td><td data-label="界面标签">遍历</td><td data-label="出口">每项 / 结束</td><td data-label="用途">数组逐项循环（≤50 轮）</td></tr></tbody></table></div>
+<h2 id="2-http-请求节点">2. HTTP 请求节点<a class="h-anchor" href="#2-http-请求节点" aria-label="本节永久链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>字段</th><th>说明</th><th>默认</th></tr></thead><tbody><tr><td data-label="字段"><code>method</code></td><td data-label="说明">GET / POST / PUT / DELETE / PATCH / HEAD</td><td data-label="默认">GET</td></tr><tr><td data-label="字段"><code>url</code></td><td data-label="说明">支持 <code>{{变量}}</code> 模板</td><td data-label="默认">—</td></tr><tr><td data-label="字段"><code>headers[]</code></td><td data-label="说明">名称 / 值 / 是否启用；值支持模板</td><td data-label="默认">—</td></tr><tr><td data-label="字段"><code>body</code></td><td data-label="说明">仅非 GET / HEAD 发送</td><td data-label="默认">—</td></tr><tr><td data-label="字段"><code>timeout</code></td><td data-label="说明">秒，最小 1</td><td data-label="默认">30</td></tr><tr><td data-label="字段"><code>backend</code></td><td data-label="说明"><code>fetch</code> / <code>curl</code>；curl 的 TLS 指纹不同，用于绕过指纹风控</td><td data-label="默认">fetch</td></tr><tr><td data-label="字段"><code>charset</code></td><td data-label="说明">auto / utf-8 / gbk / gb2312 / big5</td><td data-label="默认">auto</td></tr><tr><td data-label="字段"><code>proxy.url</code></td><td data-label="说明">代理地址，支持变量</td><td data-label="默认">—</td></tr><tr><td data-label="字段"><code>retry</code></td><td data-label="说明">节点级重试：次数 0–5、退避毫秒、触发条件</td><td data-label="默认">关</td></tr><tr><td data-label="字段"><code>asserts[]</code></td><td data-label="说明">正则断言或表达式断言</td><td data-label="默认">—</td></tr><tr><td data-label="字段"><code>allowedOrigin</code></td><td data-label="说明">只允许指定协议 / 主机 / 端口</td><td data-label="默认">不限</td></tr></tbody></table></div>
+<p>行为要点：</p>
+<ul><li>URL、请求头、请求体、代理都会在运行时渲染模板；缺失变量渲染为空并记录。</li><li>请求头名称统一小写；显式 <code>cookie</code> 头优先于 Cookie 罐。</li><li>带请求头 / 请求体 / 查询参数时，自动跳转只允许同源，最多 20 次。</li><li>响应体默认上限 2MB，超限立即中断；响应按 charset 解码，未知编码回退 UTF-8。</li><li>断言全部通过才走「成功」；任一失败走「失败」，节点级重试按配置生效。</li></ul>
+<h2 id="3-条件赋值与提取">3. 条件、赋值与提取<a class="h-anchor" href="#3-条件赋值与提取" aria-label="本节永久链接">#</a></h2>
+<h3 id="条件判断">条件判断<a class="h-anchor" href="#条件判断" aria-label="本节永久链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody><tr><td data-label="字段"><code>expr</code></td><td data-label="说明">jexl 表达式，上下文 <code>{vars, last, steps}</code></td></tr></tbody></table></div>
+<p>真走 <code>true</code> 出口，假走 <code>false</code> 出口；表达式异常时该步骤失败。</p>
+<h3 id="赋值">赋值<a class="h-anchor" href="#赋值" aria-label="本节永久链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>字段</th><th>说明</th></tr></thead><tbody><tr><td data-label="字段"><code>name</code></td><td data-label="说明">变量名；<code>__proto__</code> / <code>constructor</code> / <code>prototype</code> 被忽略</td></tr><tr><td data-label="字段"><code>value</code></td><td data-label="说明">文本模板；以 <code>=</code> 开头按 jexl 表达式求值</td></tr></tbody></table></div>
+<h3 id="提取">提取<a class="h-anchor" href="#提取" aria-label="本节永久链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>模式</th><th>关键字段</th><th>行为</th></tr></thead><tbody><tr><td data-label="模式"><code>regex</code></td><td data-label="关键字段"><code>from</code>、<code>re</code>、<code>flags</code>、<code>name</code>、<code>optional</code></td><td data-label="行为">取第 1 个捕获组</td></tr><tr><td data-label="模式"><code>json</code></td><td data-label="关键字段"><code>path</code>、<code>name</code>、<code>optional</code></td><td data-label="行为">点路径，数组用数字下标</td></tr><tr><td data-label="模式"><code>header</code></td><td data-label="关键字段"><code>headerName</code>、<code>name</code>、<code>optional</code></td><td data-label="行为">响应头，小写匹配</td></tr><tr><td data-label="模式"><code>setCookie</code></td><td data-label="关键字段"><code>cookieFilter</code>、<code>name</code>、<code>optional</code></td><td data-label="行为">合并该响应全部 Set-Cookie</td></tr></tbody></table></div>
+<p><code>optional:true</code> 表示「未命中不失败」；默认 UI 就是勾选状态。需要严格校验时关掉。</p>
+<h2 id="4-变量与表达式">4. 变量与表达式<a class="h-anchor" href="#4-变量与表达式" aria-label="本节永久链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>能力</th><th>语法 / 行为</th></tr></thead><tbody><tr><td data-label="能力">变量插值</td><td data-label="语法 / 行为"><code>{{var}}</code>、<code>{{user.email}}</code>；缺失变量渲染为空</td></tr><tr><td data-label="能力">过滤器</td><td data-label="语法 / 行为"><code>urlencode</code>、<code>urldecode</code>、<code>json</code>、<code>base64</code>、<code>base64decode</code>、<code>md5</code>、<code>sha1</code>、<code>sha256</code>、<code>hex</code>、<code>upper</code>、<code>lower</code>、<code>trim</code>、<code>int</code>、<code>float</code>、<code>num</code>、<code>default</code>、<code>striptags</code>、<code>timestamp</code>、<code>now</code></td></tr><tr><td data-label="能力">函数</td><td data-label="语法 / 行为"><code>md5</code>、<code>sha1</code>、<code>sha256</code>、<code>multiply</code>、<code>divide</code>、<code>add</code>、<code>sub</code>、<code>int</code>、<code>float</code>、<code>str</code>、<code>urlencode</code>、<code>quote_chinese</code>、<code>b64encode</code>、<code>b64decode</code></td></tr><tr><td data-label="能力">fallback</td><td data-label="语法 / 行为"><code>{{ua or &#39;默认UA&#39;}}</code>，取第一个真值</td></tr><tr><td data-label="能力">伪函数</td><td data-label="语法 / 行为"><code>{{timestamp}}</code>、<code>{{timestamp:ms}}</code>、<code>{{now:%Y-%m-%d %H:%M:%S}}</code></td></tr><tr><td data-label="能力">表达式</td><td data-label="语法 / 行为"><code>=last.json.code == 0</code>（赋值节点以 <code>=</code> 开头）</td></tr><tr><td data-label="能力">上下文</td><td data-label="语法 / 行为"><code>vars</code>（流程变量）、<code>last</code>（上一个响应）、<code>steps</code>（按节点 ID 的历史响应）</td></tr></tbody></table></div>
+<p><code>last</code> 包含 <code>status</code>、<code>statusText</code>、<code>headers</code>、<code>text</code>、<code>json</code>、<code>ms</code>、<code>setCookies</code>。敏感名变量（cookie / token / password 等）在日志里整体显示为 <code>***</code>。</p>
+<h2 id="5-分组">5. 分组<a class="h-anchor" href="#5-分组" aria-label="本节永久链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>能力</th><th>事实</th></tr></thead><tbody><tr><td data-label="能力">分组名</td><td data-label="事实">去空白、压缩连续空格、≤40 字符；空串 = 未分组</td></tr><tr><td data-label="能力">列表折叠</td><td data-label="事实">组头显示任务数、启用数、今日成功 / 失败 / 成功率、下次调度</td></tr><tr><td data-label="能力">默认收起</td><td data-label="事实">≥8 个任务的分组首次默认收起；状态存 localStorage</td></tr><tr><td data-label="能力">搜索</td><td data-label="事实">搜索 / 筛选时自动展开</td></tr><tr><td data-label="能力">批量归组</td><td data-label="事实">批量模式「分组…」，单次最多 200 个</td></tr><tr><td data-label="能力">嵌套</td><td data-label="事实">不支持，只有一级 <code>group</code> 字符串</td></tr></tbody></table></div>
+<h2 id="6-调度">6. 调度<a class="h-anchor" href="#6-调度" aria-label="本节永久链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>项</th><th>事实</th></tr></thead><tbody><tr><td data-label="项">触发条件</td><td data-label="事实"><code>enabled</code> 为真且 <code>cron</code> 非空</td></tr><tr><td data-label="项">cron</td><td data-label="事实">5 段表达式，例如 <code>30 8 * * *</code>；留空 = 只手动运行</td></tr><tr><td data-label="项">时区</td><td data-label="事实">每任务独立，默认 <code>Asia/Shanghai</code></td></tr><tr><td data-label="项">抖动</td><td data-label="事实">cron 触发后随机延迟 0–N 分钟，服务端收敛 0–30</td></tr><tr><td data-label="项">重叠</td><td data-label="事实">上一次运行 / 退避 / 排队未结束 → 跳过这一拍</td></tr><tr><td data-label="项">同任务并发</td><td data-label="事实">串行，FIFO</td></tr><tr><td data-label="项">全局并发</td><td data-label="事实">默认 4，可调 1–16</td></tr><tr><td data-label="项">排队</td><td data-label="事实">先落库，状态 <code>queued</code></td></tr><tr><td data-label="项">运行超时</td><td data-label="事实">默认 30 分钟，可按任务覆盖</td></tr></tbody></table></div>
+<h2 id="7-失败重试与自动停用">7. 失败重试与自动停用<a class="h-anchor" href="#7-失败重试与自动停用" aria-label="本节永久链接">#</a></h2>
+<h3 id="任务级重试">任务级重试<a class="h-anchor" href="#任务级重试" aria-label="本节永久链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>项</th><th>默认</th></tr></thead><tbody><tr><td data-label="项">启用</td><td data-label="默认">开</td></tr><tr><td data-label="项">最多尝试</td><td data-label="默认">3 次（范围 1–10）</td></tr><tr><td data-label="项">退避</td><td data-label="默认">指数（可选线性 / 固定）</td></tr><tr><td data-label="项">首次等待</td><td data-label="默认">5 秒（范围 1–60）</td></tr><tr><td data-label="项">最长等待</td><td data-label="默认">5 分钟（范围 1–30）</td></tr><tr><td data-label="项">抖动</td><td data-label="默认">开（equal jitter）</td></tr></tbody></table></div>
+<p>只有最后一次仍失败才判任务失败；成功即停。调试运行与恢复探测不重试。</p>
+<h3 id="节点级重试">节点级重试<a class="h-anchor" href="#节点级重试" aria-label="本节永久链接">#</a></h3>
+<p>只作用于 HTTP 节点：网络错误，或断言失败且触发条件不是「仅错误」。等待是线性的 <code>backoffMs × attempt</code>，<code>backoffMs</code> 最小 500ms。</p>
+<h3 id="连续失败自动停用">连续失败自动停用<a class="h-anchor" href="#连续失败自动停用" aria-label="本节永久链接">#</a></h3>
+<p>仅调度触发的失败会触发：关闭 <code>enabled</code>，写 <code>pausedAt</code> / <code>pausedReason</code>，重建调度。用户重新勾选「启用定时调度」即恢复。手动运行与调试运行不影响调度。</p>
+<h3 id="自动恢复探测默认关">自动恢复探测（默认关）<a class="h-anchor" href="#自动恢复探测默认关" aria-label="本节永久链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>项</th><th>默认</th></tr></thead><tbody><tr><td data-label="项">启用</td><td data-label="默认">关</td></tr><tr><td data-label="项">间隔</td><td data-label="默认">60 分钟（范围 30–1440）</td></tr><tr><td data-label="项">最多探测</td><td data-label="默认">2 次（范围 1–5）</td></tr></tbody></table></div>
+<p>只对「已停用且有 pausedAt」的任务生效；真实运行、静默、不发送任务通知。成功后自动启用，失败到上限写站内通知。凭据失效 / 风控类失败跳过探测。</p>
+<h2 id="8-模板">8. 模板<a class="h-anchor" href="#8-模板" aria-label="本节永久链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>行为</th><th>事实</th></tr></thead><tbody><tr><td data-label="行为">存为模板</td><td data-label="事实">带走节点、连线、变量、日志、通知</td></tr><tr><td data-label="行为">派生任务</td><td data-label="事实">任务 = 模板 + 自己的参数</td></tr><tr><td data-label="行为">通知渠道</td><td data-label="事实">创建时复制，之后各任务独立</td></tr><tr><td data-label="行为">默认变量</td><td data-label="事实">只补缺、不覆盖任务已有值</td></tr><tr><td data-label="行为">自动脱钩</td><td data-label="事实">派生任务改了脚本内容（忽略坐标）→ 转为独立任务</td></tr><tr><td data-label="行为">删除模板</td><td data-label="事实">已建任务保留最后一份流程图，照常可跑</td></tr><tr><td data-label="行为">模板导出</td><td data-label="事实">敏感变量默认值置空</td></tr><tr><td data-label="行为">CSV 批量建任务</td><td data-label="事实">表头可用 <code>name</code>、<code>note</code> + 模板变量名</td></tr><tr><td data-label="行为">模板市场</td><td data-label="事实">索引 ≤500 条，单模板 ≤1MB，sha256 校验</td></tr></tbody></table></div>
+<h2 id="9-导入与点选生成">9. 导入与点选生成<a class="h-anchor" href="#9-导入与点选生成" aria-label="本节永久链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>入口</th><th>行为</th></tr></thead><tbody><tr><td data-label="入口">导入 HAR</td><td data-label="行为">浏览器 HAR / QD 模板 → 原生节点；跳过静态资源与统计请求；生成的任务默认不启用</td></tr><tr><td data-label="入口">导入 cURL</td><td data-label="行为">返回单个 HTTP 节点配置，不创建任务</td></tr><tr><td data-label="入口">复制为 curl</td><td data-label="行为">从 HTTP 节点生成等价 curl，变量代入当前值</td></tr><tr><td data-label="入口">快速组装</td><td data-label="行为">一句话 → URL / 方法 / 成功词 → HTTP + 日志两节点，默认 cron <code>0 8 * * *</code>、不启用</td></tr><tr><td data-label="入口">运行后点响应</td><td data-label="行为">点 JSON 值或划选文字 → 存为变量 / 断言成功 / 记录日志 / 加进通知</td></tr></tbody></table></div>
+<h2 id="10-运行状态">10. 运行状态<a class="h-anchor" href="#10-运行状态" aria-label="本节永久链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>状态</th><th>含义</th></tr></thead><tbody><tr><td data-label="状态"><code>queued</code></td><td data-label="含义">排队中</td></tr><tr><td data-label="状态"><code>running</code></td><td data-label="含义">运行中</td></tr><tr><td data-label="状态"><code>success</code></td><td data-label="含义">成功</td></tr><tr><td data-label="状态"><code>failed</code></td><td data-label="含义">失败（可能带 <code>timedOut</code> / <code>interrupted</code>）</td></tr><tr><td data-label="状态"><code>cancelled</code></td><td data-label="含义">人工取消，不触发自动停用与通知</td></tr></tbody></table></div>
+<p>触发类型：<code>manual</code> / <code>cron</code> / <code>debug</code> / <code>probe</code>。每次运行记录 <code>attempts[]</code>，包含每次尝试的耗时、结果、下一次等待。</p>
     </article>
-<nav class="pager" aria-label="页面翻页">
+<nav class="pager" aria-label="文档">
 <a class="pager-link prev" href="./quickstart.html" rel="prev"><span class="dir">← 上一页</span><span class="ttl">快速开始</span></a><a class="pager-link next" href="./logs.html" rel="next"><span class="dir">下一页 →</span><span class="ttl">日志与通知</span></a>
 </nav>
     <footer class="site-foot" role="contentinfo">
@@ -149,22 +172,11 @@
         </div>
       </div>
       <div class="foot-meta">
-        <p>v0.6.6 · 生成于 2026-11-27 14:39 UTC · 由 <code>tools/build-wiki.cjs</code> 从 <code>docs/</code> 与内置页面生成</p>
+        <p>v0.6.6 · 生成于 2026-12-08 03:37 UTC · 由 <code>tools/build-wiki.cjs</code> 从 <code>docs/</code> 与内置页面生成</p>
         <p><a class="to-top" href="#top">↑ 返回顶部</a></p>
       </div>
     </footer>
   </main>
-  <aside class="toc-col" aria-label="本页目录">
-<nav class="toc-nav" aria-label="本页目录"><p class="toc-title">本页目录</p>
-<a class="toc-l2" href="#节点类型">节点类型</a>
-<a class="toc-l2" href="#变量与表达式">变量与表达式</a>
-<a class="toc-l2" href="#任务分组-折叠">任务分组 / 折叠</a>
-<a class="toc-l2" href="#调度与失败重试">调度与失败重试</a>
-<a class="toc-l2" href="#模板">模板</a>
-<a class="toc-l2" href="#编辑器效率">编辑器效率</a>
-<a class="toc-l2" href="#点选生成逻辑">点选生成逻辑</a>
-</nav>
-</aside>
 </div>
 <script src="./assets/site.js" defer></script>
 </body>

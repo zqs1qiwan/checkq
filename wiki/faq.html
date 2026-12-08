@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-mode="dark" data-base="./">
+<html lang="zh-CN" data-mode="dark" data-base="./" data-search="./search-index.json">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -28,20 +28,19 @@
 <link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png" />
 <link rel="stylesheet" href="./assets/style.css" />
 <link rel="sitemap" type="application/xml" href="https://zqs1qiwan.github.io/checkq/sitemap.xml" />
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zqs1qiwan.github.io/checkq/#website","url":"https://zqs1qiwan.github.io/checkq/","name":"CheckQ 文档","inLanguage":"zh-CN","description":"CheckQ 是开源的可视化 HTTP 自动化流程引擎：积木式流程、调度与失败重试、日志与通知、模板联动、REST API 与 MCP。","publisher":{"@type":"Organization","name":"CheckQ","url":"https://github.com/zqs1qiwan/checkq","logo":{"@type":"ImageObject","url":"https://zqs1qiwan.github.io/checkq/assets/brand/checkq-mark.svg","width":120,"height":120}}},{"@type":"TechArticle","@id":"https://zqs1qiwan.github.io/checkq/faq.html#article","headline":"常见问题","name":"常见问题","description":"CheckQ 常见问题与处理：找不到入口节点、HTTP 400 与超时、变量未定义、通知太吵、忘记密码或两步验证码、API Key 权限不足。","url":"https://zqs1qiwan.github.io/checkq/faq.html","mainEntityOfPage":"https://zqs1qiwan.github.io/checkq/faq.html","inLanguage":"zh-CN","dateModified":"2026-11-27","isPartOf":{"@id":"https://zqs1qiwan.github.io/checkq/#website"},"image":"https://zqs1qiwan.github.io/checkq/assets/social-preview.png","publisher":{"@type":"Organization","name":"CheckQ","url":"https://github.com/zqs1qiwan/checkq"}}]}</script>
-<script>(function(){try{var k='checkq-wiki-theme';var s=window.localStorage.getItem(k);var m=(s==='light'||s==='dark')?s:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');document.documentElement.setAttribute('data-mode',m);}catch(e){}document.documentElement.classList.add('js');})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zqs1qiwan.github.io/checkq/#website","url":"https://zqs1qiwan.github.io/checkq/","name":"CheckQ 文档","inLanguage":"zh-CN","description":"CheckQ 是开源的可视化 HTTP 自动化流程引擎：积木式流程、调度与失败重试、日志与通知、模板联动、REST API 与 MCP。","publisher":{"@type":"Organization","name":"CheckQ","url":"https://github.com/zqs1qiwan/checkq","logo":{"@type":"ImageObject","url":"https://zqs1qiwan.github.io/checkq/assets/brand/checkq-mark.svg","width":120,"height":120}}},{"@type":"TechArticle","@id":"https://zqs1qiwan.github.io/checkq/faq.html#article","headline":"常见问题","name":"常见问题","description":"CheckQ 常见问题与处理：找不到入口节点、HTTP 400 与超时、变量未定义、通知太吵、忘记密码或两步验证码、API Key 权限不足。","url":"https://zqs1qiwan.github.io/checkq/faq.html","mainEntityOfPage":"https://zqs1qiwan.github.io/checkq/faq.html","inLanguage":"zh-CN","dateModified":"2026-12-08","isPartOf":{"@id":"https://zqs1qiwan.github.io/checkq/#website"},"image":"https://zqs1qiwan.github.io/checkq/assets/social-preview.png","publisher":{"@type":"Organization","name":"CheckQ 文档","url":"https://github.com/zqs1qiwan/checkq"}}]}</script>
+<script>(function(){try{var k='checkq-wiki-theme';var s=window.localStorage.getItem(k);var m=(s==='light'||s==='dark')?s:'dark';document.documentElement.setAttribute('data-mode',m);}catch(e){}document.documentElement.classList.add('js');})();</script>
 <noscript><style>.copy-btn,.search{display:none !important}</style></noscript>
 </head>
 <body id="top">
 <a class="skip-link" href="#main">跳到正文</a>
 <header class="topbar">
-  <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="打开文档导航">
+  <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="文档">
     <svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
   </button>
   <a class="brand" href="./index.html">
     <img class="brand-mark" src="./assets/brand/checkq-mark.svg" width="26" height="26" alt="" />
     <span class="brand-word">Check<em>Q</em></span>
-    <span class="brand-ver">v0.6.6</span>
   </a>
   <span class="topbar-title">文档</span>
   <div class="topbar-links">
@@ -52,6 +51,7 @@
     <svg class="ico ico-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
     <svg class="ico ico-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
   </button>
+  <a class="lang-toggle" id="lang-toggle" href="./en/faq.html" aria-label="Switch to English" title="Switch to English">EN</a>
 </header>
 <div class="shell">
   <aside class="sidenav" id="sidenav" aria-label="文档导航">
@@ -60,7 +60,7 @@
         <label class="sr-only" for="search">搜索文档</label>
         <input id="search" class="search-input" type="search" placeholder="搜索文档…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-haspopup="listbox" />
         <kbd class="search-hint" aria-hidden="true">/</kbd>
-        <div class="search-results" id="results" role="listbox" aria-label="搜索结果" hidden></div>
+        <div class="search-results" id="results" role="listbox" aria-label="搜索文档" hidden></div>
         <p class="sr-only" id="search-status" role="status" aria-live="polite"></p>
       </div>
       <nav class="sidenav-nav" aria-label="文档页面">
@@ -75,25 +75,75 @@
 <a class="nav-link" href="./reference-mcp.html">MCP 工具<em>工具清单与接入</em></a>
 <a class="nav-link" href="./reference-agent.html">Agent 接入指南<em>给外部 Agent 什么</em></a>
 <a class="nav-link" href="./reference-security.html">安全说明<em>威胁与防护全表</em></a>
-<p class="nav-group">更多</p><a class="nav-link is-active" href="./faq.html" aria-current="page">常见问题<em>排障速查</em></a>
+<p class="nav-group">更多</p><a class="nav-link is-active" href="./faq.html" aria-current="page">常见问题<em>排障速查</em></a><div class="sidenav-subitems"><a class="sidenav-subitem" href="#安装与启动" data-sec="安装与启动">安装与启动</a>
+<a class="sidenav-subitem" href="#任务与流程" data-sec="任务与流程">任务与流程</a>
+<a class="sidenav-subitem" href="#日志与通知" data-sec="日志与通知">日志与通知</a>
+<a class="sidenav-subitem" href="#安全与权限" data-sec="安全与权限">安全与权限</a>
+<a class="sidenav-subitem" href="#数据与备份" data-sec="数据与备份">数据与备份</a>
+<a class="sidenav-subitem" href="#还是没解决" data-sec="还是没解决">还是没解决</a></div>
 <a class="nav-link" href="./changelog.html">更新日志<em>新功能与修复</em></a>
       </nav>
       <div class="sidenav-foot">
         <a href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
-        <a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">反馈问题</a>
+        <a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a>
       </div>
     </div>
   </aside>
   <div class="scrim" id="scrim" hidden></div>
   <main class="main" id="main" tabindex="-1">
-    <nav class="crumbs" aria-label="面包屑"><a href="./index.html">文档</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">常见问题</span></nav>
-
+    <nav class="crumbs" aria-label="文档"><a href="./index.html">文档</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">常见问题</span></nav>
     <article class="doc">
 <h1 id="常见问题">常见问题<a class="h-anchor" href="#常见问题" aria-label="本节永久链接">#</a></h1>
-<p class="doc-meta"><span>v0.6.6</span><span>更新于 2026-11-27</span><a class="edit-link" href="https://github.com/zqs1qiwan/checkq/edit/main/tools/build-wiki.cjs" target="_blank" rel="noopener noreferrer">在 GitHub 编辑此页 ↗</a></p>
-<div class="table-wrap"><table><thead><tr><th>现象</th><th>处理</th></tr></thead><tbody><tr><td>找不到入口节点</td><td>流程成环，所有节点都有入线</td></tr><tr><td>HTTP 400</td><td>不一定是错误，断言通过即可继续；点日志步骤看响应体</td></tr><tr><td>超时</td><td>HTTP 节点超时填秒（30），不是毫秒</td></tr><tr><td>变量未定义</td><td>日志配置开启变量快照，或看运行记录里的「未定义变量」</td></tr><tr><td>提示太吵</td><td>设置 → 通知与推送 → 界面提示 → 仅错误</td></tr><tr><td>日志太啰嗦</td><td>编辑器「更多 → 日志配置」→ 记录范围「仅 log 节点」</td></tr><tr><td>忘记密码</td><td>管理员重置；或按安全说明里的容器命令重置</td></tr><tr><td>忘记两步验证码</td><td>用恢复码；管理员可在「用户管理」重置 2FA</td></tr><tr><td>弹窗贴到屏幕左上角 / 打开后背景跟着滚</td><td>已修复：弹窗用原生 <code>&lt;dialog&gt;</code> 显式居中，遮罩与弹窗用 <code>overscroll-behavior: contain</code> 收敛滚动；不再给页面加锁</td></tr><tr><td>弹窗里的下拉菜单点不到</td><td>已修复：菜单挂到该弹窗内部，避免被模态的 inert 拦住</td></tr><tr><td>窄屏顶栏按钮被挤到换行</td><td>已修复：小屏只留四个等高控件，其余动作收进「更多」</td></tr><tr><td>任务失败一次就停了</td><td>默认会按退避策略自动重试（最多 3 次）；在编辑器「调度 → 失败后重试」可关闭或调次数</td></tr><tr><td>怎么知道到底试了几次</td><td>任务详情显示策略；运行抽屉列出每次尝试与等待；通知结论带「第 N/M 次尝试」</td></tr><tr><td>API Key 报权限不足</td><td>缺哪种能力就补勾哪种作用域（只读 / 可运行 / 可修改）</td></tr></tbody></table></div>
+<p class="doc-meta"><span>v0.6.6</span><span>更新于 2026-12-08</span><a class="edit-link" href="https://github.com/zqs1qiwan/checkq/edit/main/docs/wiki-src/faq.md" target="_blank" rel="noopener noreferrer">在 GitHub 编辑此页 ↗</a></p>
+<h2 id="安装与启动">安装与启动<a class="h-anchor" href="#安装与启动" aria-label="本节永久链接">#</a></h2>
+<h3 id="容器起来了但页面打不开">容器起来了，但页面打不开<a class="h-anchor" href="#容器起来了但页面打不开" aria-label="本节永久链接">#</a></h3>
+<p>先看健康检查：</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" data-copy hidden>复制</button></div><pre class="code" tabindex="0"><code class="language-bash">curl -s http://127.0.0.1:8888/api/health</code></pre></div>
+<ul><li>返回 <code>{ok:true,version:...}</code>：服务正常，检查端口映射与防火墙。</li><li>连接被拒绝：容器没启动或端口不对。<code>docker ps</code> 看状态，<code>docker logs checkq</code> 看启动错误。</li><li>返回 502：反代到容器的链路有问题，检查反代 upstream 与 <code>CHECKQ_TRUST_PROXY</code>。</li></ul>
+<h3 id="忘记管理员密码">忘记管理员密码<a class="h-anchor" href="#忘记管理员密码" aria-label="本节永久链接">#</a></h3>
+<ol><li>用另一个管理员账号重置。</li><li>没有其他管理员时，停容器，修改 <code>data/meta.json</code> 中该用户的密码哈希与 <code>totp</code> / <code>recoveryCodes</code>，再启动。</li><li>不确定怎么改时，先备份 <code>data/</code>，再重建一个干净实例导入任务。</li></ol>
+<h3 id="登录后立刻掉线">登录后立刻掉线<a class="h-anchor" href="#登录后立刻掉线" aria-label="本节永久链接">#</a></h3>
+<p>会话存内存，容器重启会全部失效。另外检查：</p>
+<ul><li>反代是否改写了 Cookie / Host。</li><li>是否同时开了多个实例，请求被轮询到不同容器。</li><li>系统时间是否准确（影响 TOTP）。</li></ul>
+<h2 id="任务与流程">任务与流程<a class="h-anchor" href="#任务与流程" aria-label="本节永久链接">#</a></h2>
+<h3 id="找不到入口节点">找不到入口节点<a class="h-anchor" href="#找不到入口节点" aria-label="本节永久链接">#</a></h3>
+<p>流程图必须有一个没有入边的起点。点编辑器顶栏「结构」检查断头出口、孤岛步骤、多起点；把多余连线删掉，或补一个起点。</p>
+<h3 id="http-返回-400-超时">HTTP 返回 400 / 超时<a class="h-anchor" href="#http-返回-400-超时" aria-label="本节永久链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>现象</th><th>排查</th></tr></thead><tbody><tr><td data-label="现象">400</td><td data-label="排查">URL、方法、请求头、请求体格式；模板变量是否渲染为空</td></tr><tr><td data-label="现象">超时</td><td data-label="排查">节点 <code>timeout</code>（默认 30 秒）；目标站点是否可达；是否需要代理</td></tr><tr><td data-label="现象">403</td><td data-label="排查">UA / Referer / Cookie；风控特征；换 <code>curl</code> backend 试 TLS 指纹</td></tr><tr><td data-label="现象">5xx</td><td data-label="排查">目标服务端错误；看响应体与失败诊断</td></tr></tbody></table></div>
+<h3 id="变量未定义">变量未定义<a class="h-anchor" href="#变量未定义" aria-label="本节永久链接">#</a></h3>
+<ul><li>检查赋值 / 提取节点是否在引用之前执行。</li><li><code>{{var}}</code> 缺失时渲染为空，不会报错；需要严格校验时用断言。</li><li>看运行日志里的 <code>missing</code> 列表。</li></ul>
+<h3 id="断言一直失败">断言一直失败<a class="h-anchor" href="#断言一直失败" aria-label="本节永久链接">#</a></h3>
+<ul><li>打印实际响应：日志配置开 <code>debug</code>，或点响应查看。</li><li>正则是否转义、是否区分大小写。</li><li>表达式断言的 <code>expect</code> 是字符串比较；数字请用 <code>int</code> / <code>float</code> 转换。</li><li>状态码断言只匹配状态码，不匹配响应体。</li></ul>
+<h3 id="任务跑一次成功定时不跑">任务跑一次成功，定时不跑<a class="h-anchor" href="#任务跑一次成功定时不跑" aria-label="本节永久链接">#</a></h3>
+<ul><li>确认 <code>enabled</code> 为真且 <code>cron</code> 非空。</li><li>时区是否正确；cron 是 5 段。</li><li>是否被「连续失败自动停用」暂停，看 <code>pausedReason</code>。</li><li>上一次运行 / 退避 / 排队未结束时，这一拍会跳过。</li></ul>
+<h3 id="任务重复跑-并发太高">任务重复跑 / 并发太高<a class="h-anchor" href="#任务重复跑-并发太高" aria-label="本节永久链接">#</a></h3>
+<ul><li>同一任务本身串行，不会并发。</li><li>全局并发默认 4，可调 1–16。</li><li>多个任务同一时间触发时用随机抖动错开。</li><li>手动运行可开 <code>dedupe</code>，已在跑时返回「已在运行，本次未重复提交」。</li></ul>
+<h2 id="日志与通知">日志与通知<a class="h-anchor" href="#日志与通知" aria-label="本节永久链接">#</a></h2>
+<h3 id="日志太吵-看不到关键信息">日志太吵 / 看不到关键信息<a class="h-anchor" href="#日志太吵-看不到关键信息" aria-label="本节永久链接">#</a></h3>
+<ul><li>默认「干净日志」只显示日志节点与失败步骤。</li><li>需要细节时把 <code>level</code> 调到 <code>all</code>，或单次「调试运行」。</li><li><code>resBodyLimit</code> 默认 2000 字符，0 表示不记录响应体。</li><li>关键字规则把关心的值汇总到运行摘要。</li></ul>
+<h3 id="通知没收到">通知没收到<a class="h-anchor" href="#通知没收到" aria-label="本节永久链接">#</a></h3>
+<ol><li>看运行详情的 <code>run.notify.failed[]</code>。</li><li>点「测试发送」验证渠道配置。</li><li>检查渠道必填字段：Webhook / Bark 要 URL；Telegram 要 token + chat；邮件要 host + to。</li><li>外部渠道全部失败时，站内会补一条「任务通知失败」。</li><li>每日汇总默认关；开了也要看时区与「空日跳过」。</li></ol>
+<h3 id="通知太多">通知太多<a class="h-anchor" href="#通知太多" aria-label="本节永久链接">#</a></h3>
+<ul><li>只开失败通知。</li><li>每日汇总开「空日跳过」。</li><li>调度加抖动，减少同一时刻集中触发。</li><li>没有按渠道的速率限制；降频要在任务层做。</li></ul>
+<h2 id="安全与权限">安全与权限<a class="h-anchor" href="#安全与权限" aria-label="本节永久链接">#</a></h2>
+<h3 id="api-key-权限不足">API Key 权限不足<a class="h-anchor" href="#api-key-权限不足" aria-label="本节永久链接">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>现象</th><th>原因</th></tr></thead><tbody><tr><td data-label="现象">403 只读</td><td data-label="原因">Key 只有 <code>read</code></td></tr><tr><td data-label="现象">不能建任务</td><td data-label="原因">受限 Key 不能创建 / 克隆任务或模板</td></tr><tr><td data-label="现象">不能导出全量备份</td><td data-label="原因">受限 Key 不允许</td></tr><tr><td data-label="现象">401 已过期</td><td data-label="原因"><code>expiresAt</code> 到期，Key 已被回收</td></tr><tr><td data-label="现象">403 IP 不在名单</td><td data-label="原因">Key 设了 IP / CIDR 允许名单</td></tr></tbody></table></div>
+<h3 id="2fa-验证码不对">2FA 验证码不对<a class="h-anchor" href="#2fa-验证码不对" aria-label="本节永久链接">#</a></h3>
+<ul><li>手机时间是否自动同步；TOTP 允许 ±1 个时间步。</li><li>恢复码是否已用过（一次性）。</li><li>管理员可重置他人 2FA，会吊销会话并进审计。</li></ul>
+<h3 id="公网部署要注意什么">公网部署要注意什么<a class="h-anchor" href="#公网部署要注意什么" aria-label="本节永久链接">#</a></h3>
+<ul><li>必须前置 HTTPS 反代 + HSTS。</li><li>不要直接暴露 8888。</li><li>设置 <code>CHECKQ_TRUST_PROXY</code> 与反代一致。</li><li>管理员开 2FA，API Key 最小作用域 + 回收日期 + IP 名单。</li><li>定期备份 <code>data/</code>，<code>.secret</code> 一起备份。</li></ul>
+<h2 id="数据与备份">数据与备份<a class="h-anchor" href="#数据与备份" aria-label="本节永久链接">#</a></h2>
+<h3 id="换机器怎么迁移">换机器怎么迁移<a class="h-anchor" href="#换机器怎么迁移" aria-label="本节永久链接">#</a></h3>
+<ol><li>停旧容器。</li><li>复制整个 <code>data/</code>（含 <code>.secret</code>）。</li><li>新机器用同样的镜像与挂载启动。</li><li>登录验证任务、通知渠道、API Key。</li></ol>
+<h3 id="备份后恢复加密字段解不开">备份后恢复，加密字段解不开<a class="h-anchor" href="#备份后恢复加密字段解不开" aria-label="本节永久链接">#</a></h3>
+<p><code>.secret</code> 没有一起恢复。加密字段依赖这个密钥；从旧机器找回 <code>.secret</code>，或接受这些字段需要重新填写。</p>
+<h3 id="运行记录能保留多久">运行记录能保留多久<a class="h-anchor" href="#运行记录能保留多久" aria-label="本节永久链接">#</a></h3>
+<p>每任务最近 500 条；站内通知 200 条；审计 500 条。没有按天 / 按大小的轮转，长期留存请自行归档。</p>
+<h2 id="还是没解决">还是没解决<a class="h-anchor" href="#还是没解决" aria-label="本节永久链接">#</a></h2>
+<p>反馈时附上：</p>
+<ul><li>CheckQ 版本（<code>/api/health</code>）。</li><li>运行 ID 与失败步骤的日志片段（已脱敏）。</li><li>复现步骤：哪个节点、什么请求、期望什么结果。</li><li>部署方式：Docker run / compose / 反代。</li></ul>
     </article>
-<nav class="pager" aria-label="页面翻页">
+<nav class="pager" aria-label="文档">
 <a class="pager-link prev" href="./reference-security.html" rel="prev"><span class="dir">← 上一页</span><span class="ttl">安全说明</span></a><a class="pager-link next" href="./changelog.html" rel="next"><span class="dir">下一页 →</span><span class="ttl">更新日志</span></a>
 </nav>
     <footer class="site-foot" role="contentinfo">
@@ -124,12 +174,11 @@
         </div>
       </div>
       <div class="foot-meta">
-        <p>v0.6.6 · 生成于 2026-11-27 14:39 UTC · 由 <code>tools/build-wiki.cjs</code> 从 <code>docs/</code> 与内置页面生成</p>
+        <p>v0.6.6 · 生成于 2026-12-08 03:37 UTC · 由 <code>tools/build-wiki.cjs</code> 从 <code>docs/</code> 与内置页面生成</p>
         <p><a class="to-top" href="#top">↑ 返回顶部</a></p>
       </div>
     </footer>
   </main>
-  <div class="toc-col" aria-hidden="true"></div>
 </div>
 <script src="./assets/site.js" defer></script>
 </body>

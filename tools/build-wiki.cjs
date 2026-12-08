@@ -34,13 +34,72 @@ const BUILT_DAY = BUILT_ISO.slice(0, 10);
 const BUILT_LABEL = `${BUILT_ISO.slice(0, 16).replace('T', ' ')} UTC`;
 const SITE_DESC = 'CheckQ 是开源的可视化 HTTP 自动化流程引擎：积木式流程、调度与失败重试、日志与通知、模板联动、REST API 与 MCP。';
 
+// ---------- 界面文案（中英物理分治） ----------
+const I18N = {
+  zh: {
+    htmlLang: 'zh-CN', locale: 'zh_CN',
+    skip: '跳到正文', docs: '文档', github: 'GitHub 仓库', issues: 'Issues',
+    theme: '切换深色 / 浅色主题', themeToLight: '切换到浅色主题', themeToDark: '切换到深色主题',
+    searchLabel: '搜索文档', searchPlaceholder: '搜索文档…',
+    searchEmpty: '没有匹配的页面', searchNoResults: '没有匹配结果',
+    searchResults: ' 个结果', searchFail: '搜索索引未加载，可直接使用左侧导航',
+    copy: '复制', copied: '已复制', copyFail: '复制失败', anchor: '本节永久链接',
+    crumb: '文档', edit: '在 GitHub 编辑此页 ↗', toc: '本页目录',
+    prev: '← 上一页', next: '下一页 →',
+    footAbout: '开源的可视化 HTTP 自动化流程引擎。本站只讲框架能力，不含具体签到脚本、站点规则或账号信息。',
+    footProject: '项目', footDocs: '文档', footReleases: '版本发布', footSecurity: '安全说明', footLicense: 'MIT 许可证',
+    footQuick: '快速开始', footApi: 'API 参考', footMcp: 'MCP 工具', footFaq: '常见问题', footChangelog: '更新日志',
+    metaBuilt: ' · 生成于 ', metaFrom: ' · 由 ', metaAnd: ' 从 ', metaAnd2: ' 与内置页面生成',
+    toTop: '↑ 返回顶部',
+    calloutNOTE: '注意', calloutTIP: '提示', calloutWARNING: '小心', calloutIMPORTANT: '重要', calloutCAUTION: '小心',
+    heroKicker: '开源 · 零依赖 · Docker 单容器', heroTitle: 'CheckQ 文档',
+    heroLede: 'CheckQ 是一个<strong>可视化 HTTP 自动化流程引擎</strong>：把每天要做的签到、监控、定时请求，做成可编辑、可复用、可被外部程序驱动的流程。',
+    heroNote: '本站只讲<strong>框架能力</strong>与用法，<strong>不含任何具体签到脚本、站点规则、模板内容或账号信息</strong>。',
+    heroQuick: '快速开始', heroTasks: '任务与流程', heroApi: 'API 与 MCP', heroGithub: 'GitHub 仓库',
+    factVersion: '当前版本', factChannels: '通知渠道', factMcp: 'MCP 工具', factLicense: '许可证', factMcpVal: '22 个',
+    docHome: 'CheckQ 文档 · 开源可视化 HTTP 自动化流程引擎', docSuffix: ' · CheckQ 文档',
+    ogSite: 'CheckQ 文档', ogImageAlt: 'CheckQ 文档：开源的可视化 HTTP 自动化流程引擎',
+    notFoundTitle: '404 — 页面不存在', notFoundDesc: '这个地址在 CheckQ 文档站里不存在。可以从文档首页、快速开始或 API 参考重新进入。',
+    notFoundBody: '# 404 — 页面不存在\n\n这个地址在 CheckQ 文档站里没有对应页面。可能是链接过期、文件名大小写不同，或者页面已经改名。\n\n## 可以试试\n\n- [返回文档首页](' + SITE + 'index.html)\n- [快速开始](' + SITE + 'quickstart.html)\n- [API 参考](' + SITE + 'reference-api.html)\n- [常见问题](' + SITE + 'faq.html)\n\n> [!TIP] 用导航或搜索\n> 所有页面都能从左上角导航进入，也可以按 `/` 聚焦搜索框。页面地址区分大小写，例如 `reference-api.html`。\n',
+  },
+  en: {
+    htmlLang: 'en', locale: 'en_US',
+    skip: 'Skip to content', docs: 'Docs', github: 'GitHub', issues: 'Issues',
+    theme: 'Toggle dark / light theme', themeToLight: 'Switch to light theme', themeToDark: 'Switch to dark theme',
+    searchLabel: 'Search docs', searchPlaceholder: 'Search docs…',
+    searchEmpty: 'No matching pages', searchNoResults: 'No results',
+    searchResults: ' results', searchFail: 'Search index unavailable — use the navigation instead',
+    copy: 'Copy', copied: 'Copied', copyFail: 'Copy failed', anchor: 'Link to this section',
+    crumb: 'Docs', edit: 'Edit this page on GitHub ↗', toc: 'On this page',
+    prev: '← Previous', next: 'Next →',
+    footAbout: 'Open-source visual HTTP automation engine. This site covers framework capabilities only — no sign-in scripts, site rules or account data.',
+    footProject: 'Project', footDocs: 'Docs', footReleases: 'Releases', footSecurity: 'Security', footLicense: 'MIT license',
+    footQuick: 'Quick start', footApi: 'API reference', footMcp: 'MCP tools', footFaq: 'FAQ', footChangelog: 'Changelog',
+    metaBuilt: ' · built ', metaFrom: ' · by ', metaAnd: ' from ', metaAnd2: ' and built-in pages',
+    toTop: '↑ Back to top',
+    calloutNOTE: 'Note', calloutTIP: 'Tip', calloutWARNING: 'Warning', calloutIMPORTANT: 'Important', calloutCAUTION: 'Caution',
+    heroKicker: 'Open source · Zero dependencies · Single Docker container', heroTitle: 'CheckQ Docs',
+    heroLede: 'CheckQ is a <strong>visual HTTP automation engine</strong>: turn daily sign-in, monitoring and scheduled requests into editable, reusable flows that external programs can drive.',
+    heroNote: 'This site covers <strong>framework capabilities</strong> and usage only. It contains <strong>no sign-in scripts, site rules, template content or account data</strong>.',
+    heroQuick: 'Quick start', heroTasks: 'Tasks & flows', heroApi: 'API & MCP', heroGithub: 'GitHub',
+    factVersion: 'Version', factChannels: 'Channels', factMcp: 'MCP tools', factLicense: 'License', factMcpVal: '22',
+    docHome: 'CheckQ Docs · Visual HTTP automation engine', docSuffix: ' · CheckQ Docs',
+    ogSite: 'CheckQ Docs', ogImageAlt: 'CheckQ Docs — open-source visual HTTP automation engine',
+    notFoundTitle: '404 — Page not found', notFoundDesc: 'This page does not exist in the CheckQ docs. Start from the home page, quick start or API reference.',
+    notFoundBody: '# 404 — Page not found\n\nThis address does not match any page in the CheckQ docs. The link may be stale, the filename case may differ, or the page may have been renamed.\n\n## Try these\n\n- [Docs home](' + SITE + 'index.html)\n- [Quick start](' + SITE + 'quickstart.html)\n- [API reference](' + SITE + 'reference-api.html)\n- [FAQ](' + SITE + 'faq.html)\n\n> [!TIP] Use navigation or search\n> Every page is reachable from the left navigation, and `/` focuses the search box. Page names are case-sensitive, e.g. `reference-api.html`.\n',
+  },
+};
+let T = I18N.zh;                    // 当前界面语言，生成每语言页面前切换
+let LANG = 'zh';                    // 当前生成的语言
+let PAGES_ACTIVE = null;            // 当前语言的页面清单（生成循环里赋值）
+
 // ---------- 极简 Markdown → HTML ----------
 const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ESC_MAP[c]);
 const SENT_RE = /\u0000(\d+)\u0000/g;
 
 // docs/ 源文件 → wiki 页面（用于把文档里的 .md 链接改写成站内链接）
-const LINK_MAP = {};
+const LINK_MAP = new Map();
 
 function hrefFor(href) {
   if (/^(https?:|mailto:)/.test(href)) {
@@ -108,19 +167,20 @@ const CALLOUTS = {
   CAUTION: { cls: 'warn', label: '小心' },
   IMPORTANT: { cls: 'important', label: '重要' },
 };
+const calloutLabel = (tag) => T['callout' + tag] || CALLOUTS[tag].label;
 
 function codeBlockHtml(code, lang) {
   const label = lang || 'text';
   const cls = lang ? ' class="language-' + escapeHtml(lang) + '"' : '';
   return '<div class="code-block"><div class="code-head"><span class="code-lang">' + escapeHtml(label) + '</span>'
-    + '<button class="copy-btn" type="button" data-copy hidden>复制</button></div>'
+    + '<button class="copy-btn" type="button" data-copy hidden>' + T.copy + '</button></div>'
     + '<pre class="code" tabindex="0"><code' + cls + '>' + escapeHtml(code) + '</code></pre></div>';
 }
 
 function headingHtml(level, text, id) {
   const lv = Math.min(Math.max(level, 1), 6);
   return '<h' + lv + ' id="' + id + '">' + inline(text)
-    + '<a class="h-anchor" href="#' + id + '" aria-label="本节永久链接">#</a></h' + lv + '>';
+    + '<a class="h-anchor" href="#' + id + '" aria-label="' + T.anchor + '">#</a></h' + lv + '>';
 }
 
 function renderTable(t) {
@@ -132,7 +192,7 @@ function renderTable(t) {
   const body = (sep ? rows.slice(2) : rows.slice(1)).map(cells);
   const headHtml = '<thead><tr>' + head.map((h) => '<th>' + inline(h) + '</th>').join('') + '</tr></thead>';
   const bodyHtml = body.length
-    ? '<tbody>' + body.map((r) => '<tr>' + head.map((_, i) => '<td>' + inline(r[i] || '') + '</td>').join('') + '</tr>').join('') + '</tbody>'
+    ? '<tbody>' + body.map((r) => '<tr>' + head.map((h, i) => '<td data-label="' + escapeHtml(stripInline(h)) + '">' + inline(r[i] || '') + '</td>').join('') + '</tr>').join('') + '</tbody>'
     : '';
   return '<div class="table-wrap"><table>' + headHtml + bodyHtml + '</table></div>';
 }
@@ -160,7 +220,7 @@ function renderQuote(q) {
     if (remainder) rest.push(remainder);
     for (const p of paras.slice(1)) rest.push(p);
     return '<aside class="callout callout-' + meta.cls + '" role="note">'
-      + '<p class="callout-title">' + escapeHtml(inlineTitle || meta.label) + '</p>'
+      + '<p class="callout-title">' + escapeHtml(inlineTitle || calloutLabel(tag[1].toUpperCase())) + '</p>'
       + rest.map((p) => '<p>' + inline(p) + '</p>').join('') + '</aside>';
   }
   return '<blockquote>' + paras.map((p) => '<p>' + inline(p) + '</p>').join('') + '</blockquote>';
@@ -257,27 +317,27 @@ const plainText = (md) => md
 // ---------- 页面清单（只讲框架功能，不含具体脚本） ----------
 const PAGES = [
   {
-    file: 'index.md', title: '概览', group: '入门', blurb: 'CheckQ 能做什么', hero: true,
+    file: 'index.md', title: '概览', group: '入门', blurb: 'CheckQ 能做什么', hero: true, src: 'wiki-src/index.md',
     desc: 'CheckQ 是开源的可视化 HTTP 自动化流程引擎：积木式流程、点选生成逻辑、独立 cron 调度与失败重试、干净日志与 12 种通知、模板联动、REST API 与 MCP。本站只讲框架能力，不含具体签到脚本。',
   },
   {
-    file: 'quickstart.md', title: '快速开始', group: '入门', blurb: '3 步跑通第一个任务',
+    file: 'quickstart.md', title: '快速开始', group: '入门', blurb: '3 步跑通第一个任务', src: 'wiki-src/quickstart.md',
     desc: '三步跑通第一个 CheckQ 任务：建任务、跑一次、定调度与重试；另有通知配置、存为模板与外部 Agent 接入。',
   },
   {
-    file: 'tasks.md', title: '任务与流程', group: '使用', blurb: '节点、变量、分组、调度、重试',
+    file: 'tasks.md', title: '任务与流程', group: '使用', blurb: '节点、变量、分组、调度、重试', src: 'wiki-src/tasks.md',
     desc: 'CheckQ 任务与流程：节点类型、流程变量与表达式、任务分组与折叠、独立 cron 调度与任务级退避重试、模板自动跟随、编辑器效率与点选生成逻辑。',
   },
   {
-    file: 'logs.md', title: '日志与通知', group: '使用', blurb: '运行记录、连续日志、通知渠道',
+    file: 'logs.md', title: '日志与通知', group: '使用', blurb: '运行记录、连续日志、通知渠道', src: 'wiki-src/logs.md',
     desc: 'CheckQ 日志与通知：干净日志与调试模式、连续日志流、失败重试的逐次尝试记录，以及站内通知、Webhook、Bark、Telegram、钉钉、飞书等 12 种通知渠道。',
   },
   {
-    file: 'security.md', title: '账号与安全', group: '使用', blurb: '多用户、两步验证、凭据保护',
+    file: 'security.md', title: '账号与安全', group: '使用', blurb: '多用户、两步验证、凭据保护', src: 'wiki-src/security.md',
     desc: 'CheckQ 账号与安全：多用户与角色、TOTP 两步验证与恢复码、会话与 API Key 作用域、IP 允许名单与黑名单、AES-256-GCM 凭据加密与 Web 加固。',
   },
   {
-    file: 'deploy.md', title: '部署与备份', group: '使用', blurb: 'Docker、数据目录、备份恢复',
+    file: 'deploy.md', title: '部署与备份', group: '使用', blurb: 'Docker、数据目录、备份恢复', src: 'wiki-src/deploy.md',
     desc: 'CheckQ 部署与备份：单容器 Docker 部署、数据目录结构与落盘行为、脱敏备份与完整备份、恢复与迁移注意事项。',
   },
   {
@@ -301,13 +361,43 @@ const PAGES = [
     desc: 'CheckQ 安全模型与威胁清单：凭据加密、会话、API Key、网络暴露、备份与审计的防护措施与运维建议。',
   },
   {
-    file: 'faq.md', title: '常见问题', group: '更多', blurb: '排障速查',
+    file: 'faq.md', title: '常见问题', group: '更多', blurb: '排障速查', src: 'wiki-src/faq.md',
     desc: 'CheckQ 常见问题与处理：找不到入口节点、HTTP 400 与超时、变量未定义、通知太吵、忘记密码或两步验证码、API Key 权限不足。',
   },
   {
     file: 'changelog.md', title: '更新日志', group: '更多', blurb: '新功能与修复', auto: 'changelog',
     desc: 'CheckQ 面向使用者的变更记录：新功能、改进与修复，按版本倒序。',
   },
+];
+
+// 英文页面元数据（file 与中文一致；英文 markdown 源来自 docs/wiki-src-en/）
+const PAGES_EN = [
+  { file: 'index.md', title: 'Overview', group: 'Get started', blurb: 'What CheckQ does', src: 'wiki-src-en/index.md', hero: true,
+    desc: 'CheckQ is an open-source visual HTTP automation engine: composable flows, point-and-click logic generation, independent cron scheduling with retries, clean logs and 12 notification channels, template linking, REST API and MCP. This site covers framework capabilities only — no specific sign-in scripts.' },
+  { file: 'quickstart.md', title: 'Quick start', group: 'Get started', blurb: 'Your first task in 3 steps', src: 'wiki-src-en/quickstart.md',
+    desc: 'Get your first CheckQ task running in three steps: create, run once, then set scheduling and retries. Also covers notifications, templates and external Agent access.' },
+  { file: 'tasks.md', title: 'Tasks & flows', group: 'Usage', blurb: 'Nodes, variables, groups, scheduling, retries', src: 'wiki-src-en/tasks.md',
+    desc: 'CheckQ tasks and flows: node types, flow variables and expressions, task groups, independent cron scheduling and task-level backoff retries, template linking, editor shortcuts and point-and-click logic generation.' },
+  { file: 'logs.md', title: 'Logs & notifications', group: 'Usage', blurb: 'Run records, streamed logs, channels', src: 'wiki-src-en/logs.md',
+    desc: 'CheckQ logs and notifications: clean logs and debug mode, continuous log stream, per-attempt records for retries, plus 12 channels including in-app, Webhook, Bark, Telegram, DingTalk, Feishu and more.' },
+  { file: 'security.md', title: 'Accounts & security', group: 'Usage', blurb: 'Multi-user, 2FA, credential protection', src: 'wiki-src-en/security.md',
+    desc: 'CheckQ accounts and security: multiple users and roles, TOTP 2FA with recovery codes, sessions and API key scopes, IP allow/deny lists, AES-256-GCM credential encryption and web hardening.' },
+  { file: 'deploy.md', title: 'Deploy & backup', group: 'Usage', blurb: 'Docker, data dir, backup and restore', src: 'wiki-src-en/deploy.md',
+    desc: 'CheckQ deployment and backup: single-container Docker deployment, data directory layout, redacted and full backups, and restore/migration caveats.' },
+  { file: 'api.md', title: 'API & MCP', group: 'Reference', blurb: 'Endpoints for programs / agents', src: 'wiki-src-en/reference-mcp.md',
+    desc: 'CheckQ open interfaces: REST auth and common endpoints, OpenAPI 3.1 machine-readable description, and zero-dependency MCP (stdio and HTTP /api/mcp) with 22 tools.' },
+  { file: 'reference-api.md', title: 'API reference', group: 'Reference', blurb: 'All endpoints', src: 'wiki-src-en/reference-api.md',
+    desc: 'Complete CheckQ REST API reference: authentication, common fields, task / run / template / system endpoints and error codes, for agents and external scripts.' },
+  { file: 'reference-mcp.md', title: 'MCP tools', group: 'Reference', blurb: 'Tool list and client setup', src: 'wiki-src-en/reference-mcp.md',
+    desc: 'CheckQ MCP service (stdio and HTTP /api/mcp): the 22 tools, their parameters and how to connect a client.' },
+  { file: 'reference-agent.md', title: 'Agent access guide', group: 'Reference', blurb: 'What external agents get', src: 'wiki-src-en/reference-agent.md',
+    desc: 'Handing CheckQ to an external Agent: generating a restricted API key, MCP vs REST, permission boundaries and security advice.' },
+  { file: 'reference-security.md', title: 'Security notes', group: 'Reference', blurb: 'Threats and defenses', src: 'wiki-src-en/reference-security.md',
+    desc: 'CheckQ security model and threat list: credential encryption, sessions, API keys, network exposure, backup and auditing defenses and operational advice.' },
+  { file: 'faq.md', title: 'FAQ', group: 'More', blurb: 'Troubleshooting quick reference', src: 'wiki-src-en/faq.md',
+    desc: 'CheckQ FAQ and fixes: no entry node, HTTP 400 and timeouts, undefined variables, noisy notifications, forgotten password or 2FA code, insufficient API key permissions.' },
+  { file: 'changelog.md', title: 'Changelog', group: 'More', blurb: 'Features and fixes', src: 'wiki-src-en/changelog.md',
+    desc: 'User-facing CheckQ changelog: new features, improvements and fixes, newest version first.' },
 ];
 
 const SOURCES = {
@@ -680,12 +770,21 @@ html[data-mode='light'] .skip-link { color: #f5ffff; }
 .tb-link { padding: 5px 9px; border-radius: 7px; font-size: 13px; color: var(--text); }
 .tb-link:hover { background: var(--panel2); text-decoration: none; color: var(--accent); }
 .theme-toggle { margin-left: 2px; }
+.lang-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 48px; height: 34px; flex: none; margin-left: 2px;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: var(--panel2); color: var(--text);
+  font-size: 13px; font-weight: 700; letter-spacing: .02em;
+  text-decoration: none;
+}
+.lang-toggle:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 html[data-mode='dark'] .ico-sun, html[data-mode='light'] .ico-moon { display: none; }
 
 /* ---------- 骨架 ---------- */
 .shell {
-  display: grid; grid-template-columns: var(--sidenav-w) minmax(0, 1fr) var(--toc-w);
-  align-items: start; max-width: 1560px; margin: 0 auto;
+  display: grid; grid-template-columns: var(--sidenav-w) minmax(0, 1fr);
+  align-items: start; max-width: 1280px; margin: 0 auto;
 }
 .sidenav {
   position: sticky; top: var(--topbar-h); height: calc(100vh - var(--topbar-h));
@@ -696,11 +795,12 @@ html[data-mode='dark'] .ico-sun, html[data-mode='light'] .ico-moon { display: no
 .sidenav-nav { display: flex; flex-direction: column; gap: 1px; }
 .nav-group {
   margin: 14px 0 5px; padding: 0 10px;
-  font-size: 11.5px; letter-spacing: .08em; color: var(--muted);
+  font-size: 10.5px; font-weight: 750; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--muted);
 }
 .sidenav-nav a {
-  display: block; padding: 7px 10px; border-radius: 8px;
-  color: var(--text); font-size: 14px; line-height: 1.4;
+  display: block; padding: 7px 10px; border-radius: 6px;
+  color: var(--text); font-size: 13.2px; line-height: 1.4;
 }
 .sidenav-nav a em { display: block; font-style: normal; color: var(--muted); font-size: 12px; margin-top: 1px; }
 .sidenav-nav a:hover { background: var(--panel2); text-decoration: none; }
@@ -708,6 +808,18 @@ html[data-mode='dark'] .ico-sun, html[data-mode='light'] .ico-moon { display: no
   background: var(--accent-soft); color: var(--accent); font-weight: 600;
   box-shadow: inset 2px 0 0 var(--accent);
 }
+.sidenav-subitems {
+  display: flex; flex-direction: column; gap: 1px;
+  margin: 2px 0 4px 16px; padding-left: 9px;
+  border-left: 1px solid var(--border);
+}
+.sidenav-subitem {
+  display: block; padding: 4px 8px; border-radius: 5px;
+  color: var(--muted); font-size: 12.2px; line-height: 1.4;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.sidenav-subitem:hover { color: var(--text); background: var(--panel2); text-decoration: none; }
+.sidenav-subitem.is-active { color: var(--accent); font-weight: 600; }
 .sidenav-foot {
   display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; padding: 12px 10px 0;
   border-top: 1px solid var(--border); font-size: 12.5px;
@@ -770,6 +882,7 @@ html[data-mode='dark'] .ico-sun, html[data-mode='light'] .ico-moon { display: no
 .doc li::marker { color: var(--muted); }
 .doc hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
 .h-anchor { margin-left: 8px; font-size: .68em; color: var(--muted); opacity: 0; text-decoration: none; font-weight: 400; }
+.doc h1 .h-anchor { display: none; }
 h1:hover .h-anchor, h2:hover .h-anchor, h3:hover .h-anchor, .h-anchor:focus-visible { opacity: .9; }
 .doc code {
   background: var(--code-bg); border: 1px solid var(--border); border-radius: 5px;
@@ -801,6 +914,7 @@ pre.code code { background: none; border: none; padding: 0; font-size: 13px; }
 table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
 th, td { border-bottom: 1px solid var(--border); padding: 8px 12px; text-align: left; vertical-align: top; }
 th { background: var(--panel2); font-weight: 600; }
+td:first-child { font-weight: 600; min-width: 132px; word-break: keep-all; }
 tbody tr:last-child td { border-bottom: none; }
 tbody tr:hover { background: var(--accent-soft); }
 
@@ -943,8 +1057,29 @@ html[data-mode='light'] .btn-primary:hover { color: #f5ffff; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
   .foot-about { grid-column: 1 / -1; }
 }
-@media (hover: none) {
-  .h-anchor { opacity: .55; }
+@media (max-width: 700px) {
+  .doc table, .doc thead, .doc tbody, .doc tr, .doc th, .doc td { display: block; }
+  .table-wrap { border: 0; overflow: visible; }
+  .doc thead { display: none; }
+  .doc tr {
+    margin: 0 0 10px; border: 1px solid var(--border); border-radius: 10px;
+    background: var(--panel); overflow: hidden;
+  }
+  .doc td {
+    display: flex; gap: 12px; padding: 8px 12px;
+    border-bottom: 1px solid var(--border); font-size: 13.2px;
+  }
+  .doc td:last-child { border-bottom: 0; }
+  .doc td::before {
+    content: attr(data-label); flex: 0 0 34%; padding-top: 2px;
+    color: var(--muted); font-size: 10.5px; font-weight: 700;
+    letter-spacing: .04em; text-transform: uppercase;
+  }
+  .doc td:first-child {
+    display: block; background: var(--panel2); font-weight: 700;
+  }
+  .doc td:first-child::before { display: none; }
+  .doc td[data-label=""]::before { display: none; }
 }
 @media print {
   :root { color-scheme: light; }
@@ -974,7 +1109,7 @@ html[data-mode='light'] .btn-primary:hover { color: #f5ffff; }
 `;
 
 // 首屏主题初始化（避免闪烁）；同时标记 js 可用
-const THEME_JS = `(function(){try{var k='checkq-wiki-theme';var s=window.localStorage.getItem(k);var m=(s==='light'||s==='dark')?s:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');document.documentElement.setAttribute('data-mode',m);}catch(e){}document.documentElement.classList.add('js');})();`;
+const THEME_JS = `(function(){try{var k='checkq-wiki-theme';var s=window.localStorage.getItem(k);var m=(s==='light'||s==='dark')?s:'dark';document.documentElement.setAttribute('data-mode',m);}catch(e){}document.documentElement.classList.add('js');})();`;
 
 const SITE_JS = `(function () {
   'use strict';
@@ -990,7 +1125,7 @@ const SITE_JS = `(function () {
   function syncTheme() {
     if (!themeBtn) return;
     var light = mode() === 'light';
-    var label = light ? '切换到深色主题' : '切换到浅色主题';
+    var label = light ? '${T.themeToDark}' : '${T.themeToLight}';
     themeBtn.setAttribute('aria-pressed', light ? 'true' : 'false');
     themeBtn.setAttribute('title', label);
     themeBtn.setAttribute('aria-label', label);
@@ -1061,7 +1196,7 @@ const SITE_JS = `(function () {
   function loadIndex() {
     if (entries) return Promise.resolve(entries);
     if (!window.fetch) return Promise.reject(new Error('fetch unavailable'));
-    return fetch(base + 'search-index.json', { cache: 'no-cache' })
+    return fetch(root.getAttribute('data-search') || (base + 'search-index.json'), { cache: 'no-cache' })
       .then(function (r) { return r.json(); })
       .then(function (data) { entries = data; return data; });
   }
@@ -1102,10 +1237,10 @@ const SITE_JS = `(function () {
   }
   function render(q) {
     if (!hits.length) {
-      box.innerHTML = '<p class="search-empty">没有匹配的页面</p>';
+      box.innerHTML = '<p class="search-empty">${T.searchEmpty}</p>';
       box.hidden = false;
       input.setAttribute('aria-expanded', 'true');
-      if (statusEl) statusEl.textContent = '没有匹配结果';
+      if (statusEl) statusEl.textContent = '${T.searchNoResults}';
       return;
     }
     var html = '';
@@ -1116,7 +1251,7 @@ const SITE_JS = `(function () {
     box.innerHTML = html;
     box.hidden = false;
     input.setAttribute('aria-expanded', 'true');
-    if (statusEl) statusEl.textContent = hits.length + ' 个结果';
+    if (statusEl) statusEl.textContent = hits.length + '${T.searchResults}';
   }
   function runSearch() {
     if (!input || !box) return;
@@ -1139,7 +1274,7 @@ const SITE_JS = `(function () {
       hits = found.slice(0, 8).map(function (x) { return x.item; });
       render(q);
     }).catch(function () {
-      box.innerHTML = '<p class="search-empty">搜索索引未加载，可直接使用左侧导航</p>';
+      box.innerHTML = '<p class="search-empty">${T.searchFail}</p>';
       box.hidden = false;
     });
   }
@@ -1202,16 +1337,16 @@ const SITE_JS = `(function () {
       btn.hidden = false;
       btn.addEventListener('click', function () {
         copyText(code.textContent || '', function (ok) {
-          btn.textContent = ok ? '已复制' : '复制失败';
+          btn.textContent = ok ? '${T.copied}' : '${T.copyFail}';
           btn.classList.toggle('is-done', ok);
-          window.setTimeout(function () { btn.textContent = '复制'; btn.classList.remove('is-done'); }, 1600);
+          window.setTimeout(function () { btn.textContent = '${T.copy}'; btn.classList.remove('is-done'); }, 1600);
         });
       });
     })(blocks[b]);
   }
 
-  /* ---------- 本页目录滚动高亮 ---------- */
-  var tocLinks = doc.querySelectorAll('.toc-nav a');
+  /* ---------- 左侧三级菜单滚动高亮 ---------- */
+  var tocLinks = doc.querySelectorAll('.sidenav-subitem');
   if (tocLinks.length) {
     var targets = [];
     var seen = {};
@@ -1223,6 +1358,7 @@ const SITE_JS = `(function () {
       seen[id] = true;
       var el = doc.getElementById(id);
       if (el) targets.push(el);
+      tocLinks[t].addEventListener('click', function () { closeNav(); });
     }
     var current = '';
     function markActive(id) {
@@ -1256,41 +1392,45 @@ const SITE_JS = `(function () {
 `;
 
 // ---------- 模板 ----------
-function heroHtml(B) {
+function heroHtml(B, L) {
   return `<section class="hero" aria-labelledby="hero-title">
-  <p class="hero-kicker">开源 · 零依赖 · Docker 单容器</p>
-  <h1 id="hero-title">CheckQ 文档</h1>
-  <p class="hero-lede">CheckQ 是一个<strong>可视化 HTTP 自动化流程引擎</strong>：把每天要做的签到、监控、定时请求，做成可编辑、可复用、可被外部程序驱动的流程。</p>
-  <p class="hero-note">本站只讲<strong>框架能力</strong>与用法，<strong>不含任何具体签到脚本、站点规则、模板内容或账号信息</strong>。</p>
+  <p class="hero-kicker">${T.heroKicker}</p>
+  <h1 id="hero-title">${T.heroTitle}</h1>
+  <p class="hero-lede">${T.heroLede}</p>
+  <p class="hero-note">${T.heroNote}</p>
   <div class="hero-actions">
-    <a class="btn btn-primary" href="${B}quickstart.html">快速开始</a>
-    <a class="btn" href="${B}tasks.html">任务与流程</a>
-    <a class="btn" href="${B}api.html">API 与 MCP</a>
-    <a class="btn" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+    <a class="btn btn-primary" href="${L}quickstart.html">${T.heroQuick}</a>
+    <a class="btn" href="${L}tasks.html">${T.heroTasks}</a>
+    <a class="btn" href="${L}api.html">${T.heroApi}</a>
+    <a class="btn" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">${T.heroGithub}</a>
   </div>
   <dl class="hero-facts">
-    <div><dt>当前版本</dt><dd>v${VERSION}</dd></div>
-    <div><dt>通知渠道</dt><dd>12 种</dd></div>
-    <div><dt>MCP 工具</dt><dd>20 个</dd></div>
-    <div><dt>许可证</dt><dd>MIT</dd></div>
+    <div><dt>${T.factVersion}</dt><dd>v${VERSION}</dd></div>
+    <div><dt>${T.factChannels}</dt><dd>12</dd></div>
+    <div><dt>${T.factMcp}</dt><dd>${T.factMcpVal}</dd></div>
+    <div><dt>${T.factLicense}</dt><dd>MIT</dd></div>
   </dl>
 </section>`;
 }
 
-function navHtml(current, base) {
+function navHtml(current, base, headings) {
   const groups = [];
-  for (const p of PAGES) {
-    const name = p.group || '文档';
+  for (const p of PAGES_ACTIVE) {
+    const name = p.group || T.docs;
     if (!groups.length || groups[groups.length - 1].name !== name) groups.push({ name, items: [] });
     groups[groups.length - 1].items.push(p);
   }
+  const subs = (headings || []).filter((h) => h.level === 2);
+  const subHtml = subs.length
+    ? '<div class="sidenav-subitems">' + subs.map((h) => '<a class="sidenav-subitem" href="#' + h.id + '" data-sec="' + h.id + '">' + escapeHtml(h.text) + '</a>').join('\n') + '</div>'
+    : '';
   return groups.map((g) => '<p class="nav-group">' + escapeHtml(g.name) + '</p>'
     + g.items.map((p) => {
       const href = p.file.replace(/\.md$/, '.html');
       const active = href === current;
       return '<a class="nav-link' + (active ? ' is-active' : '') + '" href="' + base + href + '"'
         + (active ? ' aria-current="page"' : '') + '>' + escapeHtml(p.title)
-        + '<em>' + escapeHtml(p.blurb || p.desc) + '</em></a>';
+        + '<em>' + escapeHtml(p.blurb || p.desc) + '</em></a>' + (active ? subHtml : '');
     }).join('\n')).join('\n');
 }
 
@@ -1299,21 +1439,21 @@ function tocHtml(headings, variant) {
   if (!items.length) return '';
   const links = items.map((h) => '<a class="toc-l' + h.level + '" href="#' + h.id + '">' + escapeHtml(h.text) + '</a>').join('\n');
   const cls = variant === 'mobile' ? 'toc-nav toc-nav-mobile' : 'toc-nav';
-  return '<nav class="' + cls + '" aria-label="本页目录"><p class="toc-title">本页目录</p>\n' + links + '\n</nav>';
+  return '<nav class="' + cls + '" aria-label="' + T.toc + '"><p class="toc-title">' + T.toc + '</p>\n' + links + '\n</nav>';
 }
 
 function pagerHtml(current, base) {
-  const idx = PAGES.findIndex((p) => p.file.replace(/\.md$/, '.html') === current);
+  const idx = PAGES_ACTIVE.findIndex((p) => p.file.replace(/\.md$/, '.html') === current);
   if (idx < 0) return '';
-  const prev = idx > 0 ? PAGES[idx - 1] : null;
-  const next = idx < PAGES.length - 1 ? PAGES[idx + 1] : null;
+  const prev = idx > 0 ? PAGES_ACTIVE[idx - 1] : null;
+  const next = idx < PAGES_ACTIVE.length - 1 ? PAGES_ACTIVE[idx + 1] : null;
   if (!prev && !next) return '';
   const card = (p, dir, cls, rel) => p
     ? '<a class="pager-link ' + cls + '" href="' + base + p.file.replace(/\.md$/, '.html') + '" rel="' + rel + '">'
       + '<span class="dir">' + dir + '</span><span class="ttl">' + escapeHtml(p.title) + '</span></a>'
     : '<span class="pager-spacer" aria-hidden="true"></span>';
-  return '<nav class="pager" aria-label="页面翻页">\n' + card(prev, '← 上一页', 'prev', 'prev')
-    + card(next, '下一页 →', 'next', 'next') + '\n</nav>';
+  return '<nav class="pager" aria-label="' + T.docs + '">\n' + card(prev, T.prev, 'prev', 'prev')
+    + card(next, T.next, 'next', 'next') + '\n</nav>';
 }
 
 function editHref(p) {
@@ -1328,8 +1468,8 @@ function jsonLd(opts) {
     '@type': 'WebSite',
     '@id': SITE + '#website',
     url: SITE,
-    name: 'CheckQ 文档',
-    inLanguage: 'zh-CN',
+    name: T.ogSite,
+    inLanguage: T.htmlLang,
     description: SITE_DESC,
     publisher: {
       '@type': 'Organization',
@@ -1347,35 +1487,37 @@ function jsonLd(opts) {
       description: opts.description,
       url,
       mainEntityOfPage: url,
-      inLanguage: 'zh-CN',
+      inLanguage: T.htmlLang,
       dateModified: BUILT_DAY,
       isPartOf: { '@id': SITE + '#website' },
       image: SITE + 'assets/social-preview.png',
-      publisher: { '@type': 'Organization', name: 'CheckQ', url: REPO_URL },
+      publisher: { '@type': 'Organization', name: T.ogSite, url: REPO_URL },
     });
   }
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 }
 
 function page(opts) {
-  const B = opts.absolute ? SITE : './';
+  const B = opts.absolute ? SITE : (LANG === 'en' ? '../' : './');
+  const L = opts.absolute ? SITE : './';
+  const prefix = LANG === 'en' ? 'en/' : '';
   const file = opts.file || 'index.html';
   const isHome = file === 'index.html';
   const title = opts.title || '文档';
   const description = opts.description || SITE_DESC;
-  const canonical = isHome ? SITE : SITE + file;
+  const canonical = isHome ? SITE + prefix : SITE + prefix + file;
   const headings = opts.headings || [];
   const showToc = opts.toc !== false && headings.some((h) => h.level === 2 || h.level === 3);
   const mobileToc = showToc ? tocHtml(headings, 'mobile') : '';
   const asideToc = showToc ? tocHtml(headings, 'desktop') : '';
   const crumbs = (opts.crumbs === false || isHome || file === '404.html') ? ''
-    : '<nav class="crumbs" aria-label="面包屑"><a href="' + B + 'index.html">文档</a><span class="sep" aria-hidden="true">/</span>'
+    : '<nav class="crumbs" aria-label="' + T.docs + '"><a href="' + L + 'index.html">' + T.docs + '</a><span class="sep" aria-hidden="true">/</span>'
       + '<span aria-current="page">' + escapeHtml(title) + '</span></nav>';
   const hero = opts.hero || '';
   const edit = opts.edit || '';
   const metaLine = edit
-    ? '<p class="doc-meta"><span>v' + VERSION + '</span><span>更新于 ' + BUILT_DAY + '</span>'
-      + '<a class="edit-link" href="' + edit + '" target="_blank" rel="noopener noreferrer">在 GitHub 编辑此页 ↗</a></p>'
+    ? '<p class="doc-meta"><span>v' + VERSION + '</span><span>' + (LANG === 'en' ? 'Updated ' : '更新于 ') + BUILT_DAY + '</span>'
+      + '<a class="edit-link" href="' + edit + '" target="_blank" rel="noopener noreferrer">' + T.edit + '</a></p>'
     : '';
   let body = opts.body || '';
   if (hero) body = hero + metaLine + body;
@@ -1383,15 +1525,15 @@ function page(opts) {
 
   const ogType = opts.article ? 'article' : 'website';
   const robots = opts.noindex ? 'noindex, follow' : 'index, follow';
-  const docTitle = isHome ? 'CheckQ 文档 · 开源可视化 HTTP 自动化流程引擎' : title + ' · CheckQ 文档';
-  const socialTitle = isHome ? 'CheckQ 文档' : title + ' · CheckQ 文档';
-  const articleTitle = isHome ? 'CheckQ 文档' : title;
+  const docTitle = isHome ? T.docHome : title + T.docSuffix;
+  const socialTitle = isHome ? T.ogSite : title + T.docSuffix;
+  const articleTitle = isHome ? T.ogSite : title;
   const canonicalTag = opts.noindex ? '' : '<link rel="canonical" href="' + canonical + '" />';
   const ogUrl = opts.noindex ? '' : '<meta property="og:url" content="' + canonical + '" />';
   const structured = opts.noindex ? '' : '<script type="application/ld+json">' + jsonLd({ canonical, title: articleTitle, description, article: !!opts.article }) + '</script>';
 
   return `<!doctype html>
-<html lang="zh-CN" data-mode="dark" data-base="${B}">
+<html lang="${T.htmlLang}" data-mode="dark" data-base="${B}" data-search="${L}search-index.json">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -1403,15 +1545,15 @@ function page(opts) {
 <meta name="robots" content="${robots}" />
 ${canonicalTag}
 <meta property="og:type" content="${ogType}" />
-<meta property="og:site_name" content="CheckQ 文档" />
-<meta property="og:locale" content="zh_CN" />
+<meta property="og:site_name" content="${T.ogSite}" />
+<meta property="og:locale" content="${T.locale}" />
 <meta property="og:title" content="${escapeHtml(socialTitle)}" />
 <meta property="og:description" content="${escapeHtml(description)}" />
 ${ogUrl}
 <meta property="og:image" content="${SITE}assets/social-preview.png" />
 <meta property="og:image:width" content="1280" />
 <meta property="og:image:height" content="640" />
-<meta property="og:image:alt" content="CheckQ 文档：开源的可视化 HTTP 自动化流程引擎" />
+<meta property="og:image:alt" content="${T.ogImageAlt}" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="${escapeHtml(socialTitle)}" />
 <meta name="twitter:description" content="${escapeHtml(description)}" />
@@ -1425,87 +1567,85 @@ ${structured}
 <noscript><style>.copy-btn,.search{display:none !important}</style></noscript>
 </head>
 <body id="top">
-<a class="skip-link" href="#main">跳到正文</a>
+<a class="skip-link" href="#main">${T.skip}</a>
 <header class="topbar">
-  <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="打开文档导航">
+  <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="${T.docs}">
     <svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
   </button>
-  <a class="brand" href="${B}index.html">
+  <a class="brand" href="${L}index.html">
     <img class="brand-mark" src="${B}assets/brand/checkq-mark.svg" width="26" height="26" alt="" />
     <span class="brand-word">Check<em>Q</em></span>
-    <span class="brand-ver">v${VERSION}</span>
   </a>
-  <span class="topbar-title">文档</span>
+  <span class="topbar-title">${T.docs}</span>
   <div class="topbar-links">
-    <a class="tb-link" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
-    <a class="tb-link" href="${REPO_URL}/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+    <a class="tb-link" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">${T.github}</a>
+    <a class="tb-link" href="${REPO_URL}/issues" target="_blank" rel="noopener noreferrer">${T.issues}</a>
   </div>
-  <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="切换深色 / 浅色主题" title="切换深色 / 浅色主题">
+  <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="${T.theme}" title="${T.theme}">
     <svg class="ico ico-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
     <svg class="ico ico-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
   </button>
+  <a class="lang-toggle" id="lang-toggle" href="${LANG === 'zh' ? L + 'en/' + file : '../' + file}" aria-label="${LANG === 'zh' ? 'Switch to English' : '切换到简体中文'}" title="${LANG === 'zh' ? 'Switch to English' : '切换到简体中文'}">${LANG === 'zh' ? 'EN' : '中'}</a>
 </header>
 <div class="shell">
   <aside class="sidenav" id="sidenav" aria-label="文档导航">
     <div class="sidenav-inner">
       <div class="search">
-        <label class="sr-only" for="search">搜索文档</label>
-        <input id="search" class="search-input" type="search" placeholder="搜索文档…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-haspopup="listbox" />
+        <label class="sr-only" for="search">${T.searchLabel}</label>
+        <input id="search" class="search-input" type="search" placeholder="${T.searchPlaceholder}" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-haspopup="listbox" />
         <kbd class="search-hint" aria-hidden="true">/</kbd>
-        <div class="search-results" id="results" role="listbox" aria-label="搜索结果" hidden></div>
+        <div class="search-results" id="results" role="listbox" aria-label="${T.searchLabel}" hidden></div>
         <p class="sr-only" id="search-status" role="status" aria-live="polite"></p>
       </div>
       <nav class="sidenav-nav" aria-label="文档页面">
-${navHtml(file, B)}
+${navHtml(file, L, headings)}
       </nav>
       <div class="sidenav-foot">
-        <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
-        <a href="${REPO_URL}/issues" target="_blank" rel="noopener noreferrer">反馈问题</a>
+        <a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">${T.github}</a>
+        <a href="${REPO_URL}/issues" target="_blank" rel="noopener noreferrer">${T.issues}</a>
       </div>
     </div>
   </aside>
   <div class="scrim" id="scrim" hidden></div>
   <main class="main" id="main" tabindex="-1">
     ${crumbs}
-    ${mobileToc ? '<details class="toc-mobile">\n<summary>本页目录</summary>\n' + mobileToc + '\n</details>' : ''}
     <article class="doc">
 ${body}
     </article>
-${opts.pager === false ? '' : pagerHtml(file, B)}
+${opts.pager === false ? '' : pagerHtml(file, L)}
     <footer class="site-foot" role="contentinfo">
       <div class="foot-grid">
         <div class="foot-about">
-          <a class="foot-logo" href="${B}index.html"><img src="${B}assets/brand/checkq-mark.svg" width="22" height="22" alt="" /><span>Check<em>Q</em></span></a>
-          <p>开源的可视化 HTTP 自动化流程引擎。本站只讲框架能力，不含具体签到脚本、站点规则或账号信息。</p>
+          <a class="foot-logo" href="${L}index.html"><img src="${B}assets/brand/checkq-mark.svg" width="22" height="22" alt="" /><span>Check<em>Q</em></span></a>
+          <p>${T.footAbout}</p>
         </div>
         <div class="foot-links">
-          <p class="foot-title">项目</p>
+          <p class="foot-title">${T.footProject}</p>
           <ul>
-            <li><a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">GitHub 仓库</a></li>
+            <li><a href="${REPO_URL}" target="_blank" rel="noopener noreferrer">${T.github}</a></li>
             <li><a href="${REPO_URL}/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
-            <li><a href="${REPO_URL}/releases" target="_blank" rel="noopener noreferrer">版本发布</a></li>
-            <li><a href="${REPO_URL}/blob/${BRANCH}/docs/SECURITY.md" target="_blank" rel="noopener noreferrer">安全说明</a></li>
-            <li><a href="${REPO_URL}/blob/${BRANCH}/LICENSE" target="_blank" rel="noopener noreferrer">MIT 许可证</a></li>
+            <li><a href="${REPO_URL}/releases" target="_blank" rel="noopener noreferrer">${T.footReleases}</a></li>
+            <li><a href="${REPO_URL}/blob/${BRANCH}/docs/SECURITY.md" target="_blank" rel="noopener noreferrer">${T.footSecurity}</a></li>
+            <li><a href="${REPO_URL}/blob/${BRANCH}/LICENSE" target="_blank" rel="noopener noreferrer">${T.footLicense}</a></li>
           </ul>
         </div>
         <div class="foot-links">
-          <p class="foot-title">文档</p>
+          <p class="foot-title">${T.footDocs}</p>
           <ul>
-            <li><a href="${B}quickstart.html">快速开始</a></li>
-            <li><a href="${B}reference-api.html">API 参考</a></li>
-            <li><a href="${B}reference-mcp.html">MCP 工具</a></li>
-            <li><a href="${B}faq.html">常见问题</a></li>
-            <li><a href="${B}changelog.html">更新日志</a></li>
+            <li><a href="${L}quickstart.html">${T.footQuick}</a></li>
+            <li><a href="${L}reference-api.html">${T.footApi}</a></li>
+            <li><a href="${L}reference-mcp.html">${T.footMcp}</a></li>
+            <li><a href="${L}faq.html">${T.footFaq}</a></li>
+            <li><a href="${L}changelog.html">${T.footChangelog}</a></li>
           </ul>
         </div>
       </div>
       <div class="foot-meta">
-        <p>v${VERSION} · 生成于 ${BUILT_LABEL} · 由 <code>tools/build-wiki.cjs</code> 从 <code>docs/</code> 与内置页面生成</p>
-        <p><a class="to-top" href="#top">↑ 返回顶部</a></p>
+        <p>v${VERSION}${T.metaBuilt}${BUILT_LABEL}${T.metaFrom}<code>tools/build-wiki.cjs</code>${T.metaAnd}<code>docs/</code>${T.metaAnd2}</p>
+        <p><a class="to-top" href="#top">${T.toTop}</a></p>
       </div>
     </footer>
   </main>
-  ${asideToc ? '<aside class="toc-col" aria-label="本页目录">\n' + asideToc + '\n</aside>' : '<div class="toc-col" aria-hidden="true"></div>'}
 </div>
 <script src="${B}assets/site.js" defer></script>
 </body>
@@ -1519,24 +1659,17 @@ function readDoc(file) {
 }
 
 // 更新日志（从 docs/CHANGELOG.md 生成）
-function changelogMd() {
+function changelogMd(lang) {
   // 只收录面向用户的更新说明（docs/CHANGELOG.md），不展示内部提交记录
+  const file = lang === 'en' ? 'wiki-src-en/changelog.md' : 'CHANGELOG.md';
   try {
-    const md = readDoc('CHANGELOG.md');
+    const md = readDoc(file);
     if (md.trim()) return md;
   } catch { /* 没有文件时给占位 */ }
-  return `# 更新日志
-
-暂无记录。
-`;
+  return lang === 'en' ? '# Changelog\n\nNo records yet.\n' : '# 更新日志\n\n暂无记录。\n';
 }
 
 // ---------- 生成 ----------
-for (const p of PAGES) {
-  if (p.src) LINK_MAP[p.src] = p.file.replace(/\.md$/, '.html');
-  if (p.auto === 'changelog') LINK_MAP['CHANGELOG.md'] = 'changelog.html';
-}
-
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'assets', 'brand'), { recursive: true });
 
@@ -1555,55 +1688,78 @@ copyAsset('docs/assets/social-preview.png', 'assets/social-preview.png');
 fs.writeFileSync(path.join(OUT, 'assets', 'style.css'), CSS, 'utf8');
 fs.writeFileSync(path.join(OUT, 'assets', 'site.js'), SITE_JS, 'utf8');
 
-const searchIndex = [];
-for (const p of PAGES) {
-  let md = '';
-  if (p.auto === 'changelog') md = changelogMd();
-  else if (p.src) {
-    const docFile = path.join(DOCS, p.src);
-    if (!fs.existsSync(docFile)) { console.log('MISS doc source:', p.src); continue; }
-    md = readDoc(p.src);
-  } else {
-    const src = SOURCES[p.file];
-    if (!src) { console.log('MISS source:', p.file); continue; }
-    md = src;
-  }
-  if (p.hero) md = md.replace(/^#\s+[^\n]*\r?\n+/, '');
+// ---------- 生成：中英各一套，en/ 子目录 ----------
+for (const lang of ['zh', 'en']) {
+  LANG = lang;
+  T = I18N[lang];
+  PAGES_ACTIVE = lang === 'zh' ? PAGES : PAGES_EN;
+  const dir = lang === 'zh' ? OUT : path.join(OUT, 'en');
+  if (lang === 'en') fs.mkdirSync(dir, { recursive: true });
 
-  const { html, headings } = mdToHtml(md);
-  const file = p.file.replace(/\.md$/, '.html');
-  const out = page({
-    file,
-    title: p.title,
-    description: p.desc,
-    body: html,
-    headings,
-    hero: p.hero ? heroHtml('./') : '',
-    edit: editHref(p),
-    article: true,
-  });
-  fs.writeFileSync(path.join(OUT, file), out.replace(/[ \t]+$/gm, ''), 'utf8');
-  searchIndex.push({
-    file,
-    title: p.title,
-    desc: p.desc,
-    blurb: p.blurb || '',
-    headings: headings.filter((h) => h.level === 2 || h.level === 3).map((h) => ({ id: h.id, text: h.text })),
-    text: plainText(md).slice(0, 5000),
-  });
-  console.log('generated', p.file, `(${headings.length} headings)`);
+  // 本语言的 md→html 映射（.md 站内链接改写）
+  LINK_MAP.clear();
+  for (const p of PAGES_ACTIVE) {
+    if (p.src) LINK_MAP[p.src] = p.file.replace(/\.md$/, '.html');
+    if (p.auto === 'changelog') LINK_MAP['CHANGELOG.md'] = 'changelog.html';
+  }
+
+  const searchIndex = [];
+  for (const p of PAGES_ACTIVE) {
+    let md = '';
+    if (p.auto === 'changelog') md = changelogMd(lang);
+    else if (p.src) {
+      const docFile = path.join(DOCS, p.src);
+      if (!fs.existsSync(docFile)) { console.log('MISS doc source:', p.src); continue; }
+      md = readDoc(p.src);
+    } else {
+      const src = SOURCES[p.file];
+      if (!src) { console.log('MISS source:', p.file); continue; }
+      md = src;
+    }
+    if (p.hero) md = md.replace(/^#\s+[^\n]*\r?\n+/, '');
+
+    const { html, headings } = mdToHtml(md);
+    const file = p.file.replace(/\.md$/, '.html');
+    const out = page({
+      file,
+      title: p.title,
+      description: p.desc,
+      body: html,
+      headings,
+      hero: p.hero ? heroHtml('./', './') : '',
+      edit: editHref(p),
+      article: true,
+    });
+    fs.writeFileSync(path.join(dir, file), out.replace(/[ \t]+$/gm, ''), 'utf8');
+    searchIndex.push({
+      file,
+      title: p.title,
+      desc: p.desc,
+      blurb: p.blurb || '',
+      headings: headings.filter((h) => h.level === 2 || h.level === 3).map((h) => ({ id: h.id, text: h.text })),
+      text: plainText(md).slice(0, 5000),
+    });
+    console.log('generated', lang + '/' + p.file, `(${headings.length} headings)`);
+  }
+  fs.writeFileSync(path.join(dir, 'search-index.json'), JSON.stringify(searchIndex), 'utf8');
 }
 
-// sitemap.xml
-const sitemapEntries = PAGES.map((p) => ({
-  file: p.file === 'index.md' ? '' : p.file.replace(/\.md$/, '.html'),
-  pri: p.file === 'index.md' ? '1.0' : '0.7',
-}));
+// sitemap.xml（两套页面）
+const sitemapEntries = [];
+for (const [lang, list, base] of [['zh', PAGES, SITE], ['en', PAGES_EN, SITE + 'en/']]) {
+  for (const p of list) {
+    sitemapEntries.push({
+      file: (p.file === 'index.md' ? '' : p.file.replace(/\.md$/, '.html')),
+      prefix: base,
+      pri: p.file === 'index.md' ? '1.0' : '0.7',
+    });
+  }
+}
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapEntries
     .map((u) => `  <url>
-    <loc>${SITE}${u.file}</loc>
+    <loc>${u.prefix}${u.file}</loc>
     <lastmod>${BUILT_DAY}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>${u.pri}</priority>
@@ -1619,28 +1775,17 @@ fs.writeFileSync(
   'utf8'
 );
 
-// 404.html（绝对路径，任意深度的坏链接都能正确取到资源）
-const NOT_FOUND_MD = `# 404 — 页面不存在
-
-这个地址在 CheckQ 文档站里没有对应页面。可能是链接过期、文件名大小写不同，或者页面已经改名。
-
-## 可以试试
-
-- [返回文档首页](${SITE}index.html)
-- [快速开始](${SITE}quickstart.html)
-- [API 参考](${SITE}reference-api.html)
-- [常见问题](${SITE}faq.html)
-
-> [!TIP] 用导航或搜索
-> 所有页面都能从左上角导航进入，也可以按 \`/\` 聚焦搜索框。页面地址区分大小写，例如 \`reference-api.html\`。
-`;
-const notFound = mdToHtml(NOT_FOUND_MD);
+// 404.html（仅中文，绝对路径，任意深度的坏链接都能正确取到资源）
+LANG = 'zh';
+T = I18N.zh;
+PAGES_ACTIVE = PAGES;
+const notFound = mdToHtml(T.notFoundBody);
 fs.writeFileSync(
   path.join(OUT, '404.html'),
   page({
     file: '404.html',
-    title: '404 — 页面不存在',
-    description: '这个地址在 CheckQ 文档站里不存在。可以从文档首页、快速开始或 API 参考重新进入。',
+    title: T.notFoundTitle,
+    description: T.notFoundDesc,
     body: notFound.html,
     headings: notFound.headings,
     absolute: true,
@@ -1653,6 +1798,5 @@ fs.writeFileSync(
   'utf8'
 );
 
-fs.writeFileSync(path.join(OUT, 'search-index.json'), JSON.stringify(searchIndex), 'utf8');
 console.log('generated 404.html');
-console.log('wiki built →', path.relative(ROOT, OUT), `(${PAGES.length} 页 + 404 / v${VERSION})`);
+console.log('wiki built →', path.relative(ROOT, OUT), `(${PAGES.length * 2} 页 + 404 / v${VERSION})`);

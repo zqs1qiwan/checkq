@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-mode="dark" data-base="../" data-search="./search-index.json">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark light" />
+<meta name="theme-color" content="#0b0e11" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f3f5f6" media="(prefers-color-scheme: light)" />
+<title>CheckQ Docs · Visual HTTP automation engine</title>
+<meta name="description" content="CheckQ is an open-source visual HTTP automation engine: composable flows, point-and-click logic generation, independent cron scheduling with retries, clean logs and 12 notification channels, template linking, REST API and MCP. This site covers framework capabilities only — no specific sign-in scripts." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://zqs1qiwan.github.io/checkq/en/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="CheckQ Docs" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="CheckQ Docs" />
+<meta property="og:description" content="CheckQ is an open-source visual HTTP automation engine: composable flows, point-and-click logic generation, independent cron scheduling with retries, clean logs and 12 notification channels, template linking, REST API and MCP. This site covers framework capabilities only — no specific sign-in scripts." />
+<meta property="og:url" content="https://zqs1qiwan.github.io/checkq/en/" />
+<meta property="og:image" content="https://zqs1qiwan.github.io/checkq/assets/social-preview.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="640" />
+<meta property="og:image:alt" content="CheckQ Docs — open-source visual HTTP automation engine" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="CheckQ Docs" />
+<meta name="twitter:description" content="CheckQ is an open-source visual HTTP automation engine: composable flows, point-and-click logic generation, independent cron scheduling with retries, clean logs and 12 notification channels, template linking, REST API and MCP. This site covers framework capabilities only — no specific sign-in scripts." />
+<meta name="twitter:image" content="https://zqs1qiwan.github.io/checkq/assets/social-preview.png" />
+<link rel="icon" href="../assets/brand/checkq-mark.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" />
+<link rel="stylesheet" href="../assets/style.css" />
+<link rel="sitemap" type="application/xml" href="https://zqs1qiwan.github.io/checkq/sitemap.xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zqs1qiwan.github.io/checkq/#website","url":"https://zqs1qiwan.github.io/checkq/","name":"CheckQ Docs","inLanguage":"en","description":"CheckQ 是开源的可视化 HTTP 自动化流程引擎：积木式流程、调度与失败重试、日志与通知、模板联动、REST API 与 MCP。","publisher":{"@type":"Organization","name":"CheckQ","url":"https://github.com/zqs1qiwan/checkq","logo":{"@type":"ImageObject","url":"https://zqs1qiwan.github.io/checkq/assets/brand/checkq-mark.svg","width":120,"height":120}}},{"@type":"TechArticle","@id":"https://zqs1qiwan.github.io/checkq/en/#article","headline":"CheckQ Docs","name":"CheckQ Docs","description":"CheckQ is an open-source visual HTTP automation engine: composable flows, point-and-click logic generation, independent cron scheduling with retries, clean logs and 12 notification channels, template linking, REST API and MCP. This site covers framework capabilities only — no specific sign-in scripts.","url":"https://zqs1qiwan.github.io/checkq/en/","mainEntityOfPage":"https://zqs1qiwan.github.io/checkq/en/","inLanguage":"en","dateModified":"2026-12-08","isPartOf":{"@id":"https://zqs1qiwan.github.io/checkq/#website"},"image":"https://zqs1qiwan.github.io/checkq/assets/social-preview.png","publisher":{"@type":"Organization","name":"CheckQ Docs","url":"https://github.com/zqs1qiwan/checkq"}}]}</script>
+<script>(function(){try{var k='checkq-wiki-theme';var s=window.localStorage.getItem(k);var m=(s==='light'||s==='dark')?s:'dark';document.documentElement.setAttribute('data-mode',m);}catch(e){}document.documentElement.classList.add('js');})();</script>
+<noscript><style>.copy-btn,.search{display:none !important}</style></noscript>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="Docs">
+    <svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="./index.html">
+    <img class="brand-mark" src="../assets/brand/checkq-mark.svg" width="26" height="26" alt="" />
+    <span class="brand-word">Check<em>Q</em></span>
+  </a>
+  <span class="topbar-title">Docs</span>
+  <div class="topbar-links">
+    <a class="tb-link" href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="tb-link" href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+  </div>
+  <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle dark / light theme" title="Toggle dark / light theme">
+    <svg class="ico ico-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <svg class="ico ico-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+  </button>
+  <a class="lang-toggle" id="lang-toggle" href="../index.html" aria-label="切换到简体中文" title="切换到简体中文">中</a>
+</header>
+<div class="shell">
+  <aside class="sidenav" id="sidenav" aria-label="文档导航">
+    <div class="sidenav-inner">
+      <div class="search">
+        <label class="sr-only" for="search">Search docs</label>
+        <input id="search" class="search-input" type="search" placeholder="Search docs…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-haspopup="listbox" />
+        <kbd class="search-hint" aria-hidden="true">/</kbd>
+        <div class="search-results" id="results" role="listbox" aria-label="Search docs" hidden></div>
+        <p class="sr-only" id="search-status" role="status" aria-live="polite"></p>
+      </div>
+      <nav class="sidenav-nav" aria-label="文档页面">
+<p class="nav-group">Get started</p><a class="nav-link is-active" href="./index.html" aria-current="page">Overview<em>What CheckQ does</em></a><div class="sidenav-subitems"><a class="sidenav-subitem" href="#core-capabilities" data-sec="core-capabilities">Core capabilities</a>
+<a class="sidenav-subitem" href="#what-this-site-covers" data-sec="what-this-site-covers">What this site covers</a>
+<a class="sidenav-subitem" href="#what-this-site-does-not-cover" data-sec="what-this-site-does-not-cover">What this site does not cover</a>
+<a class="sidenav-subitem" href="#where-to-go-next" data-sec="where-to-go-next">Where to go next</a></div>
+<a class="nav-link" href="./quickstart.html">Quick start<em>Your first task in 3 steps</em></a>
+<p class="nav-group">Usage</p><a class="nav-link" href="./tasks.html">Tasks &amp; flows<em>Nodes, variables, groups, scheduling, retries</em></a>
+<a class="nav-link" href="./logs.html">Logs &amp; notifications<em>Run records, streamed logs, channels</em></a>
+<a class="nav-link" href="./security.html">Accounts &amp; security<em>Multi-user, 2FA, credential protection</em></a>
+<a class="nav-link" href="./deploy.html">Deploy &amp; backup<em>Docker, data dir, backup and restore</em></a>
+<p class="nav-group">Reference</p><a class="nav-link" href="./api.html">API &amp; MCP<em>Endpoints for programs / agents</em></a>
+<a class="nav-link" href="./reference-api.html">API reference<em>All endpoints</em></a>
+<a class="nav-link" href="./reference-mcp.html">MCP tools<em>Tool list and client setup</em></a>
+<a class="nav-link" href="./reference-agent.html">Agent access guide<em>What external agents get</em></a>
+<a class="nav-link" href="./reference-security.html">Security notes<em>Threats and defenses</em></a>
+<p class="nav-group">More</p><a class="nav-link" href="./faq.html">FAQ<em>Troubleshooting quick reference</em></a>
+<a class="nav-link" href="./changelog.html">Changelog<em>Features and fixes</em></a>
+      </nav>
+      <div class="sidenav-foot">
+        <a href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+      </div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main class="main" id="main" tabindex="-1">
+
+    <article class="doc">
+<section class="hero" aria-labelledby="hero-title">
+  <p class="hero-kicker">Open source · Zero dependencies · Single Docker container</p>
+  <h1 id="hero-title">CheckQ Docs</h1>
+  <p class="hero-lede">CheckQ is a <strong>visual HTTP automation engine</strong>: turn daily sign-in, monitoring and scheduled requests into editable, reusable flows that external programs can drive.</p>
+  <p class="hero-note">This site covers <strong>framework capabilities</strong> and usage only. It contains <strong>no sign-in scripts, site rules, template content or account data</strong>.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="./quickstart.html">Quick start</a>
+    <a class="btn" href="./tasks.html">Tasks & flows</a>
+    <a class="btn" href="./api.html">API & MCP</a>
+    <a class="btn" href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div>
+  <dl class="hero-facts">
+    <div><dt>Version</dt><dd>v0.6.6</dd></div>
+    <div><dt>Channels</dt><dd>12</dd></div>
+    <div><dt>MCP tools</dt><dd>22</dd></div>
+    <div><dt>License</dt><dd>MIT</dd></div>
+  </dl>
+</section><p class="doc-meta"><span>v0.6.6</span><span>Updated 2026-12-08</span><a class="edit-link" href="https://github.com/zqs1qiwan/checkq/edit/main/docs/wiki-src-en/index.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></p><p>CheckQ is a visual HTTP automation workflow engine: it turns repetitive requests such as check-ins, clock-ins, queries, monitoring, and reporting into editable, reusable flows that can be driven by external programs. Single-container Docker deployment, with data stored locally in <code>/data</code>.</p>
+<ul><li>Build flows without code: HTTP, conditions, assignments, extraction, delays, notifications, scripts, loops — just drag and connect nodes.</li><li>See what happens at runtime: scheduled execution, retries on failure, per-attempt records, clean logs, and failure diagnostics.</li><li>Drive it from outside: REST API (OpenAPI 3.1) + MCP (22 tools) + scoped API keys.</li></ul>
+<h2 id="core-capabilities">Core capabilities<a class="h-anchor" href="#core-capabilities" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Description</th></tr></thead><tbody><tr><td data-label="Capability">Building-block flows</td><td data-label="Description">10 node types: HTTP request, condition, assignment, extraction, delay, random delay, log, notification, script (JS sandbox), loop</td></tr><tr><td data-label="Capability">Click-to-generate logic</td><td data-label="Description">After a run, click any value in the response → generate an &quot;extract / assert / log / notify&quot; node in one click</td></tr><tr><td data-label="Capability">Import and go</td><td data-label="Description">Supports browser HAR, cURL, and JSON; assertions and extractions from QD templates map to native nodes</td></tr><tr><td data-label="Capability">Independent scheduling</td><td data-label="Description">Per-task cron, time zone, and random jitter; overlapping runs are skipped automatically, and tasks of the same kind run serially</td></tr><tr><td data-label="Capability">Failure handling</td><td data-label="Description">Task-level exponential-backoff retry (3 attempts by default), node-level retry, automatic disable after consecutive failures, optional auto-recovery probe</td></tr><tr><td data-label="Capability">Clean logs</td><td data-label="Description">By default only &quot;log nodes + failed steps&quot; are shown; switch between full records, failure details, and summary levels</td></tr><tr><td data-label="Capability">Notifications</td><td data-label="Description">In-app, Webhook, Bark, Telegram, ServerChan, PushPlus, DingTalk, WeCom, Feishu, Gotify, ntfy, and email — 12 channels in total</td></tr><tr><td data-label="Capability">Templates</td><td data-label="Description">Save as a template, derive tasks from templates, template marketplace, bulk task creation from CSV</td></tr><tr><td data-label="Capability">Security</td><td data-label="Description">Multi-user and roles, TOTP two-factor authentication, session management, scoped API keys, IP allowlists, AES-256-GCM credential encryption, auditing</td></tr><tr><td data-label="Capability">External integration</td><td data-label="Description">REST API, MCP (stdio and HTTP), AI assistants turn a one-line request into an editable draft</td></tr></tbody></table></div>
+<h2 id="what-this-site-covers">What this site covers<a class="h-anchor" href="#what-this-site-covers" aria-label="Link to this section">#</a></h2>
+<ul><li>The framework itself: how to create tasks, schedule them, read logs, connect notifications, and deploy and back up.</li><li>External interfaces: REST API, MCP, agent integration methods, and permission boundaries.</li><li>The security model: accounts, keys, credential protection, and network exposure.</li></ul>
+<h2 id="what-this-site-does-not-cover">What this site does not cover<a class="h-anchor" href="#what-this-site-does-not-cover" aria-label="Link to this section">#</a></h2>
+<ul><li>Specific check-in scripts, site rules, account information, or CAPTCHA bypass.</li><li>Any availability guarantee for third-party sites.</li><li>Specific content in the template marketplace (that has its own entry point).</li></ul>
+<h2 id="where-to-go-next">Where to go next<a class="h-anchor" href="#where-to-go-next" aria-label="Link to this section">#</a></h2>
+<ul><li><a href="https://github.com/zqs1qiwan/checkq/blob/main/docs/quickstart.md" target="_blank" rel="noopener noreferrer">Quick start</a>: get your first task running in 3 steps.</li><li><a href="https://github.com/zqs1qiwan/checkq/blob/main/docs/tasks.md" target="_blank" rel="noopener noreferrer">Tasks and flows</a>: nodes, variables, scheduling, retries, templates.</li><li><a href="https://github.com/zqs1qiwan/checkq/blob/main/docs/logs.md" target="_blank" rel="noopener noreferrer">Logs and notifications</a>: run records, continuous logs, 12 notification channels.</li><li><a href="https://github.com/zqs1qiwan/checkq/blob/main/docs/security.md" target="_blank" rel="noopener noreferrer">Accounts and security</a>: multi-user, 2FA, API keys, credential encryption.</li><li><a href="https://github.com/zqs1qiwan/checkq/blob/main/docs/deploy.md" target="_blank" rel="noopener noreferrer">Deployment and backup</a>: Docker, data directory, backup and restore.</li><li><a href="https://github.com/zqs1qiwan/checkq/blob/main/docs/api.md" target="_blank" rel="noopener noreferrer">API and MCP</a>: interfaces for external programs and agents.</li></ul>
+    </article>
+<nav class="pager" aria-label="Docs">
+<span class="pager-spacer" aria-hidden="true"></span><a class="pager-link next" href="./quickstart.html" rel="next"><span class="dir">Next →</span><span class="ttl">Quick start</span></a>
+</nav>
+    <footer class="site-foot" role="contentinfo">
+      <div class="foot-grid">
+        <div class="foot-about">
+          <a class="foot-logo" href="./index.html"><img src="../assets/brand/checkq-mark.svg" width="22" height="22" alt="" /><span>Check<em>Q</em></span></a>
+          <p>Open-source visual HTTP automation engine. This site covers framework capabilities only — no sign-in scripts, site rules or account data.</p>
+        </div>
+        <div class="foot-links">
+          <p class="foot-title">Project</p>
+          <ul>
+            <li><a href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/releases" target="_blank" rel="noopener noreferrer">Releases</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/blob/main/docs/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a></li>
+          </ul>
+        </div>
+        <div class="foot-links">
+          <p class="foot-title">Docs</p>
+          <ul>
+            <li><a href="./quickstart.html">Quick start</a></li>
+            <li><a href="./reference-api.html">API reference</a></li>
+            <li><a href="./reference-mcp.html">MCP tools</a></li>
+            <li><a href="./faq.html">FAQ</a></li>
+            <li><a href="./changelog.html">Changelog</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-meta">
+        <p>v0.6.6 · built 2026-12-08 03:37 UTC · by <code>tools/build-wiki.cjs</code> from <code>docs/</code> and built-in pages</p>
+        <p><a class="to-top" href="#top">↑ Back to top</a></p>
+      </div>
+    </footer>
+  </main>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

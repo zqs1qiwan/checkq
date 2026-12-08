@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" data-mode="dark" data-base="../" data-search="./search-index.json">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark light" />
+<meta name="theme-color" content="#0b0e11" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f3f5f6" media="(prefers-color-scheme: light)" />
+<title>FAQ · CheckQ Docs</title>
+<meta name="description" content="CheckQ FAQ and fixes: no entry node, HTTP 400 and timeouts, undefined variables, noisy notifications, forgotten password or 2FA code, insufficient API key permissions." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://zqs1qiwan.github.io/checkq/en/faq.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="CheckQ Docs" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="FAQ · CheckQ Docs" />
+<meta property="og:description" content="CheckQ FAQ and fixes: no entry node, HTTP 400 and timeouts, undefined variables, noisy notifications, forgotten password or 2FA code, insufficient API key permissions." />
+<meta property="og:url" content="https://zqs1qiwan.github.io/checkq/en/faq.html" />
+<meta property="og:image" content="https://zqs1qiwan.github.io/checkq/assets/social-preview.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="640" />
+<meta property="og:image:alt" content="CheckQ Docs — open-source visual HTTP automation engine" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="FAQ · CheckQ Docs" />
+<meta name="twitter:description" content="CheckQ FAQ and fixes: no entry node, HTTP 400 and timeouts, undefined variables, noisy notifications, forgotten password or 2FA code, insufficient API key permissions." />
+<meta name="twitter:image" content="https://zqs1qiwan.github.io/checkq/assets/social-preview.png" />
+<link rel="icon" href="../assets/brand/checkq-mark.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" />
+<link rel="stylesheet" href="../assets/style.css" />
+<link rel="sitemap" type="application/xml" href="https://zqs1qiwan.github.io/checkq/sitemap.xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zqs1qiwan.github.io/checkq/#website","url":"https://zqs1qiwan.github.io/checkq/","name":"CheckQ Docs","inLanguage":"en","description":"CheckQ 是开源的可视化 HTTP 自动化流程引擎：积木式流程、调度与失败重试、日志与通知、模板联动、REST API 与 MCP。","publisher":{"@type":"Organization","name":"CheckQ","url":"https://github.com/zqs1qiwan/checkq","logo":{"@type":"ImageObject","url":"https://zqs1qiwan.github.io/checkq/assets/brand/checkq-mark.svg","width":120,"height":120}}},{"@type":"TechArticle","@id":"https://zqs1qiwan.github.io/checkq/en/faq.html#article","headline":"FAQ","name":"FAQ","description":"CheckQ FAQ and fixes: no entry node, HTTP 400 and timeouts, undefined variables, noisy notifications, forgotten password or 2FA code, insufficient API key permissions.","url":"https://zqs1qiwan.github.io/checkq/en/faq.html","mainEntityOfPage":"https://zqs1qiwan.github.io/checkq/en/faq.html","inLanguage":"en","dateModified":"2026-12-08","isPartOf":{"@id":"https://zqs1qiwan.github.io/checkq/#website"},"image":"https://zqs1qiwan.github.io/checkq/assets/social-preview.png","publisher":{"@type":"Organization","name":"CheckQ Docs","url":"https://github.com/zqs1qiwan/checkq"}}]}</script>
+<script>(function(){try{var k='checkq-wiki-theme';var s=window.localStorage.getItem(k);var m=(s==='light'||s==='dark')?s:'dark';document.documentElement.setAttribute('data-mode',m);}catch(e){}document.documentElement.classList.add('js');})();</script>
+<noscript><style>.copy-btn,.search{display:none !important}</style></noscript>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="Docs">
+    <svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="./index.html">
+    <img class="brand-mark" src="../assets/brand/checkq-mark.svg" width="26" height="26" alt="" />
+    <span class="brand-word">Check<em>Q</em></span>
+  </a>
+  <span class="topbar-title">Docs</span>
+  <div class="topbar-links">
+    <a class="tb-link" href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="tb-link" href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+  </div>
+  <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle dark / light theme" title="Toggle dark / light theme">
+    <svg class="ico ico-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <svg class="ico ico-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+  </button>
+  <a class="lang-toggle" id="lang-toggle" href="../faq.html" aria-label="切换到简体中文" title="切换到简体中文">中</a>
+</header>
+<div class="shell">
+  <aside class="sidenav" id="sidenav" aria-label="文档导航">
+    <div class="sidenav-inner">
+      <div class="search">
+        <label class="sr-only" for="search">Search docs</label>
+        <input id="search" class="search-input" type="search" placeholder="Search docs…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-haspopup="listbox" />
+        <kbd class="search-hint" aria-hidden="true">/</kbd>
+        <div class="search-results" id="results" role="listbox" aria-label="Search docs" hidden></div>
+        <p class="sr-only" id="search-status" role="status" aria-live="polite"></p>
+      </div>
+      <nav class="sidenav-nav" aria-label="文档页面">
+<p class="nav-group">Get started</p><a class="nav-link" href="./index.html">Overview<em>What CheckQ does</em></a>
+<a class="nav-link" href="./quickstart.html">Quick start<em>Your first task in 3 steps</em></a>
+<p class="nav-group">Usage</p><a class="nav-link" href="./tasks.html">Tasks &amp; flows<em>Nodes, variables, groups, scheduling, retries</em></a>
+<a class="nav-link" href="./logs.html">Logs &amp; notifications<em>Run records, streamed logs, channels</em></a>
+<a class="nav-link" href="./security.html">Accounts &amp; security<em>Multi-user, 2FA, credential protection</em></a>
+<a class="nav-link" href="./deploy.html">Deploy &amp; backup<em>Docker, data dir, backup and restore</em></a>
+<p class="nav-group">Reference</p><a class="nav-link" href="./api.html">API &amp; MCP<em>Endpoints for programs / agents</em></a>
+<a class="nav-link" href="./reference-api.html">API reference<em>All endpoints</em></a>
+<a class="nav-link" href="./reference-mcp.html">MCP tools<em>Tool list and client setup</em></a>
+<a class="nav-link" href="./reference-agent.html">Agent access guide<em>What external agents get</em></a>
+<a class="nav-link" href="./reference-security.html">Security notes<em>Threats and defenses</em></a>
+<p class="nav-group">More</p><a class="nav-link is-active" href="./faq.html" aria-current="page">FAQ<em>Troubleshooting quick reference</em></a><div class="sidenav-subitems"><a class="sidenav-subitem" href="#installation-and-startup" data-sec="installation-and-startup">Installation and startup</a>
+<a class="sidenav-subitem" href="#tasks-and-flows" data-sec="tasks-and-flows">Tasks and flows</a>
+<a class="sidenav-subitem" href="#logs-and-notifications" data-sec="logs-and-notifications">Logs and notifications</a>
+<a class="sidenav-subitem" href="#security-and-permissions" data-sec="security-and-permissions">Security and permissions</a>
+<a class="sidenav-subitem" href="#data-and-backup" data-sec="data-and-backup">Data and backup</a>
+<a class="sidenav-subitem" href="#still-not-resolved" data-sec="still-not-resolved">Still not resolved</a></div>
+<a class="nav-link" href="./changelog.html">Changelog<em>Features and fixes</em></a>
+      </nav>
+      <div class="sidenav-foot">
+        <a href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+      </div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main class="main" id="main" tabindex="-1">
+    <nav class="crumbs" aria-label="Docs"><a href="./index.html">Docs</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">FAQ</span></nav>
+    <article class="doc">
+<h1 id="faq">FAQ<a class="h-anchor" href="#faq" aria-label="Link to this section">#</a></h1>
+<p class="doc-meta"><span>v0.6.6</span><span>Updated 2026-12-08</span><a class="edit-link" href="https://github.com/zqs1qiwan/checkq/edit/main/docs/wiki-src-en/faq.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></p>
+<h2 id="installation-and-startup">Installation and startup<a class="h-anchor" href="#installation-and-startup" aria-label="Link to this section">#</a></h2>
+<h3 id="the-container-is-up-but-the-page-wont-open">The container is up, but the page won&#39;t open<a class="h-anchor" href="#the-container-is-up-but-the-page-wont-open" aria-label="Link to this section">#</a></h3>
+<p>Check the health endpoint first:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" data-copy hidden>Copy</button></div><pre class="code" tabindex="0"><code class="language-bash">curl -s http://127.0.0.1:8888/api/health</code></pre></div>
+<ul><li>Returns <code>{ok:true,version:...}</code>: the service is fine; check the port mapping and firewall.</li><li>Connection refused: the container did not start or the port is wrong. Use <code>docker ps</code> for status and <code>docker logs checkq</code> for startup errors.</li><li>Returns 502: the reverse-proxy path to the container is broken; check the proxy upstream and <code>CHECKQ_TRUST_PROXY</code>.</li></ul>
+<h3 id="forgot-the-admin-password">Forgot the admin password<a class="h-anchor" href="#forgot-the-admin-password" aria-label="Link to this section">#</a></h3>
+<ol><li>Reset it with another admin account.</li><li>If there is no other admin, stop the container, edit that user&#39;s password hash and <code>totp</code> / <code>recoveryCodes</code> in <code>data/meta.json</code>, then start it again.</li><li>If you are unsure how to edit it, back up <code>data/</code> first, then build a clean instance and import the tasks.</li></ol>
+<h3 id="logged-out-immediately-after-login">Logged out immediately after login<a class="h-anchor" href="#logged-out-immediately-after-login" aria-label="Link to this section">#</a></h3>
+<p>Sessions are kept in memory and all become invalid when the container restarts. Also check:</p>
+<ul><li>Whether the reverse proxy rewrites the Cookie / Host.</li><li>Whether multiple instances are running at once and requests are being round-robined to different containers.</li><li>Whether the system time is accurate (it affects TOTP).</li></ul>
+<h2 id="tasks-and-flows">Tasks and flows<a class="h-anchor" href="#tasks-and-flows" aria-label="Link to this section">#</a></h2>
+<h3 id="cant-find-the-entry-node">Can&#39;t find the entry node<a class="h-anchor" href="#cant-find-the-entry-node" aria-label="Link to this section">#</a></h3>
+<p>A flow chart must have a starting node with no incoming edges. Click &quot;Structure&quot; in the editor top bar to check for broken outlets, isolated steps, and multiple start nodes; delete extra connections or add a starting node.</p>
+<h3 id="http-returns-400-times-out">HTTP returns 400 / times out<a class="h-anchor" href="#http-returns-400-times-out" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Check</th></tr></thead><tbody><tr><td data-label="Symptom">400</td><td data-label="Check">URL, method, headers, body format; whether template variables render as empty</td></tr><tr><td data-label="Symptom">Timeout</td><td data-label="Check">Node <code>timeout</code> (30 seconds by default); whether the target site is reachable; whether a proxy is needed</td></tr><tr><td data-label="Symptom">403</td><td data-label="Check">UA / Referer / Cookie; anti-bot signatures; try switching to the <code>curl</code> backend for the TLS fingerprint</td></tr><tr><td data-label="Symptom">5xx</td><td data-label="Check">Target server error; check the response body and failure diagnostics</td></tr></tbody></table></div>
+<h3 id="variable-undefined">Variable undefined<a class="h-anchor" href="#variable-undefined" aria-label="Link to this section">#</a></h3>
+<ul><li>Check that assignment / extraction nodes run before they are referenced.</li><li>A missing <code>{{var}}</code> renders as empty and does not raise an error; use an assertion when strict validation is needed.</li><li>Check the <code>missing</code> list in the run log.</li></ul>
+<h3 id="assertions-keep-failing">Assertions keep failing<a class="h-anchor" href="#assertions-keep-failing" aria-label="Link to this section">#</a></h3>
+<ul><li>Print the actual response: set the log config to <code>debug</code>, or click the response to inspect it.</li><li>Check regex escaping and case sensitivity.</li><li>An expression assertion&#39;s <code>expect</code> is a string comparison; convert numbers with <code>int</code> / <code>float</code>.</li><li>A status-code assertion matches only the status code, not the response body.</li></ul>
+<h3 id="a-task-runs-once-successfully-but-the-schedule-doesnt-run">A task runs once successfully but the schedule doesn&#39;t run<a class="h-anchor" href="#a-task-runs-once-successfully-but-the-schedule-doesnt-run" aria-label="Link to this section">#</a></h3>
+<ul><li>Confirm <code>enabled</code> is true and <code>cron</code> is non-empty.</li><li>Check the time zone; cron has 5 fields.</li><li>Check whether it was paused by &quot;auto-disable after consecutive failures&quot;; see <code>pausedReason</code>.</li><li>If the previous run / backoff / queue has not finished, this tick is skipped.</li></ul>
+<h3 id="a-task-runs-repeatedly-concurrency-is-too-high">A task runs repeatedly / concurrency is too high<a class="h-anchor" href="#a-task-runs-repeatedly-concurrency-is-too-high" aria-label="Link to this section">#</a></h3>
+<ul><li>A single task is serial and never runs concurrently with itself.</li><li>Global concurrency is 4 by default, adjustable from 1 to 16.</li><li>Use random jitter to stagger multiple tasks triggered at the same time.</li><li>Manual runs can enable <code>dedupe</code>; if a run is already in progress it returns &quot;already running, this submission was not duplicated&quot;.</li></ul>
+<h2 id="logs-and-notifications">Logs and notifications<a class="h-anchor" href="#logs-and-notifications" aria-label="Link to this section">#</a></h2>
+<h3 id="logs-are-too-noisy-key-information-is-missing">Logs are too noisy / key information is missing<a class="h-anchor" href="#logs-are-too-noisy-key-information-is-missing" aria-label="Link to this section">#</a></h3>
+<ul><li>The default &quot;clean logs&quot; show only log nodes and failed steps.</li><li>For detail, set <code>level</code> to <code>all</code>, or do a one-off &quot;debug run&quot;.</li><li><code>resBodyLimit</code> is 2000 characters by default; 0 means the response body is not recorded.</li><li>Keyword rules collect the values you care about into the run summary.</li></ul>
+<h3 id="notifications-not-received">Notifications not received<a class="h-anchor" href="#notifications-not-received" aria-label="Link to this section">#</a></h3>
+<ol><li>Check <code>run.notify.failed[]</code> in the run details.</li><li>Click &quot;Test send&quot; to verify the channel configuration.</li><li>Check the required fields for each channel: Webhook / Bark need a URL; Telegram needs token + chat; email needs host + to.</li><li>If all external channels fail, an in-app &quot;task notification failed&quot; alert is added.</li><li>The daily digest is off by default; when enabled, also check the time zone and &quot;skip empty days&quot;.</li></ol>
+<h3 id="too-many-notifications">Too many notifications<a class="h-anchor" href="#too-many-notifications" aria-label="Link to this section">#</a></h3>
+<ul><li>Enable failure notifications only.</li><li>Turn on &quot;skip empty days&quot; for the daily digest.</li><li>Add scheduling jitter to reduce simultaneous triggers.</li><li>There is no per-channel rate limit; reduce frequency at the task level.</li></ul>
+<h2 id="security-and-permissions">Security and permissions<a class="h-anchor" href="#security-and-permissions" aria-label="Link to this section">#</a></h2>
+<h3 id="api-key-has-insufficient-permissions">API key has insufficient permissions<a class="h-anchor" href="#api-key-has-insufficient-permissions" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Cause</th></tr></thead><tbody><tr><td data-label="Symptom">403 read-only</td><td data-label="Cause">Key has only <code>read</code></td></tr><tr><td data-label="Symptom">Cannot create tasks</td><td data-label="Cause">Restricted keys cannot create / clone tasks or templates</td></tr><tr><td data-label="Symptom">Cannot export a full backup</td><td data-label="Cause">Not allowed for restricted keys</td></tr><tr><td data-label="Symptom">401 expired</td><td data-label="Cause"><code>expiresAt</code> passed; the key has been revoked</td></tr><tr><td data-label="Symptom">403 IP not allowed</td><td data-label="Cause">Key has an IP / CIDR allowlist</td></tr></tbody></table></div>
+<h3 id="2fa-code-is-wrong">2FA code is wrong<a class="h-anchor" href="#2fa-code-is-wrong" aria-label="Link to this section">#</a></h3>
+<ul><li>Check whether the phone&#39;s time is auto-synced; TOTP allows ±1 time step.</li><li>Check whether a recovery code was already used (single-use).</li><li>An admin can reset another user&#39;s 2FA; this revokes sessions and writes an audit entry.</li></ul>
+<h3 id="what-to-watch-for-when-deploying-on-the-public-internet">What to watch for when deploying on the public internet<a class="h-anchor" href="#what-to-watch-for-when-deploying-on-the-public-internet" aria-label="Link to this section">#</a></h3>
+<ul><li>Put an HTTPS reverse proxy with HSTS in front.</li><li>Do not expose 8888 directly.</li><li>Set <code>CHECKQ_TRUST_PROXY</code> to match the reverse proxy.</li><li>Admins should enable 2FA; use API keys with the smallest scope, an expiry date, and an IP allowlist.</li><li>Back up <code>data/</code> regularly, including <code>.secret</code>.</li></ul>
+<h2 id="data-and-backup">Data and backup<a class="h-anchor" href="#data-and-backup" aria-label="Link to this section">#</a></h2>
+<h3 id="how-to-migrate-to-a-new-machine">How to migrate to a new machine<a class="h-anchor" href="#how-to-migrate-to-a-new-machine" aria-label="Link to this section">#</a></h3>
+<ol><li>Stop the old container.</li><li>Copy the entire <code>data/</code> directory (including <code>.secret</code>).</li><li>Start the new machine with the same image and mount.</li><li>Log in and verify tasks, notification channels, and API keys.</li></ol>
+<h3 id="after-backup-and-restore-encrypted-fields-wont-decrypt">After backup and restore, encrypted fields won&#39;t decrypt<a class="h-anchor" href="#after-backup-and-restore-encrypted-fields-wont-decrypt" aria-label="Link to this section">#</a></h3>
+<p><code>.secret</code> was not restored along with the data. Encrypted fields depend on this key; recover <code>.secret</code> from the old machine, or accept that these fields need to be entered again.</p>
+<h3 id="how-long-are-run-records-kept">How long are run records kept<a class="h-anchor" href="#how-long-are-run-records-kept" aria-label="Link to this section">#</a></h3>
+<p>The most recent 500 per task; 200 in-app notifications; 500 audit entries. There is no rotation by days or by size; archive long-term records yourself.</p>
+<h2 id="still-not-resolved">Still not resolved<a class="h-anchor" href="#still-not-resolved" aria-label="Link to this section">#</a></h2>
+<p>When reporting an issue, include:</p>
+<ul><li>CheckQ version (from <code>/api/health</code>).</li><li>The run ID and a sanitized log excerpt of the failed step.</li><li>Reproduction steps: which node, what request, and the expected result.</li><li>Deployment method: Docker run / compose / reverse proxy.</li></ul>
+    </article>
+<nav class="pager" aria-label="Docs">
+<a class="pager-link prev" href="./reference-security.html" rel="prev"><span class="dir">← Previous</span><span class="ttl">Security notes</span></a><a class="pager-link next" href="./changelog.html" rel="next"><span class="dir">Next →</span><span class="ttl">Changelog</span></a>
+</nav>
+    <footer class="site-foot" role="contentinfo">
+      <div class="foot-grid">
+        <div class="foot-about">
+          <a class="foot-logo" href="./index.html"><img src="../assets/brand/checkq-mark.svg" width="22" height="22" alt="" /><span>Check<em>Q</em></span></a>
+          <p>Open-source visual HTTP automation engine. This site covers framework capabilities only — no sign-in scripts, site rules or account data.</p>
+        </div>
+        <div class="foot-links">
+          <p class="foot-title">Project</p>
+          <ul>
+            <li><a href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/releases" target="_blank" rel="noopener noreferrer">Releases</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/blob/main/docs/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a></li>
+          </ul>
+        </div>
+        <div class="foot-links">
+          <p class="foot-title">Docs</p>
+          <ul>
+            <li><a href="./quickstart.html">Quick start</a></li>
+            <li><a href="./reference-api.html">API reference</a></li>
+            <li><a href="./reference-mcp.html">MCP tools</a></li>
+            <li><a href="./faq.html">FAQ</a></li>
+            <li><a href="./changelog.html">Changelog</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-meta">
+        <p>v0.6.6 · built 2026-12-08 03:37 UTC · by <code>tools/build-wiki.cjs</code> from <code>docs/</code> and built-in pages</p>
+        <p><a class="to-top" href="#top">↑ Back to top</a></p>
+      </div>
+    </footer>
+  </main>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" data-mode="dark" data-base="../" data-search="./search-index.json">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark light" />
+<meta name="theme-color" content="#0b0e11" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f3f5f6" media="(prefers-color-scheme: light)" />
+<title>Tasks &amp; flows · CheckQ Docs</title>
+<meta name="description" content="CheckQ tasks and flows: node types, flow variables and expressions, task groups, independent cron scheduling and task-level backoff retries, template linking, editor shortcuts and point-and-click logic generation." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://zqs1qiwan.github.io/checkq/en/tasks.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="CheckQ Docs" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Tasks &amp; flows · CheckQ Docs" />
+<meta property="og:description" content="CheckQ tasks and flows: node types, flow variables and expressions, task groups, independent cron scheduling and task-level backoff retries, template linking, editor shortcuts and point-and-click logic generation." />
+<meta property="og:url" content="https://zqs1qiwan.github.io/checkq/en/tasks.html" />
+<meta property="og:image" content="https://zqs1qiwan.github.io/checkq/assets/social-preview.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="640" />
+<meta property="og:image:alt" content="CheckQ Docs — open-source visual HTTP automation engine" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Tasks &amp; flows · CheckQ Docs" />
+<meta name="twitter:description" content="CheckQ tasks and flows: node types, flow variables and expressions, task groups, independent cron scheduling and task-level backoff retries, template linking, editor shortcuts and point-and-click logic generation." />
+<meta name="twitter:image" content="https://zqs1qiwan.github.io/checkq/assets/social-preview.png" />
+<link rel="icon" href="../assets/brand/checkq-mark.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" />
+<link rel="stylesheet" href="../assets/style.css" />
+<link rel="sitemap" type="application/xml" href="https://zqs1qiwan.github.io/checkq/sitemap.xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zqs1qiwan.github.io/checkq/#website","url":"https://zqs1qiwan.github.io/checkq/","name":"CheckQ Docs","inLanguage":"en","description":"CheckQ 是开源的可视化 HTTP 自动化流程引擎：积木式流程、调度与失败重试、日志与通知、模板联动、REST API 与 MCP。","publisher":{"@type":"Organization","name":"CheckQ","url":"https://github.com/zqs1qiwan/checkq","logo":{"@type":"ImageObject","url":"https://zqs1qiwan.github.io/checkq/assets/brand/checkq-mark.svg","width":120,"height":120}}},{"@type":"TechArticle","@id":"https://zqs1qiwan.github.io/checkq/en/tasks.html#article","headline":"Tasks & flows","name":"Tasks & flows","description":"CheckQ tasks and flows: node types, flow variables and expressions, task groups, independent cron scheduling and task-level backoff retries, template linking, editor shortcuts and point-and-click logic generation.","url":"https://zqs1qiwan.github.io/checkq/en/tasks.html","mainEntityOfPage":"https://zqs1qiwan.github.io/checkq/en/tasks.html","inLanguage":"en","dateModified":"2026-12-08","isPartOf":{"@id":"https://zqs1qiwan.github.io/checkq/#website"},"image":"https://zqs1qiwan.github.io/checkq/assets/social-preview.png","publisher":{"@type":"Organization","name":"CheckQ Docs","url":"https://github.com/zqs1qiwan/checkq"}}]}</script>
+<script>(function(){try{var k='checkq-wiki-theme';var s=window.localStorage.getItem(k);var m=(s==='light'||s==='dark')?s:'dark';document.documentElement.setAttribute('data-mode',m);}catch(e){}document.documentElement.classList.add('js');})();</script>
+<noscript><style>.copy-btn,.search{display:none !important}</style></noscript>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="Docs">
+    <svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="./index.html">
+    <img class="brand-mark" src="../assets/brand/checkq-mark.svg" width="26" height="26" alt="" />
+    <span class="brand-word">Check<em>Q</em></span>
+  </a>
+  <span class="topbar-title">Docs</span>
+  <div class="topbar-links">
+    <a class="tb-link" href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="tb-link" href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+  </div>
+  <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle dark / light theme" title="Toggle dark / light theme">
+    <svg class="ico ico-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <svg class="ico ico-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+  </button>
+  <a class="lang-toggle" id="lang-toggle" href="../tasks.html" aria-label="切换到简体中文" title="切换到简体中文">中</a>
+</header>
+<div class="shell">
+  <aside class="sidenav" id="sidenav" aria-label="文档导航">
+    <div class="sidenav-inner">
+      <div class="search">
+        <label class="sr-only" for="search">Search docs</label>
+        <input id="search" class="search-input" type="search" placeholder="Search docs…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-haspopup="listbox" />
+        <kbd class="search-hint" aria-hidden="true">/</kbd>
+        <div class="search-results" id="results" role="listbox" aria-label="Search docs" hidden></div>
+        <p class="sr-only" id="search-status" role="status" aria-live="polite"></p>
+      </div>
+      <nav class="sidenav-nav" aria-label="文档页面">
+<p class="nav-group">Get started</p><a class="nav-link" href="./index.html">Overview<em>What CheckQ does</em></a>
+<a class="nav-link" href="./quickstart.html">Quick start<em>Your first task in 3 steps</em></a>
+<p class="nav-group">Usage</p><a class="nav-link is-active" href="./tasks.html" aria-current="page">Tasks &amp; flows<em>Nodes, variables, groups, scheduling, retries</em></a><div class="sidenav-subitems"><a class="sidenav-subitem" href="#1-node-types" data-sec="1-node-types">1. Node Types</a>
+<a class="sidenav-subitem" href="#2-http-request-node" data-sec="2-http-request-node">2. HTTP Request Node</a>
+<a class="sidenav-subitem" href="#3-conditions-assignment-and-extraction" data-sec="3-conditions-assignment-and-extraction">3. Conditions, Assignment, and Extraction</a>
+<a class="sidenav-subitem" href="#4-variables-and-expressions" data-sec="4-variables-and-expressions">4. Variables and Expressions</a>
+<a class="sidenav-subitem" href="#5-grouping" data-sec="5-grouping">5. Grouping</a>
+<a class="sidenav-subitem" href="#6-scheduling" data-sec="6-scheduling">6. Scheduling</a>
+<a class="sidenav-subitem" href="#7-failure-retries-and-auto-disable" data-sec="7-failure-retries-and-auto-disable">7. Failure Retries and Auto-Disable</a>
+<a class="sidenav-subitem" href="#8-templates" data-sec="8-templates">8. Templates</a>
+<a class="sidenav-subitem" href="#9-import-and-click-to-generate" data-sec="9-import-and-click-to-generate">9. Import and Click-to-Generate</a>
+<a class="sidenav-subitem" href="#10-run-states" data-sec="10-run-states">10. Run States</a></div>
+<a class="nav-link" href="./logs.html">Logs &amp; notifications<em>Run records, streamed logs, channels</em></a>
+<a class="nav-link" href="./security.html">Accounts &amp; security<em>Multi-user, 2FA, credential protection</em></a>
+<a class="nav-link" href="./deploy.html">Deploy &amp; backup<em>Docker, data dir, backup and restore</em></a>
+<p class="nav-group">Reference</p><a class="nav-link" href="./api.html">API &amp; MCP<em>Endpoints for programs / agents</em></a>
+<a class="nav-link" href="./reference-api.html">API reference<em>All endpoints</em></a>
+<a class="nav-link" href="./reference-mcp.html">MCP tools<em>Tool list and client setup</em></a>
+<a class="nav-link" href="./reference-agent.html">Agent access guide<em>What external agents get</em></a>
+<a class="nav-link" href="./reference-security.html">Security notes<em>Threats and defenses</em></a>
+<p class="nav-group">More</p><a class="nav-link" href="./faq.html">FAQ<em>Troubleshooting quick reference</em></a>
+<a class="nav-link" href="./changelog.html">Changelog<em>Features and fixes</em></a>
+      </nav>
+      <div class="sidenav-foot">
+        <a href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+      </div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main class="main" id="main" tabindex="-1">
+    <nav class="crumbs" aria-label="Docs"><a href="./index.html">Docs</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Tasks &amp; flows</span></nav>
+    <article class="doc">
+<h1 id="tasks-and-flows">Tasks and Flows<a class="h-anchor" href="#tasks-and-flows" aria-label="Link to this section">#</a></h1>
+<p class="doc-meta"><span>v0.6.6</span><span>Updated 2026-12-08</span><a class="edit-link" href="https://github.com/zqs1qiwan/checkq/edit/main/docs/wiki-src-en/tasks.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></p>
+<p>A CheckQ task is a flowchart from entry to exit. Nodes perform actions, connections determine the direction, and variables carry data between nodes.</p>
+<h2 id="1-node-types">1. Node Types<a class="h-anchor" href="#1-node-types" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>UI label</th><th>Exits</th><th>Purpose</th></tr></thead><tbody><tr><td data-label="Type"><code>http</code></td><td data-label="UI label">HTTP Request</td><td data-label="Exits">Success / Failure</td><td data-label="Purpose">Send requests, assert, save responses</td></tr><tr><td data-label="Type"><code>condition</code></td><td data-label="UI label">Condition</td><td data-label="Exits">True / False</td><td data-label="Purpose">Branch on a jexl expression</td></tr><tr><td data-label="Type"><code>set</code></td><td data-label="UI label">Set Variable</td><td data-label="Exits">Next step</td><td data-label="Purpose">Write text templates or expressions into variables</td></tr><tr><td data-label="Type"><code>extract</code></td><td data-label="UI label">Extract</td><td data-label="Exits">Next step</td><td data-label="Purpose">Regex / JSON path / response header / Set-Cookie</td></tr><tr><td data-label="Type"><code>delay</code></td><td data-label="UI label">Delay</td><td data-label="Exits">Next step</td><td data-label="Purpose">Fixed wait of N seconds (≤300)</td></tr><tr><td data-label="Type"><code>random-delay</code></td><td data-label="UI label">Random Delay</td><td data-label="Exits">Next step</td><td data-label="Purpose">Random wait within a range (≤300)</td></tr><tr><td data-label="Type"><code>log</code></td><td data-label="UI label">Log</td><td data-label="Exits">Next step</td><td data-label="Purpose">Output human-readable logs</td></tr><tr><td data-label="Type"><code>notify</code></td><td data-label="UI label">Notify</td><td data-label="Exits">Next step</td><td data-label="Purpose">Send pushes within the flow (Webhook / Telegram / Bark)</td></tr><tr><td data-label="Type"><code>script</code></td><td data-label="UI label">Script (JS sandbox)</td><td data-label="Exits">Next step</td><td data-label="Purpose">Compute in a separate subprocess and return variables</td></tr><tr><td data-label="Type"><code>foreach</code></td><td data-label="UI label">Iterate</td><td data-label="Exits">Each item / End</td><td data-label="Purpose">Loop over an array item by item (≤50 rounds)</td></tr></tbody></table></div>
+<h2 id="2-http-request-node">2. HTTP Request Node<a class="h-anchor" href="#2-http-request-node" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Description</th><th>Default</th></tr></thead><tbody><tr><td data-label="Field"><code>method</code></td><td data-label="Description">GET / POST / PUT / DELETE / PATCH / HEAD</td><td data-label="Default">GET</td></tr><tr><td data-label="Field"><code>url</code></td><td data-label="Description">Supports <code>{{variable}}</code> templates</td><td data-label="Default">—</td></tr><tr><td data-label="Field"><code>headers[]</code></td><td data-label="Description">Name / value / enabled; values support templates</td><td data-label="Default">—</td></tr><tr><td data-label="Field"><code>body</code></td><td data-label="Description">Sent only for non-GET / HEAD requests</td><td data-label="Default">—</td></tr><tr><td data-label="Field"><code>timeout</code></td><td data-label="Description">Seconds, minimum 1</td><td data-label="Default">30</td></tr><tr><td data-label="Field"><code>backend</code></td><td data-label="Description"><code>fetch</code> / <code>curl</code>; curl has a different TLS fingerprint, used to bypass fingerprint-based risk control</td><td data-label="Default">fetch</td></tr><tr><td data-label="Field"><code>charset</code></td><td data-label="Description">auto / utf-8 / gbk / gb2312 / big5</td><td data-label="Default">auto</td></tr><tr><td data-label="Field"><code>proxy.url</code></td><td data-label="Description">Proxy address, supports variables</td><td data-label="Default">—</td></tr><tr><td data-label="Field"><code>retry</code></td><td data-label="Description">Node-level retry: count 0–5, backoff in ms, trigger condition</td><td data-label="Default">Off</td></tr><tr><td data-label="Field"><code>asserts[]</code></td><td data-label="Description">Regex assertions or expression assertions</td><td data-label="Default">—</td></tr><tr><td data-label="Field"><code>allowedOrigin</code></td><td data-label="Description">Only allow the specified protocol / host / port</td><td data-label="Default">Unrestricted</td></tr></tbody></table></div>
+<p>Behavior highlights:</p>
+<ul><li>URLs, headers, request bodies, and proxies all render templates at runtime; missing variables render as empty and are logged.</li><li>Header names are normalized to lowercase; an explicit <code>cookie</code> header takes precedence over the cookie jar.</li><li>With headers / body / query parameters present, automatic redirects are limited to same-origin only, up to 20 times.</li><li>Response bodies have a default 2MB limit and abort immediately when exceeded; responses are decoded according to charset, falling back to UTF-8 for unknown encodings.</li><li>Only when all assertions pass does the flow take the &quot;Success&quot; exit; any failure takes the &quot;Failure&quot; exit, with node-level retries applied as configured.</li></ul>
+<h2 id="3-conditions-assignment-and-extraction">3. Conditions, Assignment, and Extraction<a class="h-anchor" href="#3-conditions-assignment-and-extraction" aria-label="Link to this section">#</a></h2>
+<h3 id="condition">Condition<a class="h-anchor" href="#condition" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody><tr><td data-label="Field"><code>expr</code></td><td data-label="Description">jexl expression, context <code>{vars, last, steps}</code></td></tr></tbody></table></div>
+<p>True takes the <code>true</code> exit, false takes the <code>false</code> exit; an expression error fails the step.</p>
+<h3 id="assignment">Assignment<a class="h-anchor" href="#assignment" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Description</th></tr></thead><tbody><tr><td data-label="Field"><code>name</code></td><td data-label="Description">Variable name; <code>__proto__</code> / <code>constructor</code> / <code>prototype</code> are ignored</td></tr><tr><td data-label="Field"><code>value</code></td><td data-label="Description">Text template; a leading <code>=</code> is evaluated as a jexl expression</td></tr></tbody></table></div>
+<h3 id="extraction">Extraction<a class="h-anchor" href="#extraction" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Mode</th><th>Key fields</th><th>Behavior</th></tr></thead><tbody><tr><td data-label="Mode"><code>regex</code></td><td data-label="Key fields"><code>from</code>, <code>re</code>, <code>flags</code>, <code>name</code>, <code>optional</code></td><td data-label="Behavior">Take the 1st capture group</td></tr><tr><td data-label="Mode"><code>json</code></td><td data-label="Key fields"><code>path</code>, <code>name</code>, <code>optional</code></td><td data-label="Behavior">Dot path, arrays use numeric indexes</td></tr><tr><td data-label="Mode"><code>header</code></td><td data-label="Key fields"><code>headerName</code>, <code>name</code>, <code>optional</code></td><td data-label="Behavior">Response header, matched in lowercase</td></tr><tr><td data-label="Mode"><code>setCookie</code></td><td data-label="Key fields"><code>cookieFilter</code>, <code>name</code>, <code>optional</code></td><td data-label="Behavior">Merge all Set-Cookie values from that response</td></tr></tbody></table></div>
+<p><code>optional:true</code> means &quot;no match is not a failure&quot;; this is the checked default in the UI. Turn it off when strict validation is needed.</p>
+<h2 id="4-variables-and-expressions">4. Variables and Expressions<a class="h-anchor" href="#4-variables-and-expressions" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Syntax / behavior</th></tr></thead><tbody><tr><td data-label="Capability">Variable interpolation</td><td data-label="Syntax / behavior"><code>{{var}}</code>, <code>{{user.email}}</code>; missing variables render as empty</td></tr><tr><td data-label="Capability">Filters</td><td data-label="Syntax / behavior"><code>urlencode</code>, <code>urldecode</code>, <code>json</code>, <code>base64</code>, <code>base64decode</code>, <code>md5</code>, <code>sha1</code>, <code>sha256</code>, <code>hex</code>, <code>upper</code>, <code>lower</code>, <code>trim</code>, <code>int</code>, <code>float</code>, <code>num</code>, <code>default</code>, <code>striptags</code>, <code>timestamp</code>, <code>now</code></td></tr><tr><td data-label="Capability">Functions</td><td data-label="Syntax / behavior"><code>md5</code>, <code>sha1</code>, <code>sha256</code>, <code>multiply</code>, <code>divide</code>, <code>add</code>, <code>sub</code>, <code>int</code>, <code>float</code>, <code>str</code>, <code>urlencode</code>, <code>quote_chinese</code>, <code>b64encode</code>, <code>b64decode</code></td></tr><tr><td data-label="Capability">fallback</td><td data-label="Syntax / behavior"><code>{{ua or &#39;defaultUA&#39;}}</code>, takes the first truthy value</td></tr><tr><td data-label="Capability">Pseudo-functions</td><td data-label="Syntax / behavior"><code>{{timestamp}}</code>, <code>{{timestamp:ms}}</code>, <code>{{now:%Y-%m-%d %H:%M:%S}}</code></td></tr><tr><td data-label="Capability">Expressions</td><td data-label="Syntax / behavior"><code>=last.json.code == 0</code> (assignment nodes start with <code>=</code>)</td></tr><tr><td data-label="Capability">Context</td><td data-label="Syntax / behavior"><code>vars</code> (flow variables), <code>last</code> (previous response), <code>steps</code> (response history by node ID)</td></tr></tbody></table></div>
+<p><code>last</code> contains <code>status</code>, <code>statusText</code>, <code>headers</code>, <code>text</code>, <code>json</code>, <code>ms</code>, <code>setCookies</code>. Variables with sensitive names (cookie / token / password, etc.) are shown entirely as <code>***</code> in logs.</p>
+<h2 id="5-grouping">5. Grouping<a class="h-anchor" href="#5-grouping" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Facts</th></tr></thead><tbody><tr><td data-label="Capability">Group name</td><td data-label="Facts">Trim whitespace, collapse consecutive spaces, ≤40 characters; empty string = ungrouped</td></tr><tr><td data-label="Capability">List collapse</td><td data-label="Facts">Group header shows task count, enabled count, today&#39;s success / failure / success rate, next schedule</td></tr><tr><td data-label="Capability">Collapsed by default</td><td data-label="Facts">Groups with ≥8 tasks are collapsed on first view; state stored in localStorage</td></tr><tr><td data-label="Capability">Search</td><td data-label="Facts">Auto-expand when searching / filtering</td></tr><tr><td data-label="Capability">Bulk grouping</td><td data-label="Facts">&quot;Group…&quot; in bulk mode, up to 200 at a time</td></tr><tr><td data-label="Capability">Nesting</td><td data-label="Facts">Not supported; only one level of <code>group</code> string</td></tr></tbody></table></div>
+<h2 id="6-scheduling">6. Scheduling<a class="h-anchor" href="#6-scheduling" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Facts</th></tr></thead><tbody><tr><td data-label="Item">Trigger condition</td><td data-label="Facts"><code>enabled</code> is true and <code>cron</code> is non-empty</td></tr><tr><td data-label="Item">cron</td><td data-label="Facts">5-field expression, e.g. <code>30 8 * * *</code>; left empty = manual runs only</td></tr><tr><td data-label="Item">Timezone</td><td data-label="Facts">Per task, default <code>Asia/Shanghai</code></td></tr><tr><td data-label="Item">Jitter</td><td data-label="Facts">Random 0–N minute delay after a cron trigger, server-clamped to 0–30</td></tr><tr><td data-label="Item">Overlap</td><td data-label="Facts">Previous run / backoff / queued run still in progress → skip this tick</td></tr><tr><td data-label="Item">Same-task concurrency</td><td data-label="Facts">Serial, FIFO</td></tr><tr><td data-label="Item">Global concurrency</td><td data-label="Facts">Default 4, adjustable 1–16</td></tr><tr><td data-label="Item">Queueing</td><td data-label="Facts">Persist first, status <code>queued</code></td></tr><tr><td data-label="Item">Run timeout</td><td data-label="Facts">Default 30 minutes, overridable per task</td></tr></tbody></table></div>
+<h2 id="7-failure-retries-and-auto-disable">7. Failure Retries and Auto-Disable<a class="h-anchor" href="#7-failure-retries-and-auto-disable" aria-label="Link to this section">#</a></h2>
+<h3 id="task-level-retries">Task-level retries<a class="h-anchor" href="#task-level-retries" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Default</th></tr></thead><tbody><tr><td data-label="Item">Enabled</td><td data-label="Default">On</td></tr><tr><td data-label="Item">Max attempts</td><td data-label="Default">3 (range 1–10)</td></tr><tr><td data-label="Item">Backoff</td><td data-label="Default">Exponential (linear / fixed optional)</td></tr><tr><td data-label="Item">First wait</td><td data-label="Default">5 seconds (range 1–60)</td></tr><tr><td data-label="Item">Max wait</td><td data-label="Default">5 minutes (range 1–30)</td></tr><tr><td data-label="Item">Jitter</td><td data-label="Default">On (equal jitter)</td></tr></tbody></table></div>
+<p>Only the final attempt failing marks the task as failed; success stops retries. Debug runs and recovery probes do not retry.</p>
+<h3 id="node-level-retries">Node-level retries<a class="h-anchor" href="#node-level-retries" aria-label="Link to this section">#</a></h3>
+<p>Applies only to HTTP nodes: network errors, or assertion failures whose trigger condition is not &quot;errors only&quot;. The wait is linear <code>backoffMs × attempt</code>, with <code>backoffMs</code> at least 500ms.</p>
+<h3 id="auto-disable-after-consecutive-failures">Auto-disable after consecutive failures<a class="h-anchor" href="#auto-disable-after-consecutive-failures" aria-label="Link to this section">#</a></h3>
+<p>Only failures triggered by cron cause this: turn off <code>enabled</code>, write <code>pausedAt</code> / <code>pausedReason</code>, and rebuild scheduling. Re-checking &quot;Enable scheduled runs&quot; restores it. Manual runs and debug runs do not affect scheduling.</p>
+<h3 id="auto-recovery-probe-off-by-default">Auto-recovery probe (off by default)<a class="h-anchor" href="#auto-recovery-probe-off-by-default" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Default</th></tr></thead><tbody><tr><td data-label="Item">Enabled</td><td data-label="Default">Off</td></tr><tr><td data-label="Item">Interval</td><td data-label="Default">60 minutes (range 30–1440)</td></tr><tr><td data-label="Item">Max probes</td><td data-label="Default">2 (range 1–5)</td></tr></tbody></table></div>
+<p>Applies only to tasks that are &quot;disabled and have pausedAt&quot;; runs are real but silent, with no task notifications. On success it auto-enables; on reaching the limit it writes an in-site notification. Credential-invalid / risk-control failures skip probing.</p>
+<h2 id="8-templates">8. Templates<a class="h-anchor" href="#8-templates" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Behavior</th><th>Facts</th></tr></thead><tbody><tr><td data-label="Behavior">Save as template</td><td data-label="Facts">Carries nodes, connections, variables, logs, notifications</td></tr><tr><td data-label="Behavior">Derived task</td><td data-label="Facts">Task = template + its own parameters</td></tr><tr><td data-label="Behavior">Notification channels</td><td data-label="Facts">Copied on creation, independent per task afterwards</td></tr><tr><td data-label="Behavior">Default variables</td><td data-label="Facts">Only fill missing values, never overwrite existing task values</td></tr><tr><td data-label="Behavior">Auto-detach</td><td data-label="Facts">A derived task changing script content (coordinates ignored) → becomes an independent task</td></tr><tr><td data-label="Behavior">Delete template</td><td data-label="Facts">Existing tasks keep the last flowchart and still run as usual</td></tr><tr><td data-label="Behavior">Template export</td><td data-label="Facts">Sensitive variable defaults are emptied</td></tr><tr><td data-label="Behavior">CSV bulk task creation</td><td data-label="Facts">Headers can be <code>name</code>, <code>note</code> + template variable names</td></tr><tr><td data-label="Behavior">Template marketplace</td><td data-label="Facts">Index ≤500 entries, single template ≤1MB, sha256 verified</td></tr></tbody></table></div>
+<h2 id="9-import-and-click-to-generate">9. Import and Click-to-Generate<a class="h-anchor" href="#9-import-and-click-to-generate" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Entry</th><th>Behavior</th></tr></thead><tbody><tr><td data-label="Entry">Import HAR</td><td data-label="Behavior">Browser HAR / QD template → native nodes; skip static assets and analytics requests; generated tasks are disabled by default</td></tr><tr><td data-label="Entry">Import cURL</td><td data-label="Behavior">Returns a single HTTP node configuration, does not create a task</td></tr><tr><td data-label="Entry">Copy as curl</td><td data-label="Behavior">Generate equivalent curl from an HTTP node, with variables substituted by current values</td></tr><tr><td data-label="Entry">Quick assemble</td><td data-label="Behavior">One sentence → URL / method / success keyword → HTTP + log nodes, default cron <code>0 8 * * *</code>, disabled</td></tr><tr><td data-label="Entry">Click response after a run</td><td data-label="Behavior">Click a JSON value or select text → save as variable / assert success / log / add to notification</td></tr></tbody></table></div>
+<h2 id="10-run-states">10. Run States<a class="h-anchor" href="#10-run-states" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>State</th><th>Meaning</th></tr></thead><tbody><tr><td data-label="State"><code>queued</code></td><td data-label="Meaning">Queued</td></tr><tr><td data-label="State"><code>running</code></td><td data-label="Meaning">Running</td></tr><tr><td data-label="State"><code>success</code></td><td data-label="Meaning">Success</td></tr><tr><td data-label="State"><code>failed</code></td><td data-label="Meaning">Failed (may carry <code>timedOut</code> / <code>interrupted</code>)</td></tr><tr><td data-label="State"><code>cancelled</code></td><td data-label="Meaning">Manually cancelled; does not trigger auto-disable or notifications</td></tr></tbody></table></div>
+<p>Trigger types: <code>manual</code> / <code>cron</code> / <code>debug</code> / <code>probe</code>. Each run records <code>attempts[]</code>, including each attempt&#39;s duration, result, and next wait.</p>
+    </article>
+<nav class="pager" aria-label="Docs">
+<a class="pager-link prev" href="./quickstart.html" rel="prev"><span class="dir">← Previous</span><span class="ttl">Quick start</span></a><a class="pager-link next" href="./logs.html" rel="next"><span class="dir">Next →</span><span class="ttl">Logs &amp; notifications</span></a>
+</nav>
+    <footer class="site-foot" role="contentinfo">
+      <div class="foot-grid">
+        <div class="foot-about">
+          <a class="foot-logo" href="./index.html"><img src="../assets/brand/checkq-mark.svg" width="22" height="22" alt="" /><span>Check<em>Q</em></span></a>
+          <p>Open-source visual HTTP automation engine. This site covers framework capabilities only — no sign-in scripts, site rules or account data.</p>
+        </div>
+        <div class="foot-links">
+          <p class="foot-title">Project</p>
+          <ul>
+            <li><a href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/releases" target="_blank" rel="noopener noreferrer">Releases</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/blob/main/docs/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a></li>
+          </ul>
+        </div>
+        <div class="foot-links">
+          <p class="foot-title">Docs</p>
+          <ul>
+            <li><a href="./quickstart.html">Quick start</a></li>
+            <li><a href="./reference-api.html">API reference</a></li>
+            <li><a href="./reference-mcp.html">MCP tools</a></li>
+            <li><a href="./faq.html">FAQ</a></li>
+            <li><a href="./changelog.html">Changelog</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-meta">
+        <p>v0.6.6 · built 2026-12-08 03:37 UTC · by <code>tools/build-wiki.cjs</code> from <code>docs/</code> and built-in pages</p>
+        <p><a class="to-top" href="#top">↑ Back to top</a></p>
+      </div>
+    </footer>
+  </main>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

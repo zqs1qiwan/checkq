@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" data-mode="dark" data-base="../" data-search="./search-index.json">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark light" />
+<meta name="theme-color" content="#0b0e11" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f3f5f6" media="(prefers-color-scheme: light)" />
+<title>Deploy &amp; backup · CheckQ Docs</title>
+<meta name="description" content="CheckQ deployment and backup: single-container Docker deployment, data directory layout, redacted and full backups, and restore/migration caveats." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://zqs1qiwan.github.io/checkq/en/deploy.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="CheckQ Docs" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Deploy &amp; backup · CheckQ Docs" />
+<meta property="og:description" content="CheckQ deployment and backup: single-container Docker deployment, data directory layout, redacted and full backups, and restore/migration caveats." />
+<meta property="og:url" content="https://zqs1qiwan.github.io/checkq/en/deploy.html" />
+<meta property="og:image" content="https://zqs1qiwan.github.io/checkq/assets/social-preview.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="640" />
+<meta property="og:image:alt" content="CheckQ Docs — open-source visual HTTP automation engine" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Deploy &amp; backup · CheckQ Docs" />
+<meta name="twitter:description" content="CheckQ deployment and backup: single-container Docker deployment, data directory layout, redacted and full backups, and restore/migration caveats." />
+<meta name="twitter:image" content="https://zqs1qiwan.github.io/checkq/assets/social-preview.png" />
+<link rel="icon" href="../assets/brand/checkq-mark.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" />
+<link rel="stylesheet" href="../assets/style.css" />
+<link rel="sitemap" type="application/xml" href="https://zqs1qiwan.github.io/checkq/sitemap.xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zqs1qiwan.github.io/checkq/#website","url":"https://zqs1qiwan.github.io/checkq/","name":"CheckQ Docs","inLanguage":"en","description":"CheckQ 是开源的可视化 HTTP 自动化流程引擎：积木式流程、调度与失败重试、日志与通知、模板联动、REST API 与 MCP。","publisher":{"@type":"Organization","name":"CheckQ","url":"https://github.com/zqs1qiwan/checkq","logo":{"@type":"ImageObject","url":"https://zqs1qiwan.github.io/checkq/assets/brand/checkq-mark.svg","width":120,"height":120}}},{"@type":"TechArticle","@id":"https://zqs1qiwan.github.io/checkq/en/deploy.html#article","headline":"Deploy & backup","name":"Deploy & backup","description":"CheckQ deployment and backup: single-container Docker deployment, data directory layout, redacted and full backups, and restore/migration caveats.","url":"https://zqs1qiwan.github.io/checkq/en/deploy.html","mainEntityOfPage":"https://zqs1qiwan.github.io/checkq/en/deploy.html","inLanguage":"en","dateModified":"2026-12-08","isPartOf":{"@id":"https://zqs1qiwan.github.io/checkq/#website"},"image":"https://zqs1qiwan.github.io/checkq/assets/social-preview.png","publisher":{"@type":"Organization","name":"CheckQ Docs","url":"https://github.com/zqs1qiwan/checkq"}}]}</script>
+<script>(function(){try{var k='checkq-wiki-theme';var s=window.localStorage.getItem(k);var m=(s==='light'||s==='dark')?s:'dark';document.documentElement.setAttribute('data-mode',m);}catch(e){}document.documentElement.classList.add('js');})();</script>
+<noscript><style>.copy-btn,.search{display:none !important}</style></noscript>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="Docs">
+    <svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="./index.html">
+    <img class="brand-mark" src="../assets/brand/checkq-mark.svg" width="26" height="26" alt="" />
+    <span class="brand-word">Check<em>Q</em></span>
+  </a>
+  <span class="topbar-title">Docs</span>
+  <div class="topbar-links">
+    <a class="tb-link" href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="tb-link" href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+  </div>
+  <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle dark / light theme" title="Toggle dark / light theme">
+    <svg class="ico ico-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <svg class="ico ico-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+  </button>
+  <a class="lang-toggle" id="lang-toggle" href="../deploy.html" aria-label="切换到简体中文" title="切换到简体中文">中</a>
+</header>
+<div class="shell">
+  <aside class="sidenav" id="sidenav" aria-label="文档导航">
+    <div class="sidenav-inner">
+      <div class="search">
+        <label class="sr-only" for="search">Search docs</label>
+        <input id="search" class="search-input" type="search" placeholder="Search docs…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-haspopup="listbox" />
+        <kbd class="search-hint" aria-hidden="true">/</kbd>
+        <div class="search-results" id="results" role="listbox" aria-label="Search docs" hidden></div>
+        <p class="sr-only" id="search-status" role="status" aria-live="polite"></p>
+      </div>
+      <nav class="sidenav-nav" aria-label="文档页面">
+<p class="nav-group">Get started</p><a class="nav-link" href="./index.html">Overview<em>What CheckQ does</em></a>
+<a class="nav-link" href="./quickstart.html">Quick start<em>Your first task in 3 steps</em></a>
+<p class="nav-group">Usage</p><a class="nav-link" href="./tasks.html">Tasks &amp; flows<em>Nodes, variables, groups, scheduling, retries</em></a>
+<a class="nav-link" href="./logs.html">Logs &amp; notifications<em>Run records, streamed logs, channels</em></a>
+<a class="nav-link" href="./security.html">Accounts &amp; security<em>Multi-user, 2FA, credential protection</em></a>
+<a class="nav-link is-active" href="./deploy.html" aria-current="page">Deploy &amp; backup<em>Docker, data dir, backup and restore</em></a><div class="sidenav-subitems"><a class="sidenav-subitem" href="#1-delivery-format" data-sec="1-delivery-format">1. Delivery Format</a>
+<a class="sidenav-subitem" href="#2-ports" data-sec="2-ports">2. Ports</a>
+<a class="sidenav-subitem" href="#3-docker-startup" data-sec="3-docker-startup">3. Docker Startup</a>
+<a class="sidenav-subitem" href="#4-environment-variables" data-sec="4-environment-variables">4. Environment Variables</a>
+<a class="sidenav-subitem" href="#5-data-directory" data-sec="5-data-directory">5. Data Directory</a>
+<a class="sidenav-subitem" href="#6-first-admin" data-sec="6-first-admin">6. First Admin</a>
+<a class="sidenav-subitem" href="#7-reverse-proxy-and-https" data-sec="7-reverse-proxy-and-https">7. Reverse Proxy and HTTPS</a>
+<a class="sidenav-subitem" href="#8-backup-and-restore" data-sec="8-backup-and-restore">8. Backup and Restore</a>
+<a class="sidenav-subitem" href="#9-upgrade-and-rollback" data-sec="9-upgrade-and-rollback">9. Upgrade and Rollback</a>
+<a class="sidenav-subitem" href="#10-operations-notes" data-sec="10-operations-notes">10. Operations Notes</a>
+<a class="sidenav-subitem" href="#11-deployment-checklist" data-sec="11-deployment-checklist">11. Deployment Checklist</a></div>
+<p class="nav-group">Reference</p><a class="nav-link" href="./api.html">API &amp; MCP<em>Endpoints for programs / agents</em></a>
+<a class="nav-link" href="./reference-api.html">API reference<em>All endpoints</em></a>
+<a class="nav-link" href="./reference-mcp.html">MCP tools<em>Tool list and client setup</em></a>
+<a class="nav-link" href="./reference-agent.html">Agent access guide<em>What external agents get</em></a>
+<a class="nav-link" href="./reference-security.html">Security notes<em>Threats and defenses</em></a>
+<p class="nav-group">More</p><a class="nav-link" href="./faq.html">FAQ<em>Troubleshooting quick reference</em></a>
+<a class="nav-link" href="./changelog.html">Changelog<em>Features and fixes</em></a>
+      </nav>
+      <div class="sidenav-foot">
+        <a href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+      </div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main class="main" id="main" tabindex="-1">
+    <nav class="crumbs" aria-label="Docs"><a href="./index.html">Docs</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Deploy &amp; backup</span></nav>
+    <article class="doc">
+<h1 id="deployment-and-backup">Deployment and Backup<a class="h-anchor" href="#deployment-and-backup" aria-label="Link to this section">#</a></h1>
+<p class="doc-meta"><span>v0.6.6</span><span>Updated 2026-12-08</span><a class="edit-link" href="https://github.com/zqs1qiwan/checkq/edit/main/docs/wiki-src-en/deploy.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></p>
+<p>CheckQ is a single-container, zero-database application: the built frontend is baked into the image, and the server and panel run in the same container. All data consists of JSON files under <code>/data</code>.</p>
+<h2 id="1-delivery-format">1. Delivery Format<a class="h-anchor" href="#1-delivery-format" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td data-label="Item">Image</td><td data-label="Fact"><code>zqs1qiwan/checkq:0.6.6</code>, <code>latest</code> follows the latest stable release</td></tr><tr><td data-label="Item">Stack</td><td data-label="Fact">Fastify 5 / React 18 / @xyflow/react / jexl / croner; Node 22</td></tr><tr><td data-label="Item">Build</td><td data-label="Fact">Multi-stage: build web on Node 22 Alpine → copy <code>web/dist</code> to <code>/app/public</code></td></tr><tr><td data-label="Item">Runtime user</td><td data-label="Fact">The image still runs as root</td></tr><tr><td data-label="Item">Health check</td><td data-label="Fact"><code>GET /api/health</code> requires no auth, returns <code>{ok, version}</code>; Docker healthcheck every 30 seconds</td></tr></tbody></table></div>
+<h2 id="2-ports">2. Ports<a class="h-anchor" href="#2-ports" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Port</th><th>Purpose</th></tr></thead><tbody><tr><td data-label="Port">Container <code>8888</code></td><td data-label="Purpose">Default server port</td></tr><tr><td data-label="Port">Host <code>18888</code> → container <code>8888</code></td><td data-label="Purpose">Local mapping in the development compose</td></tr><tr><td data-label="Port">Host <code>8888</code> → container <code>8888</code></td><td data-label="Purpose">Direct mapping in the production compose</td></tr><tr><td data-label="Port"><code>5173</code></td><td data-label="Purpose">Vite frontend dev server, <code>/api</code> proxied to 8888</td></tr></tbody></table></div>
+<h2 id="3-docker-startup">3. Docker Startup<a class="h-anchor" href="#3-docker-startup" aria-label="Link to this section">#</a></h2>
+<h3 id="running-the-image">Running the Image<a class="h-anchor" href="#running-the-image" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" data-copy hidden>Copy</button></div><pre class="code" tabindex="0"><code class="language-bash">docker pull zqs1qiwan/checkq:0.6.6
+docker run -d --name checkq --restart unless-stopped \
+  -p 18888:8888 \
+  -v &quot;$PWD/data:/data&quot; \
+  -e TZ=Asia/Shanghai \
+  -e ADMIN_PASSWORD=&#39;change-me&#39; \
+  zqs1qiwan/checkq:0.6.6</code></pre></div>
+<p>Open <code>http://&lt;server-ip&gt;:18888</code>.</p>
+<h3 id="docker-compose-from-source">Docker Compose (from source)<a class="h-anchor" href="#docker-compose-from-source" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" data-copy hidden>Copy</button></div><pre class="code" tabindex="0"><code class="language-bash">git clone https://github.com/zqs1qiwan/checkq.git
+cd checkq
+export ADMIN_PASSWORD=&#39;change-me&#39;
+docker compose up -d --build</code></pre></div>
+<p>The development compose exposes <code>18888:8888</code>; the production compose exposes <code>8888:8888</code>; both mount <code>./data:/data</code> and set <code>TZ=Asia/Shanghai</code>.</p>
+<h3 id="local-development">Local Development<a class="h-anchor" href="#local-development" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" data-copy hidden>Copy</button></div><pre class="code" tabindex="0"><code class="language-bash">cd server &amp;&amp; npm ci
+DATA_DIR=../data ADMIN_PASSWORD=&#39;change-me&#39; npm run dev
+# open another terminal
+cd web &amp;&amp; npm ci &amp;&amp; npm run dev</code></pre></div>
+<h2 id="4-environment-variables">4. Environment Variables<a class="h-anchor" href="#4-environment-variables" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Default</th><th>Required</th><th>Effect / boundary</th></tr></thead><tbody><tr><td data-label="Name"><code>PORT</code></td><td data-label="Default"><code>8888</code></td><td data-label="Required">No</td><td data-label="Effect / boundary">Server port</td></tr><tr><td data-label="Name"><code>DATA_DIR</code></td><td data-label="Default"><code>/data</code></td><td data-label="Required">No</td><td data-label="Effect / boundary">Data directory</td></tr><tr><td data-label="Name"><code>ADMIN_PASSWORD</code></td><td data-label="Default">Random 12 bytes on first run</td><td data-label="Required">No (strongly recommended)</td><td data-label="Effect / boundary">Creates <code>admin</code> only when the database is first created; change the password later in Settings</td></tr><tr><td data-label="Name"><code>CHECKQ_SECRET</code></td><td data-label="Default">Generates <code>data/.secret</code> on first run</td><td data-label="Required">No</td><td data-label="Effect / boundary">Credential encryption key; do not change it once data exists</td></tr><tr><td data-label="Name"><code>CHECKQ_MAX_CONCURRENCY</code></td><td data-label="Default"><code>4</code></td><td data-label="Required">No</td><td data-label="Effect / boundary">Concurrent task executions, 1–16</td></tr><tr><td data-label="Name"><code>CHECKQ_RUN_TIMEOUT_MS</code></td><td data-label="Default"><code>1800000</code></td><td data-label="Required">No</td><td data-label="Effect / boundary">Timeout per run, 60 seconds–24 hours</td></tr><tr><td data-label="Name"><code>CHECKQ_DEMO</code></td><td data-label="Default"><code>1</code></td><td data-label="Required">No</td><td data-label="Effect / boundary"><code>0</code> disables the playground</td></tr><tr><td data-label="Name"><code>CHECKQ_TRUST_PROXY</code></td><td data-label="Default">Not set</td><td data-label="Required">No</td><td data-label="Effect / boundary"><code>1</code> trusts all XFF; <code>0</code> trusts none; or a CIDR list</td></tr><tr><td data-label="Name"><code>CAMOFOX_URL</code></td><td data-label="Default"><code>http://checkq.local:9377</code></td><td data-label="Required">No</td><td data-label="Effect / boundary">Unified browser login address</td></tr><tr><td data-label="Name"><code>TZ</code></td><td data-label="Default"><code>Asia/Shanghai</code></td><td data-label="Required">No</td><td data-label="Effect / boundary">Container timezone, affects cron and daily summaries</td></tr></tbody></table></div>
+<p>There is no server-side environment variable that must be set or the app will not start. <code>CHECKQ_URL</code> is required by the MCP client process, not a server variable.</p>
+<h2 id="5-data-directory">5. Data Directory<a class="h-anchor" href="#5-data-directory" aria-label="Link to this section">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy hidden>Copy</button></div><pre class="code" tabindex="0"><code class="language-text">/data
+├── flows.json          Task definitions (nodes / edges / vars / log / notify)
+├── runs.json           Run records (latest 500 per task)
+├── templates.json      Templates
+├── notifications.json  In-app notifications
+├── channels.json       System notification channels (sensitive fields encrypted)
+├── meta.json           Password hashes / API keys / AI keys / daily summaries
+└── .secret             Credential encryption key (mode 600, must be backed up)</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Behavior</th><th>Fact</th></tr></thead><tbody><tr><td data-label="Behavior">Write</td><td data-label="Fact">Synchronous atomic replace: temp file + rename</td></tr><tr><td data-label="Behavior">Read</td><td data-label="Fact">Fully loaded into memory at startup</td></tr><tr><td data-label="Behavior">Exit</td><td data-label="Fact">Stop the scheduler first, then flush</td></tr><tr><td data-label="Behavior">Run retention</td><td data-label="Fact">500 per task</td></tr><tr><td data-label="Behavior">In-app notifications</td><td data-label="Fact">200</td></tr><tr><td data-label="Behavior">Audit</td><td data-label="Fact">500</td></tr></tbody></table></div>
+<h2 id="6-first-admin">6. First Admin<a class="h-anchor" href="#6-first-admin" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Scenario</th><th>Behavior</th></tr></thead><tbody><tr><td data-label="Scenario">First start with <code>ADMIN_PASSWORD</code> set</td><td data-label="Behavior">Creates <code>admin</code> with that password</td></tr><tr><td data-label="Scenario">First start without it</td><td data-label="Behavior">Generates a random 12-byte password, printed once in the startup log</td></tr><tr><td data-label="Scenario">Password policy</td><td data-label="Behavior">≥10 characters, at least two character classes, not in the weak-password list, no username</td></tr><tr><td data-label="Scenario">Forgotten password</td><td data-label="Behavior">Admin reset; or edit <code>meta.json</code> in the container and clear 2FA</td></tr></tbody></table></div>
+<h2 id="7-reverse-proxy-and-https">7. Reverse Proxy and HTTPS<a class="h-anchor" href="#7-reverse-proxy-and-https" aria-label="Link to this section">#</a></h2>
+<p>The app listens only on HTTP. Public access or any untrusted network requires an HTTPS reverse proxy in front.</p>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Notes</th></tr></thead><tbody><tr><td data-label="Item">TLS termination</td><td data-label="Notes">Nginx / Caddy / Traefik all work; add HSTS</td></tr><tr><td data-label="Item">Cookie <code>Secure</code></td><td data-label="Notes">The app does not set <code>Secure</code>; add it at the proxy layer</td></tr><tr><td data-label="Item">Real client IP</td><td data-label="Notes">By default only localhost / private-range XFF is trusted; direct public connections are untrusted</td></tr><tr><td data-label="Item">Proxy trust</td><td data-label="Notes">Explicitly set <code>CHECKQ_TRUST_PROXY=1</code> or a CIDR list</td></tr><tr><td data-label="Item">Docker NAT</td><td data-label="Notes">The container&#39;s source IP is often the gateway address; for real IPs, have the proxy pass XFF or use host networking</td></tr></tbody></table></div>
+<h2 id="8-backup-and-restore">8. Backup and Restore<a class="h-anchor" href="#8-backup-and-restore" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>Contents</th><th>Notes</th></tr></thead><tbody><tr><td data-label="Type">Sanitized backup</td><td data-label="Contents">No plaintext credentials</td><td data-label="Notes">Safe to share for troubleshooting</td></tr><tr><td data-label="Type">Full backup</td><td data-label="Contents">Includes plaintext credentials</td><td data-label="Notes">Store only in a trusted location</td></tr><tr><td data-label="Type">Cold backup</td><td data-label="Contents">The entire <code>data/</code> directory</td><td data-label="Notes">Must include <code>.secret</code>, otherwise encrypted fields cannot be decrypted</td></tr><tr><td data-label="Type">Restore</td><td data-label="Contents">Import a backup file, or stop the container and replace <code>data/</code></td><td data-label="Notes">Schema changes across versions are handled by compatible reads</td></tr></tbody></table></div>
+<p><strong>There is no automatic scheduled backup.</strong> Use cron or host snapshots to copy <code>data/</code> regularly, and confirm the backup contains both the JSON files and <code>.secret</code>.</p>
+<h2 id="9-upgrade-and-rollback">9. Upgrade and Rollback<a class="h-anchor" href="#9-upgrade-and-rollback" aria-label="Link to this section">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" data-copy hidden>Copy</button></div><pre class="code" tabindex="0"><code class="language-bash"># upgrade
+docker pull zqs1qiwan/checkq:0.6.6
+docker stop checkq &amp;&amp; docker rm checkq
+# re-run with the same -v / -e arguments, or docker compose up -d
+
+# rollback
+# 1. stop the container
+# 2. start with the older image
+# 3. if the old version cannot read the new data structure, restore the pre-upgrade data/ backup</code></pre></div>
+<p>Back up <code>data/</code> before upgrading. Sessions live in memory, so you must sign in again after a restart.</p>
+<h2 id="10-operations-notes">10. Operations Notes<a class="h-anchor" href="#10-operations-notes" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td data-label="Item">Container user</td><td data-label="Fact">Still root; switching to non-root requires migrating <code>/data</code> ownership</td></tr><tr><td data-label="Item">Sessions</td><td data-label="Fact">All invalidated after restart</td></tr><tr><td data-label="Item">Automatic backup</td><td data-label="Fact">None</td></tr><tr><td data-label="Item">Version migration</td><td data-label="Fact">No version numbers / migration scripts; relies on compatible reads</td></tr><tr><td data-label="Item">Health check</td><td data-label="Fact"><code>/api/health</code> requires no auth</td></tr><tr><td data-label="Item">Log rotation</td><td data-label="Fact">No daily / size-based rotation</td></tr></tbody></table></div>
+<h2 id="11-deployment-checklist">11. Deployment Checklist<a class="h-anchor" href="#11-deployment-checklist" aria-label="Link to this section">#</a></h2>
+<ul><li>[ ] Pin the image version; do not use <code>latest</code> in production</li><li>[ ] Use a strong <code>ADMIN_PASSWORD</code> and enable 2FA after login</li><li>[ ] Mount <code>data/</code> on persistent storage with mode 600</li><li>[ ] Back up <code>.secret</code> together with the JSON files</li><li>[ ] Put HTTPS + HSTS in front of public access</li><li>[ ] Expose only necessary ports; do not open 8888 directly to the public</li><li>[ ] Set <code>CHECKQ_TRUST_PROXY</code> to match the reverse proxy</li><li>[ ] Check <code>/api/health</code> and disk space regularly</li></ul>
+    </article>
+<nav class="pager" aria-label="Docs">
+<a class="pager-link prev" href="./security.html" rel="prev"><span class="dir">← Previous</span><span class="ttl">Accounts &amp; security</span></a><a class="pager-link next" href="./api.html" rel="next"><span class="dir">Next →</span><span class="ttl">API &amp; MCP</span></a>
+</nav>
+    <footer class="site-foot" role="contentinfo">
+      <div class="foot-grid">
+        <div class="foot-about">
+          <a class="foot-logo" href="./index.html"><img src="../assets/brand/checkq-mark.svg" width="22" height="22" alt="" /><span>Check<em>Q</em></span></a>
+          <p>Open-source visual HTTP automation engine. This site covers framework capabilities only — no sign-in scripts, site rules or account data.</p>
+        </div>
+        <div class="foot-links">
+          <p class="foot-title">Project</p>
+          <ul>
+            <li><a href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/releases" target="_blank" rel="noopener noreferrer">Releases</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/blob/main/docs/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a></li>
+          </ul>
+        </div>
+        <div class="foot-links">
+          <p class="foot-title">Docs</p>
+          <ul>
+            <li><a href="./quickstart.html">Quick start</a></li>
+            <li><a href="./reference-api.html">API reference</a></li>
+            <li><a href="./reference-mcp.html">MCP tools</a></li>
+            <li><a href="./faq.html">FAQ</a></li>
+            <li><a href="./changelog.html">Changelog</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-meta">
+        <p>v0.6.6 · built 2026-12-08 03:37 UTC · by <code>tools/build-wiki.cjs</code> from <code>docs/</code> and built-in pages</p>
+        <p><a class="to-top" href="#top">↑ Back to top</a></p>
+      </div>
+    </footer>
+  </main>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" data-mode="dark" data-base="../" data-search="./search-index.json">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark light" />
+<meta name="theme-color" content="#0b0e11" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f3f5f6" media="(prefers-color-scheme: light)" />
+<title>MCP tools · CheckQ Docs</title>
+<meta name="description" content="CheckQ MCP service (stdio and HTTP /api/mcp): the 22 tools, their parameters and how to connect a client." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://zqs1qiwan.github.io/checkq/en/reference-mcp.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="CheckQ Docs" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="MCP tools · CheckQ Docs" />
+<meta property="og:description" content="CheckQ MCP service (stdio and HTTP /api/mcp): the 22 tools, their parameters and how to connect a client." />
+<meta property="og:url" content="https://zqs1qiwan.github.io/checkq/en/reference-mcp.html" />
+<meta property="og:image" content="https://zqs1qiwan.github.io/checkq/assets/social-preview.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="640" />
+<meta property="og:image:alt" content="CheckQ Docs — open-source visual HTTP automation engine" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="MCP tools · CheckQ Docs" />
+<meta name="twitter:description" content="CheckQ MCP service (stdio and HTTP /api/mcp): the 22 tools, their parameters and how to connect a client." />
+<meta name="twitter:image" content="https://zqs1qiwan.github.io/checkq/assets/social-preview.png" />
+<link rel="icon" href="../assets/brand/checkq-mark.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" />
+<link rel="stylesheet" href="../assets/style.css" />
+<link rel="sitemap" type="application/xml" href="https://zqs1qiwan.github.io/checkq/sitemap.xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zqs1qiwan.github.io/checkq/#website","url":"https://zqs1qiwan.github.io/checkq/","name":"CheckQ Docs","inLanguage":"en","description":"CheckQ 是开源的可视化 HTTP 自动化流程引擎：积木式流程、调度与失败重试、日志与通知、模板联动、REST API 与 MCP。","publisher":{"@type":"Organization","name":"CheckQ","url":"https://github.com/zqs1qiwan/checkq","logo":{"@type":"ImageObject","url":"https://zqs1qiwan.github.io/checkq/assets/brand/checkq-mark.svg","width":120,"height":120}}},{"@type":"TechArticle","@id":"https://zqs1qiwan.github.io/checkq/en/reference-mcp.html#article","headline":"MCP tools","name":"MCP tools","description":"CheckQ MCP service (stdio and HTTP /api/mcp): the 22 tools, their parameters and how to connect a client.","url":"https://zqs1qiwan.github.io/checkq/en/reference-mcp.html","mainEntityOfPage":"https://zqs1qiwan.github.io/checkq/en/reference-mcp.html","inLanguage":"en","dateModified":"2026-12-08","isPartOf":{"@id":"https://zqs1qiwan.github.io/checkq/#website"},"image":"https://zqs1qiwan.github.io/checkq/assets/social-preview.png","publisher":{"@type":"Organization","name":"CheckQ Docs","url":"https://github.com/zqs1qiwan/checkq"}}]}</script>
+<script>(function(){try{var k='checkq-wiki-theme';var s=window.localStorage.getItem(k);var m=(s==='light'||s==='dark')?s:'dark';document.documentElement.setAttribute('data-mode',m);}catch(e){}document.documentElement.classList.add('js');})();</script>
+<noscript><style>.copy-btn,.search{display:none !important}</style></noscript>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="Docs">
+    <svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="./index.html">
+    <img class="brand-mark" src="../assets/brand/checkq-mark.svg" width="26" height="26" alt="" />
+    <span class="brand-word">Check<em>Q</em></span>
+  </a>
+  <span class="topbar-title">Docs</span>
+  <div class="topbar-links">
+    <a class="tb-link" href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="tb-link" href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+  </div>
+  <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle dark / light theme" title="Toggle dark / light theme">
+    <svg class="ico ico-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <svg class="ico ico-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+  </button>
+  <a class="lang-toggle" id="lang-toggle" href="../reference-mcp.html" aria-label="切换到简体中文" title="切换到简体中文">中</a>
+</header>
+<div class="shell">
+  <aside class="sidenav" id="sidenav" aria-label="文档导航">
+    <div class="sidenav-inner">
+      <div class="search">
+        <label class="sr-only" for="search">Search docs</label>
+        <input id="search" class="search-input" type="search" placeholder="Search docs…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-haspopup="listbox" />
+        <kbd class="search-hint" aria-hidden="true">/</kbd>
+        <div class="search-results" id="results" role="listbox" aria-label="Search docs" hidden></div>
+        <p class="sr-only" id="search-status" role="status" aria-live="polite"></p>
+      </div>
+      <nav class="sidenav-nav" aria-label="文档页面">
+<p class="nav-group">Get started</p><a class="nav-link" href="./index.html">Overview<em>What CheckQ does</em></a>
+<a class="nav-link" href="./quickstart.html">Quick start<em>Your first task in 3 steps</em></a>
+<p class="nav-group">Usage</p><a class="nav-link" href="./tasks.html">Tasks &amp; flows<em>Nodes, variables, groups, scheduling, retries</em></a>
+<a class="nav-link" href="./logs.html">Logs &amp; notifications<em>Run records, streamed logs, channels</em></a>
+<a class="nav-link" href="./security.html">Accounts &amp; security<em>Multi-user, 2FA, credential protection</em></a>
+<a class="nav-link" href="./deploy.html">Deploy &amp; backup<em>Docker, data dir, backup and restore</em></a>
+<p class="nav-group">Reference</p><a class="nav-link" href="./api.html">API &amp; MCP<em>Endpoints for programs / agents</em></a>
+<a class="nav-link" href="./reference-api.html">API reference<em>All endpoints</em></a>
+<a class="nav-link is-active" href="./reference-mcp.html" aria-current="page">MCP tools<em>Tool list and client setup</em></a><div class="sidenav-subitems"><a class="sidenav-subitem" href="#1-quick-start" data-sec="1-quick-start">1. Quick start</a>
+<a class="sidenav-subitem" href="#2-environment-variables" data-sec="2-environment-variables">2. Environment variables</a>
+<a class="sidenav-subitem" href="#25-authentication-for-external-agents" data-sec="25-authentication-for-external-agents">2.5 Authentication (for external Agents)</a>
+<a class="sidenav-subitem" href="#3-tool-definitions-20" data-sec="3-tool-definitions-20">3. Tool definitions (20)</a>
+<a class="sidenav-subitem" href="#4-json-rpc-examples" data-sec="4-json-rpc-examples">4. JSON-RPC examples</a>
+<a class="sidenav-subitem" href="#5-agent-integration-pattern-dogfood" data-sec="5-agent-integration-pattern-dogfood">5. Agent integration pattern (dogfood)</a>
+<a class="sidenav-subitem" href="#6-security" data-sec="6-security">6. Security</a>
+<a class="sidenav-subitem" href="#7-client-configuration-examples" data-sec="7-client-configuration-examples">7. Client configuration examples</a>
+<a class="sidenav-subitem" href="#8-additional-tools" data-sec="8-additional-tools">8. Additional tools</a></div>
+<a class="nav-link" href="./reference-agent.html">Agent access guide<em>What external agents get</em></a>
+<a class="nav-link" href="./reference-security.html">Security notes<em>Threats and defenses</em></a>
+<p class="nav-group">More</p><a class="nav-link" href="./faq.html">FAQ<em>Troubleshooting quick reference</em></a>
+<a class="nav-link" href="./changelog.html">Changelog<em>Features and fixes</em></a>
+      </nav>
+      <div class="sidenav-foot">
+        <a href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+      </div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main class="main" id="main" tabindex="-1">
+    <nav class="crumbs" aria-label="Docs"><a href="./index.html">Docs</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">MCP tools</span></nav>
+    <article class="doc">
+<h1 id="checkq-mcp-server-ai-ready-integration-guide">CheckQ MCP Server — AI-ready integration guide<a class="h-anchor" href="#checkq-mcp-server-ai-ready-integration-guide" aria-label="Link to this section">#</a></h1>
+<p class="doc-meta"><span>v0.6.6</span><span>Updated 2026-12-08</span><a class="edit-link" href="https://github.com/zqs1qiwan/checkq/edit/main/docs/wiki-src-en/reference-mcp.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></p>
+<blockquote><p>The MCP (Model Context Protocol) server is <code>mcp/checkq-mcp.cjs</code>: zero dependencies, Node 18+, stdio JSON-RPC 2.0.
+Any MCP-capable Agent (Claude Desktop / Cursor / OpenCode / custom Agents) can connect directly.
+Port note: the server listens on <code>8888</code> by default; <code>18888</code> in the examples below is the host mapping set up by <code>docker-compose.yml</code> for local testing — use <code>8888</code> for direct production connections.</p></blockquote>
+<h2 id="1-quick-start">1. Quick start<a class="h-anchor" href="#1-quick-start" aria-label="Link to this section">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" data-copy hidden>Copy</button></div><pre class="code" tabindex="0"><code class="language-bash">export CHECKQ_URL=&quot;http://checkq.local:18888&quot;
+export CHECKQ_PASSWORD=&quot;your-password&quot;          # or CHECKQ_API_KEY
+node mcp/checkq-mcp.cjs</code></pre></div>
+<h2 id="2-environment-variables">2. Environment variables<a class="h-anchor" href="#2-environment-variables" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Variable</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td data-label="Variable">CHECKQ_URL</td><td data-label="Required">✅</td><td data-label="Description">CheckQ base URL (no trailing slash)</td></tr><tr><td data-label="Variable">CHECKQ_USERNAME</td><td data-label="Required">optional</td><td data-label="Description">Username (for password login with multiple accounts)</td></tr><tr><td data-label="Variable">CHECKQ_PASSWORD</td><td data-label="Required">either/or</td><td data-label="Description">Login password (the server swaps it for a cookie, with automatic re-login on 401)</td></tr><tr><td data-label="Variable">CHECKQ_API_KEY</td><td data-label="Required">either/or</td><td data-label="Description">X-API-Key (recommended — no login, no session expiry; can also connect directly via <code>POST /api/mcp</code>)</td></tr></tbody></table></div>
+<h2 id="25-authentication-for-external-agents">2.5 Authentication (for external Agents)<a class="h-anchor" href="#25-authentication-for-external-agents" aria-label="Link to this section">#</a></h2>
+<ul><li>Recommended: <code>CHECKQ_API_KEY</code>, generated in &quot;Settings → API Key&quot;, <strong>issuable per scope</strong> (read-only / runnable / writable);</li><li><code>CHECKQ_PASSWORD</code> is also supported (uses the login flow) — <strong>do not give account credentials to external Agents</strong>;</li><li>A read-only Key calling a run tool returns 403 &quot;API Key 权限不足：需要 run&quot;;</li><li>See <a href="AGENT-ACCESS.html">AGENT-ACCESS.md</a> for details.</li></ul>
+<h2 id="3-tool-definitions-20">3. Tool definitions (20)<a class="h-anchor" href="#3-tool-definitions-20" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Tool</th><th>Parameters</th><th>Description</th></tr></thead><tbody><tr><td data-label="Tool">health</td><td data-label="Parameters">{}</td><td data-label="Description">Health check</td></tr><tr><td data-label="Tool">flows_list</td><td data-label="Parameters">{}</td><td data-label="Description">List all flows (includes cron/enabled/nextRunAt)</td></tr><tr><td data-label="Tool">flow_get</td><td data-label="Parameters">{ id }</td><td data-label="Description">Read the full flow definition (nodes/edges/vars/log)</td></tr><tr><td data-label="Tool">flow_run</td><td data-label="Parameters">{ id, wait?, debug? }</td><td data-label="Description">Run a flow (<code>wait=false</code> queues asynchronously) and return logs + summary</td></tr><tr><td data-label="Tool">flow_validate</td><td data-label="Parameters">{ name?, nodes, edges? }</td><td data-label="Description">Statically validate a flow definition (nodes/edges/allowed request origins, no DB write)</td></tr><tr><td data-label="Tool">flow_update_vars</td><td data-label="Parameters">{ id, vars }</td><td data-label="Description">Safely merge flow variables (via <code>PATCH /api/flows/:id/vars</code>, no plaintext echoed)</td></tr><tr><td data-label="Tool">runs_list</td><td data-label="Parameters">{ flowId, limit? }</td><td data-label="Description">Historical runs</td></tr><tr><td data-label="Tool">run_get</td><td data-label="Parameters">{ id }</td><td data-label="Description">Full logs and variable snapshot for a single run</td></tr><tr><td data-label="Tool">run_cancel</td><td data-label="Parameters">{ id }</td><td data-label="Description">Cancel a queued or running run (requires <code>run</code> scope)</td></tr><tr><td data-label="Tool">templates_list</td><td data-label="Parameters">{}</td><td data-label="Description">Template list</td></tr><tr><td data-label="Tool">stats</td><td data-label="Parameters">{}</td><td data-label="Description">Operational health statistics</td></tr><tr><td data-label="Tool">notifications_list</td><td data-label="Parameters">{ limit? }</td><td data-label="Description">In-app notification list (including unread count)</td></tr><tr><td data-label="Tool">whoami</td><td data-label="Parameters">{}</td><td data-label="Description">Current identity and permission self-check</td></tr><tr><td data-label="Tool">flow_logs</td><td data-label="Parameters">{ id, limit?, before? }</td><td data-label="Description">Continuous log stream (human-readable logs across multiple runs)</td></tr><tr><td data-label="Tool">flow_update</td><td data-label="Parameters">{ id, name?, cron?, timezone?, jitterMinutes?, enabled?, note?, group? }</td><td data-label="Description">Change basic flow configuration</td></tr><tr><td data-label="Tool">flow_toggle</td><td data-label="Parameters">{ id, enabled }</td><td data-label="Description">Enable/disable scheduled execution</td></tr><tr><td data-label="Tool">flow_create</td><td data-label="Parameters">{ name, cron?, vars?, templateId?, enabled? }</td><td data-label="Description">Create a flow (optionally cloned from a template)</td></tr><tr><td data-label="Tool">flow_delete</td><td data-label="Parameters">{ id }</td><td data-label="Description">Delete a flow (irreversible; requires <code>write</code> scope)</td></tr><tr><td data-label="Tool">flow_notify_test</td><td data-label="Parameters">{ id }</td><td data-label="Description">Send a test notification to configured channels</td></tr><tr><td data-label="Tool">template_get</td><td data-label="Parameters">{ id }</td><td data-label="Description">Template detail (variable names and defaults)</td></tr><tr><td data-label="Tool">template_instantiate</td><td data-label="Parameters">{ id, name?, vars?, note? }</td><td data-label="Description">Create a flow from a template</td></tr><tr><td data-label="Tool">import_curl</td><td data-label="Parameters">{ command }</td><td data-label="Description">Parse a cURL command into an http node config (does not create a flow)</td></tr></tbody></table></div>
+<h2 id="4-json-rpc-examples">4. JSON-RPC examples<a class="h-anchor" href="#4-json-rpc-examples" aria-label="Link to this section">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">jsonc</span><button class="copy-btn" type="button" data-copy hidden>Copy</button></div><pre class="code" tabindex="0"><code class="language-jsonc">// initialize
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2024-11-05&quot;,&quot;capabilities&quot;:{}}}
+// → {&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;result&quot;:{&quot;protocolVersion&quot;:&quot;2024-11-05&quot;,&quot;capabilities&quot;:{&quot;tools&quot;:{}},&quot;serverInfo&quot;:{&quot;name&quot;:&quot;checkq-mcp&quot;,&quot;version&quot;:&quot;0.3.17&quot;}}}
+
+// tools/list
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:2,&quot;method&quot;:&quot;tools/list&quot;,&quot;params&quot;:{}}
+
+// tools/call
+{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:3,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;flow_run&quot;,&quot;arguments&quot;:{&quot;id&quot;:&quot;&lt;flow-id&gt;&quot;}}}</code></pre></div>
+<p><code>result.content[0].text</code> in the response is a JSON string and must be parsed again.</p>
+<h2 id="5-agent-integration-pattern-dogfood">5. Agent integration pattern (dogfood)<a class="h-anchor" href="#5-agent-integration-pattern-dogfood" aria-label="Link to this section">#</a></h2>
+<ol><li><strong>Call <code>flows_list</code> first</strong> to get flow IDs and nextRunAt;</li><li><strong><code>flow_run</code></strong> to run once, then read <code>logs</code> and <code>summary</code> (e.g. <code>今日积分: 100</code>);</li><li><strong><code>runs_list</code> + <code>run_get</code></strong> to compare against history;</li><li><strong><code>flow_update_vars</code></strong> to update credentials (e.g. wbToken);</li><li>On failure: use <strong><code>run_get</code></strong> to read asserts / missing / errorType for root-cause analysis.</li></ol>
+<h2 id="6-security">6. Security<a class="h-anchor" href="#6-security" aria-label="Link to this section">#</a></h2>
+<ul><li>Prefer API Keys over passwords; Keys are stored only in the server&#39;s meta.json and never echoed in plaintext;</li><li>Run the MCP process only locally / on the intranet; never write secrets to logs;</li><li>All write operations go through REST; MCP itself is stateless.</li></ul>
+<h2 id="7-client-configuration-examples">7. Client configuration examples<a class="h-anchor" href="#7-client-configuration-examples" aria-label="Link to this section">#</a></h2>
+<h3 id="claude-desktop-claude_desktop_configjson">Claude Desktop (claude_desktop_config.json)<a class="h-anchor" href="#claude-desktop-claude_desktop_configjson" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">json</span><button class="copy-btn" type="button" data-copy hidden>Copy</button></div><pre class="code" tabindex="0"><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;checkq&quot;: {
+      &quot;command&quot;: &quot;node&quot;,
+      &quot;args&quot;: [&quot;/path/to/CheckQ/mcp/checkq-mcp.cjs&quot;],
+      &quot;env&quot;: { &quot;CHECKQ_URL&quot;: &quot;http://checkq.local:18888&quot;, &quot;CHECKQ_API_KEY&quot;: &quot;your-key&quot; }
+    }
+  }
+}</code></pre></div>
+<h3 id="cursor-opencode">Cursor / OpenCode<a class="h-anchor" href="#cursor-opencode" aria-label="Link to this section">#</a></h3>
+<p>Same as above; fill in command/args/env according to the respective client&#39;s MCP configuration format.</p>
+<h2 id="8-additional-tools">8. Additional tools<a class="h-anchor" href="#8-additional-tools" aria-label="Link to this section">#</a></h2>
+<p>All 20 tools listed in this document are implemented. Possible future additions: <code>flow_clone</code>, <code>flow_export</code>, <code>template_export</code>, <code>batch_run</code>, etc. Any new tool must also update this section and the cross-check in <code>tools/project-audit.cjs</code>.</p>
+    </article>
+<nav class="pager" aria-label="Docs">
+<a class="pager-link prev" href="./reference-api.html" rel="prev"><span class="dir">← Previous</span><span class="ttl">API reference</span></a><a class="pager-link next" href="./reference-agent.html" rel="next"><span class="dir">Next →</span><span class="ttl">Agent access guide</span></a>
+</nav>
+    <footer class="site-foot" role="contentinfo">
+      <div class="foot-grid">
+        <div class="foot-about">
+          <a class="foot-logo" href="./index.html"><img src="../assets/brand/checkq-mark.svg" width="22" height="22" alt="" /><span>Check<em>Q</em></span></a>
+          <p>Open-source visual HTTP automation engine. This site covers framework capabilities only — no sign-in scripts, site rules or account data.</p>
+        </div>
+        <div class="foot-links">
+          <p class="foot-title">Project</p>
+          <ul>
+            <li><a href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/releases" target="_blank" rel="noopener noreferrer">Releases</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/blob/main/docs/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a></li>
+          </ul>
+        </div>
+        <div class="foot-links">
+          <p class="foot-title">Docs</p>
+          <ul>
+            <li><a href="./quickstart.html">Quick start</a></li>
+            <li><a href="./reference-api.html">API reference</a></li>
+            <li><a href="./reference-mcp.html">MCP tools</a></li>
+            <li><a href="./faq.html">FAQ</a></li>
+            <li><a href="./changelog.html">Changelog</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-meta">
+        <p>v0.6.6 · built 2026-12-08 03:37 UTC · by <code>tools/build-wiki.cjs</code> from <code>docs/</code> and built-in pages</p>
+        <p><a class="to-top" href="#top">↑ Back to top</a></p>
+      </div>
+    </footer>
+  </main>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en" data-mode="dark" data-base="../" data-search="./search-index.json">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark light" />
+<meta name="theme-color" content="#0b0e11" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f3f5f6" media="(prefers-color-scheme: light)" />
+<title>Agent access guide · CheckQ Docs</title>
+<meta name="description" content="Handing CheckQ to an external Agent: generating a restricted API key, MCP vs REST, permission boundaries and security advice." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://zqs1qiwan.github.io/checkq/en/reference-agent.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="CheckQ Docs" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Agent access guide · CheckQ Docs" />
+<meta property="og:description" content="Handing CheckQ to an external Agent: generating a restricted API key, MCP vs REST, permission boundaries and security advice." />
+<meta property="og:url" content="https://zqs1qiwan.github.io/checkq/en/reference-agent.html" />
+<meta property="og:image" content="https://zqs1qiwan.github.io/checkq/assets/social-preview.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="640" />
+<meta property="og:image:alt" content="CheckQ Docs — open-source visual HTTP automation engine" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Agent access guide · CheckQ Docs" />
+<meta name="twitter:description" content="Handing CheckQ to an external Agent: generating a restricted API key, MCP vs REST, permission boundaries and security advice." />
+<meta name="twitter:image" content="https://zqs1qiwan.github.io/checkq/assets/social-preview.png" />
+<link rel="icon" href="../assets/brand/checkq-mark.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" />
+<link rel="stylesheet" href="../assets/style.css" />
+<link rel="sitemap" type="application/xml" href="https://zqs1qiwan.github.io/checkq/sitemap.xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zqs1qiwan.github.io/checkq/#website","url":"https://zqs1qiwan.github.io/checkq/","name":"CheckQ Docs","inLanguage":"en","description":"CheckQ 是开源的可视化 HTTP 自动化流程引擎：积木式流程、调度与失败重试、日志与通知、模板联动、REST API 与 MCP。","publisher":{"@type":"Organization","name":"CheckQ","url":"https://github.com/zqs1qiwan/checkq","logo":{"@type":"ImageObject","url":"https://zqs1qiwan.github.io/checkq/assets/brand/checkq-mark.svg","width":120,"height":120}}},{"@type":"TechArticle","@id":"https://zqs1qiwan.github.io/checkq/en/reference-agent.html#article","headline":"Agent access guide","name":"Agent access guide","description":"Handing CheckQ to an external Agent: generating a restricted API key, MCP vs REST, permission boundaries and security advice.","url":"https://zqs1qiwan.github.io/checkq/en/reference-agent.html","mainEntityOfPage":"https://zqs1qiwan.github.io/checkq/en/reference-agent.html","inLanguage":"en","dateModified":"2026-12-08","isPartOf":{"@id":"https://zqs1qiwan.github.io/checkq/#website"},"image":"https://zqs1qiwan.github.io/checkq/assets/social-preview.png","publisher":{"@type":"Organization","name":"CheckQ Docs","url":"https://github.com/zqs1qiwan/checkq"}}]}</script>
+<script>(function(){try{var k='checkq-wiki-theme';var s=window.localStorage.getItem(k);var m=(s==='light'||s==='dark')?s:'dark';document.documentElement.setAttribute('data-mode',m);}catch(e){}document.documentElement.classList.add('js');})();</script>
+<noscript><style>.copy-btn,.search{display:none !important}</style></noscript>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="Docs">
+    <svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="./index.html">
+    <img class="brand-mark" src="../assets/brand/checkq-mark.svg" width="26" height="26" alt="" />
+    <span class="brand-word">Check<em>Q</em></span>
+  </a>
+  <span class="topbar-title">Docs</span>
+  <div class="topbar-links">
+    <a class="tb-link" href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="tb-link" href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+  </div>
+  <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle dark / light theme" title="Toggle dark / light theme">
+    <svg class="ico ico-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <svg class="ico ico-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+  </button>
+  <a class="lang-toggle" id="lang-toggle" href="../reference-agent.html" aria-label="切换到简体中文" title="切换到简体中文">中</a>
+</header>
+<div class="shell">
+  <aside class="sidenav" id="sidenav" aria-label="文档导航">
+    <div class="sidenav-inner">
+      <div class="search">
+        <label class="sr-only" for="search">Search docs</label>
+        <input id="search" class="search-input" type="search" placeholder="Search docs…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-haspopup="listbox" />
+        <kbd class="search-hint" aria-hidden="true">/</kbd>
+        <div class="search-results" id="results" role="listbox" aria-label="Search docs" hidden></div>
+        <p class="sr-only" id="search-status" role="status" aria-live="polite"></p>
+      </div>
+      <nav class="sidenav-nav" aria-label="文档页面">
+<p class="nav-group">Get started</p><a class="nav-link" href="./index.html">Overview<em>What CheckQ does</em></a>
+<a class="nav-link" href="./quickstart.html">Quick start<em>Your first task in 3 steps</em></a>
+<p class="nav-group">Usage</p><a class="nav-link" href="./tasks.html">Tasks &amp; flows<em>Nodes, variables, groups, scheduling, retries</em></a>
+<a class="nav-link" href="./logs.html">Logs &amp; notifications<em>Run records, streamed logs, channels</em></a>
+<a class="nav-link" href="./security.html">Accounts &amp; security<em>Multi-user, 2FA, credential protection</em></a>
+<a class="nav-link" href="./deploy.html">Deploy &amp; backup<em>Docker, data dir, backup and restore</em></a>
+<p class="nav-group">Reference</p><a class="nav-link" href="./api.html">API &amp; MCP<em>Endpoints for programs / agents</em></a>
+<a class="nav-link" href="./reference-api.html">API reference<em>All endpoints</em></a>
+<a class="nav-link" href="./reference-mcp.html">MCP tools<em>Tool list and client setup</em></a>
+<a class="nav-link is-active" href="./reference-agent.html" aria-current="page">Agent access guide<em>What external agents get</em></a><div class="sidenav-subitems"><a class="sidenav-subitem" href="#1-comparing-the-two-access-methods" data-sec="1-comparing-the-two-access-methods">1. Comparing the two access methods</a>
+<a class="sidenav-subitem" href="#2-what-to-give-the-agent-recommended-setup" data-sec="2-what-to-give-the-agent-recommended-setup">2. What to give the Agent (recommended setup)</a>
+<a class="sidenav-subitem" href="#3-what-agents-can-do-mcp-tool-list-22-tools" data-sec="3-what-agents-can-do-mcp-tool-list-22-tools">3. What Agents can do (MCP tool list, 22 tools)</a>
+<a class="sidenav-subitem" href="#4-typical-external-agent-workflow" data-sec="4-typical-external-agent-workflow">4. Typical external Agent workflow</a>
+<a class="sidenav-subitem" href="#5-rest-endpoint-quick-reference-for-script-authors" data-sec="5-rest-endpoint-quick-reference-for-script-authors">5. REST endpoint quick reference (for script authors)</a>
+<a class="sidenav-subitem" href="#6-security-boundaries-can-be-included-in-the-agent-prompt" data-sec="6-security-boundaries-can-be-included-in-the-agent-prompt">6. Security boundaries (can be included in the Agent prompt)</a>
+<a class="sidenav-subitem" href="#7-faq" data-sec="7-faq">7. FAQ</a></div>
+<a class="nav-link" href="./reference-security.html">Security notes<em>Threats and defenses</em></a>
+<p class="nav-group">More</p><a class="nav-link" href="./faq.html">FAQ<em>Troubleshooting quick reference</em></a>
+<a class="nav-link" href="./changelog.html">Changelog<em>Features and fixes</em></a>
+      </nav>
+      <div class="sidenav-foot">
+        <a href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+      </div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main class="main" id="main" tabindex="-1">
+    <nav class="crumbs" aria-label="Docs"><a href="./index.html">Docs</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Agent access guide</span></nav>
+    <article class="doc">
+<h1 id="external-agents-connecting-to-checkq-check-in-tasks">External Agents Connecting to CheckQ (Check-in Tasks)<a class="h-anchor" href="#external-agents-connecting-to-checkq-check-in-tasks" aria-label="Link to this section">#</a></h1>
+<p class="doc-meta"><span>v0.6.6</span><span>Updated 2026-12-08</span><a class="edit-link" href="https://github.com/zqs1qiwan/checkq/edit/main/docs/wiki-src-en/reference-agent.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></p>
+<blockquote><p>Bottom line first: <strong>Both methods are supported; MCP is recommended (tool-based, clear semantics); REST alone is perfectly sufficient.</strong>
+You only need to hand over <strong>two things</strong>: ① the CheckQ base URL (example <code>http://checkq.local:18888</code>) and ② one <strong>API Key</strong> (never give out an account password!).
+Port note: the server listens on <code>8888</code> by default; <code>18888</code> in the examples is a host port mapping set in <code>docker-compose.yml</code> for local testing convenience. For a direct production connection, use <code>8888</code>.</p></blockquote>
+<hr />
+<h2 id="1-comparing-the-two-access-methods">1. Comparing the two access methods<a class="h-anchor" href="#1-comparing-the-two-access-methods" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th></th><th><strong>MCP (stdio / HTTP <code>/api/mcp</code>)</strong></th><th><strong>REST API</strong></th></tr></thead><tbody><tr><td data-label="">Best for</td><td data-label="MCP (stdio / HTTP /api/mcp)">Claude Desktop / Cursor / OpenCode and other MCP-capable Agents</td><td data-label="REST API">Any script or Agent framework that can send HTTP</td></tr><tr><td data-label="">Handover</td><td data-label="MCP (stdio / HTTP /api/mcp)">Base URL + API Key (local <code>checkq-mcp.cjs</code>, or connect directly to <code>/api/mcp</code>)</td><td data-label="REST API">Base URL + API Key (one request header)</td></tr><tr><td data-label="">Semantics</td><td data-label="MCP (stdio / HTTP /api/mcp)">Ready-made tools (run check-in / rotate cookie / read logs…)</td><td data-label="REST API">You assemble REST paths yourself</td></tr><tr><td data-label="">Dependencies</td><td data-label="MCP (stdio / HTTP /api/mcp)">Node 18+ (this repo&#39;s <code>mcp/checkq-mcp.cjs</code>, zero dependencies)</td><td data-label="REST API">None</td></tr><tr><td data-label="">Recommendation</td><td data-label="MCP (stdio / HTTP /api/mcp)"><strong>Preferred</strong></td><td data-label="REST API">Use when you need fine-grained control</td></tr></tbody></table></div>
+<hr />
+<h2 id="2-what-to-give-the-agent-recommended-setup">2. What to give the Agent (recommended setup)<a class="h-anchor" href="#2-what-to-give-the-agent-recommended-setup" aria-label="Link to this section">#</a></h2>
+<h3 id="21-first-create-a-restricted-key-in-the-dashboard">2.1 First create a &quot;restricted&quot; Key in the dashboard<a class="h-anchor" href="#21-first-create-a-restricted-key-in-the-dashboard" aria-label="Link to this section">#</a></h3>
+<p>Settings → <strong>API Key</strong> → enter a name (e.g. &quot;Sign-in Agent&quot;) → check permissions:</p>
+<div class="table-wrap"><table><thead><tr><th>Permission</th><th>Meaning</th><th>Recommendation</th></tr></thead><tbody><tr><td data-label="Permission">Read-only</td><td data-label="Meaning">Can only view tasks, logs, statistics</td><td data-label="Recommendation">Check if you only need observation</td></tr><tr><td data-label="Permission"><strong>Runnable</strong></td><td data-label="Meaning">Can trigger task runs (= run the check-in)</td><td data-label="Recommendation"><strong>Required if the Agent must run check-ins</strong></td></tr><tr><td data-label="Permission">Writable</td><td data-label="Meaning">Can change variables / schedules / create tasks</td><td data-label="Recommendation">Check only if &quot;automatic cookie rotation&quot; is needed</td></tr></tbody></table></div>
+<blockquote><p>The plaintext is shown only once; the server stores only a sha256 digest; it can be revoked at any time.
+<strong>Do not give the Agent an account password</strong> (that would grant user management, 2FA, full backups, and more).</p></blockquote>
+<h3 id="22-mcp-access-recommended">2.2 MCP access (recommended)<a class="h-anchor" href="#22-mcp-access-recommended" aria-label="Link to this section">#</a></h3>
+<p>Put the following two lines into the Agent&#39;s MCP configuration (Claude Desktop&#39;s <code>claude_desktop_config.json</code>, Cursor&#39;s <code>mcp.json</code>, OpenCode&#39;s <code>opencode.json</code>):</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">json</span><button class="copy-btn" type="button" data-copy hidden>Copy</button></div><pre class="code" tabindex="0"><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;checkq&quot;: {
+      &quot;command&quot;: &quot;node&quot;,
+      &quot;args&quot;: [&quot;/absolute/path/CheckQ/mcp/checkq-mcp.cjs&quot;],
+      &quot;env&quot;: {
+        &quot;CHECKQ_URL&quot;: &quot;http://checkq.local:18888&quot;,
+        &quot;CHECKQ_API_KEY&quot;: &quot;cq_xxxxxxxxxxxxxxxxxxxx&quot;
+      }
+    }
+  }
+}</code></pre></div>
+<blockquote><p>You can use <code>CHECKQ_PASSWORD</code> instead of <code>CHECKQ_API_KEY</code> (it goes through the login flow), but this is <strong>not recommended for external Agents</strong>.</p></blockquote>
+<h3 id="23-ip-allowlist-blocklist-access-control">2.3 IP allowlist / blocklist (access control)<a class="h-anchor" href="#23-ip-allowlist-blocklist-access-control" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table><thead><tr><th>Capability</th><th>Location</th><th>Effect</th></tr></thead><tbody><tr><td data-label="Capability"><strong>Key-level allowlist</strong></td><td data-label="Location">Settings → API Key → &quot;Allowed IPs&quot;</td><td data-label="Effect">Only source IPs on the list may use this Key (CIDR supported, e.g. <code>192.168.1.0/24</code>); requests from elsewhere get 403</td></tr><tr><td data-label="Capability"><strong>Global IP blocklist</strong></td><td data-label="Location">Settings → Account Security → &quot;Access Control (IP Blocklist)&quot;</td><td data-label="Effect">Blocked IPs are denied <strong>both login and API Key access</strong> (same capability level as qinglong / qiandao blocklists)</td></tr></tbody></table></div>
+<blockquote><p>⚠️ With Docker port mapping, the container sees the gateway address (usually <code>172.17.0.1</code>) as the source IP, not the real client IP.
+IP lists therefore rely on <code>X-Forwarded-For</code>: CheckQ takes the first address in that header. Ask the caller (Agent / reverse proxy) to include it, or deploy with <code>--network host</code>.</p></blockquote>
+<h3 id="24-basic-api-if-you-dont-want-mcp">2.4 Basic API (if you don&#39;t want MCP)<a class="h-anchor" href="#24-basic-api-if-you-dont-want-mcp" aria-label="Link to this section">#</a></h3>
+<ul><li><code>GET /api</code> → API index (no login required): authentication methods, endpoint list, documentation location;</li><li><code>GET /api/openapi.json</code> → <strong>OpenAPI 3.1</strong> machine-readable description (no login required), so Agents can generate clients/SDKs automatically;</li><li>Full endpoint list: <code>docs/API.md</code> §0 and section 5 below.</li></ul>
+<h3 id="25-key-expiry-date">2.5 Key expiry date<a class="h-anchor" href="#25-key-expiry-date" aria-label="Link to this section">#</a></h3>
+<p>When generating a Key you can set an &quot;expiry date&quot;:</p>
+<ul><li>After expiry the Key <strong>automatically becomes invalid and is removed from the list</strong> (it is not left as a placeholder);</li><li>Calls after expiry return <code>401 {&quot;error&quot;:&quot;API Key 已过期并被回收（&lt;名称&gt;）&quot;,&quot;expired&quot;:true}</code>;</li><li>You can also click &quot;Revoke now&quot; to revoke it manually at any time.</li></ul>
+<h3 id="26-rest-access">2.6 REST access<a class="h-anchor" href="#26-rest-access" aria-label="Link to this section">#</a></h3>
+<p>Every request only needs one header:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" data-copy hidden>Copy</button></div><pre class="code" tabindex="0"><code class="language-bash">curl -H &quot;x-api-key: ***&quot; http://checkq.local:18888/api/flows</code></pre></div>
+<hr />
+<h2 id="3-what-agents-can-do-mcp-tool-list-22-tools">3. What Agents can do (MCP tool list, 22 tools)<a class="h-anchor" href="#3-what-agents-can-do-mcp-tool-list-22-tools" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Tool</th><th>Purpose</th><th>Required permission</th></tr></thead><tbody><tr><td data-label="Tool"><code>health</code></td><td data-label="Purpose">Connectivity/version self-check</td><td data-label="Required permission">Read-only</td></tr><tr><td data-label="Tool"><code>whoami</code></td><td data-label="Purpose">Current identity and permission self-check</td><td data-label="Required permission">Read-only</td></tr><tr><td data-label="Tool"><code>stats</code></td><td data-label="Purpose">Task count / runs today / success rate / next schedule</td><td data-label="Required permission">Read-only</td></tr><tr><td data-label="Tool"><code>notifications_list</code></td><td data-label="Purpose">In-site notifications (including unread)</td><td data-label="Required permission">Read-only</td></tr><tr><td data-label="Tool"><code>flows_list</code></td><td data-label="Purpose">List all tasks (cron / enabled / nextRunAt / last result)</td><td data-label="Required permission">Read-only</td></tr><tr><td data-label="Tool"><code>flow_get</code></td><td data-label="Purpose">Full task definition (nodes/vars/log/notify)</td><td data-label="Required permission">Read-only</td></tr><tr><td data-label="Tool"><code>flow_validate</code></td><td data-label="Purpose">Statically validate a flow definition (not persisted)</td><td data-label="Required permission">Read-only</td></tr><tr><td data-label="Tool"><code>flow_logs</code></td><td data-label="Purpose"><strong>Continuous log stream</strong> (human-readable logs across multiple runs, closest to the qinglong dashboard)</td><td data-label="Required permission">Read-only</td></tr><tr><td data-label="Tool"><code>runs_list</code> / <code>run_get</code></td><td data-label="Purpose">Run history / details of one run</td><td data-label="Required permission">Read-only</td></tr><tr><td data-label="Tool"><code>templates_list</code> / <code>template_get</code></td><td data-label="Purpose">Template list / template details (variable names and defaults)</td><td data-label="Required permission">Read-only</td></tr><tr><td data-label="Tool"><strong><code>flow_run</code></strong></td><td data-label="Purpose"><strong>Run a check-in once now</strong> (supports async <code>wait=false</code> and <code>debug</code>); returns status + summary + human-readable log</td><td data-label="Required permission">Runnable</td></tr><tr><td data-label="Tool"><code>run_cancel</code></td><td data-label="Purpose">Cancel a queued or running run</td><td data-label="Required permission">Runnable</td></tr><tr><td data-label="Tool"><code>flow_update_vars</code></td><td data-label="Purpose"><strong>Safely merge variables</strong> (rotate cookie / token / ua; pass <code>null</code> to delete; secrets are not echoed back)</td><td data-label="Required permission">Writable</td></tr><tr><td data-label="Tool"><code>flow_update</code></td><td data-label="Purpose">Change name/cron/timezone/jitter/enabled/note/group</td><td data-label="Required permission">Writable</td></tr><tr><td data-label="Tool"><code>flow_toggle</code></td><td data-label="Purpose">Enable/disable scheduled runs</td><td data-label="Required permission">Writable</td></tr><tr><td data-label="Tool"><code>flow_create</code></td><td data-label="Purpose">Create a task (can clone from a template)</td><td data-label="Required permission">Writable</td></tr><tr><td data-label="Tool"><code>flow_delete</code></td><td data-label="Purpose">Delete a task (irreversible; only issue to trusted Agents)</td><td data-label="Required permission">Writable (high risk)</td></tr><tr><td data-label="Tool"><code>flow_notify_test</code></td><td data-label="Purpose">Send a test notification to a configured channel</td><td data-label="Required permission">Writable</td></tr><tr><td data-label="Tool"><code>template_instantiate</code></td><td data-label="Purpose">Create a task from a template</td><td data-label="Required permission">Writable</td></tr><tr><td data-label="Tool"><code>import_curl</code></td><td data-label="Purpose">Parse a cURL command into http node config (not persisted)</td><td data-label="Required permission">Read-only</td></tr></tbody></table></div>
+<blockquote><p><strong>Deliberately not provided</strong>: deleting templates, changing account passwords, exporting a full backup with credentials — to prevent Agents from accidentally deleting or exceeding their authority. <code>flow_delete</code> is provided but the <code>Writable</code> scope should only be issued in controlled scenarios.</p></blockquote>
+<hr />
+<h2 id="4-typical-external-agent-workflow">4. Typical external Agent workflow<a class="h-anchor" href="#4-typical-external-agent-workflow" aria-label="Link to this section">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy hidden>Copy</button></div><pre class="code" tabindex="0"><code>① whoami / health          confirm connectivity and sufficient permissions
+② flows_list               find the target check-in task (name/cron/last result)
+③ flow_get                 inspect current config: is cron enabled, is there a cookie in vars
+④ flow_update_vars         cookie expired → replace with new { &quot;cookie&quot;: &quot;...&quot; }
+⑤ flow_run                 run once immediately
+⑥ flow_logs / run_get       read the human-readable log to confirm the result (success/failure reason)
+⑦ flow_toggle              enable/disable scheduling as needed after a successful run</code></pre></div>
+<p>Example request to the Agent (plain natural language is enough):</p>
+<blockquote><p>&quot;Use checkq MCP to find a check-in task, replace its cookie with <code>xxx</code>, run it once, and paste the last log entry for me.&quot;</p></blockquote>
+<hr />
+<h2 id="5-rest-endpoint-quick-reference-for-script-authors">5. REST endpoint quick reference (for script authors)<a class="h-anchor" href="#5-rest-endpoint-quick-reference-for-script-authors" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Need</th><th>Method</th><th>Path</th><th>Body</th></tr></thead><tbody><tr><td data-label="Need">List tasks</td><td data-label="Method">GET</td><td data-label="Path"><code>/api/flows</code></td><td data-label="Body">—</td></tr><tr><td data-label="Need">Task details</td><td data-label="Method">GET</td><td data-label="Path"><code>/api/flows/:id</code></td><td data-label="Body">—</td></tr><tr><td data-label="Need"><strong>Run once</strong></td><td data-label="Method">POST</td><td data-label="Path"><code>/api/flows/:id/run</code></td><td data-label="Body"><code>{}</code></td></tr><tr><td data-label="Need"><strong>Continuous log stream</strong></td><td data-label="Method">GET</td><td data-label="Path"><code>/api/flows/:id/logs?limit=200</code></td><td data-label="Body">—</td></tr><tr><td data-label="Need"><strong>Replace variables</strong></td><td data-label="Method">PUT</td><td data-label="Path"><code>/api/flows/:id</code></td><td data-label="Body"><code>{&quot;vars&quot;:{&quot;cookie&quot;:&quot;...&quot;}}</code></td></tr><tr><td data-label="Need">Change schedule</td><td data-label="Method">PUT</td><td data-label="Path"><code>/api/flows/:id</code></td><td data-label="Body"><code>{&quot;cron&quot;:&quot;13 0 * * *&quot;,&quot;enabled&quot;:true}</code></td></tr><tr><td data-label="Need">Run history</td><td data-label="Method">GET</td><td data-label="Path"><code>/api/runs?flowId=&lt;id&gt;&amp;limit=30</code></td><td data-label="Body">—</td></tr><tr><td data-label="Need">Details of one run</td><td data-label="Method">GET</td><td data-label="Path"><code>/api/runs/:id</code></td><td data-label="Body">—</td></tr><tr><td data-label="Need">Template list</td><td data-label="Method">GET</td><td data-label="Path"><code>/api/templates</code></td><td data-label="Body">—</td></tr><tr><td data-label="Need">Create task from template</td><td data-label="Method">POST</td><td data-label="Path"><code>/api/templates/:id/instantiate</code></td><td data-label="Body"><code>{&quot;name&quot;:&quot;...&quot;,&quot;vars&quot;:{}}</code></td></tr><tr><td data-label="Need">Test notification</td><td data-label="Method">POST</td><td data-label="Path"><code>/api/flows/:id/notify-test</code></td><td data-label="Body"><code>{}</code></td></tr><tr><td data-label="Need">System statistics</td><td data-label="Method">GET</td><td data-label="Path"><code>/api/system/stats</code></td><td data-label="Body">—</td></tr><tr><td data-label="Need">In-site notifications</td><td data-label="Method">GET</td><td data-label="Path"><code>/api/notifications</code></td><td data-label="Body">—</td></tr></tbody></table></div>
+<p>Full reference: <code>docs/API.md</code>; MCP documentation: <code>docs/MCP.md</code>.</p>
+<hr />
+<h2 id="6-security-boundaries-can-be-included-in-the-agent-prompt">6. Security boundaries (can be included in the Agent prompt)<a class="h-anchor" href="#6-security-boundaries-can-be-included-in-the-agent-prompt" aria-label="Link to this section">#</a></h2>
+<ul><li>Access is only through the API Key; <strong>without an account password there is no access to user management, 2FA, or full backups</strong>;</li><li>Task credentials are stored encrypted. When a Key without <code>secrets</code> reads/saves tasks and templates, clones a task or creates one from a template, the returned definition is redacted. Task and template lists also mask names, descriptions, notes, and known credentials in recent run conclusions. The same rules apply when generating cURL; legacy single Keys are treated as having no <code>secrets</code>.</li><li>When a Key without <code>secrets</code> starts a run, both normal responses and SSE events mask known credentials. When reading run history, details, or continuous logs, CheckQ redacts again using the current task configuration plus historical requests and responses. HAR exports are checked as well. Run records whose owning task no longer exists are only available to callers with full task scope. Natural-language descriptions submitted to models should avoid containing credentials.</li><li>Keys can be revoked at any time in &quot;Settings → API Key&quot;.</li><li>Assign external Agents a &quot;Read-only + Runnable&quot; Key bound to specific tasks. After reviewing flows with real credentials, set allowed request origins in the HTTP node&#39;s &quot;Advanced Options&quot;. The executor checks the rendered target protocol, host, and port. A write Key without <code>secrets</code> cannot remove existing bindings.</li><li>A Key without <code>secrets</code> may edit credential-free drafts and may change fields such as the name or notes of protected tasks. Changes to nodes, edges, variables, notifications, logs, or template bindings involving tasks, templates, or derived tasks that already contain credentials require a CheckQ login session or a write Key explicitly granted <code>secrets</code>. Marketplace overlay updates are checked against derived tasks as well. Credential detection follows the definition-redaction rules.</li><li>Production is LAN HTTP, so credentials are plaintext on the wire — if the Agent and CheckQ are separated by an untrusted network, put an HTTPS reverse proxy in front first.</li></ul>
+<hr />
+<h2 id="7-faq">7. FAQ<a class="h-anchor" href="#7-faq" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>Symptom</th><th>Cause / Fix</th></tr></thead><tbody><tr><td data-label="Symptom">Agent reports <code>未登录</code> (401)</td><td data-label="Cause / Fix">Wrong or revoked Key; or the base URL includes the wrong path</td></tr><tr><td data-label="Symptom">Agent reports <code>API Key 权限不足：需要 run</code></td><td data-label="Cause / Fix">Key has only &quot;Read-only&quot; checked → also check &quot;Runnable&quot;</td></tr><tr><td data-label="Symptom">Agent can run but cannot see logs</td><td data-label="Cause / Fix">Use <code>flow_logs</code> (not <code>flow_get</code>, which returns the configuration)</td></tr><tr><td data-label="Symptom">Agent replaced the cookie but it had no effect</td><td data-label="Cause / Fix">The variable name must match (<code>cookie</code> / <code>wbToken</code> / <code>ua</code>); confirm with <code>flow_get</code></td></tr><tr><td data-label="Symptom">Want to know a task&#39;s last result</td><td data-label="Cause / Fix"><code>flows_list</code> includes <code>lastRun</code>; or use <code>runs_list</code></td></tr><tr><td data-label="Symptom">Want the Agent to receive notifications too</td><td data-label="Cause / Fix">Add <code>inbox</code> to the task&#39;s &quot;Notification channels&quot; (in-site notifications, zero dependencies)</td></tr></tbody></table></div>
+    </article>
+<nav class="pager" aria-label="Docs">
+<a class="pager-link prev" href="./reference-mcp.html" rel="prev"><span class="dir">← Previous</span><span class="ttl">MCP tools</span></a><a class="pager-link next" href="./reference-security.html" rel="next"><span class="dir">Next →</span><span class="ttl">Security notes</span></a>
+</nav>
+    <footer class="site-foot" role="contentinfo">
+      <div class="foot-grid">
+        <div class="foot-about">
+          <a class="foot-logo" href="./index.html"><img src="../assets/brand/checkq-mark.svg" width="22" height="22" alt="" /><span>Check<em>Q</em></span></a>
+          <p>Open-source visual HTTP automation engine. This site covers framework capabilities only — no sign-in scripts, site rules or account data.</p>
+        </div>
+        <div class="foot-links">
+          <p class="foot-title">Project</p>
+          <ul>
+            <li><a href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/releases" target="_blank" rel="noopener noreferrer">Releases</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/blob/main/docs/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a></li>
+          </ul>
+        </div>
+        <div class="foot-links">
+          <p class="foot-title">Docs</p>
+          <ul>
+            <li><a href="./quickstart.html">Quick start</a></li>
+            <li><a href="./reference-api.html">API reference</a></li>
+            <li><a href="./reference-mcp.html">MCP tools</a></li>
+            <li><a href="./faq.html">FAQ</a></li>
+            <li><a href="./changelog.html">Changelog</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-meta">
+        <p>v0.6.6 · built 2026-12-08 03:37 UTC · by <code>tools/build-wiki.cjs</code> from <code>docs/</code> and built-in pages</p>
+        <p><a class="to-top" href="#top">↑ Back to top</a></p>
+      </div>
+    </footer>
+  </main>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

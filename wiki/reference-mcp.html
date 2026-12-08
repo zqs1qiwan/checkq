@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-mode="dark" data-base="./">
+<html lang="zh-CN" data-mode="dark" data-base="./" data-search="./search-index.json">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -28,20 +28,19 @@
 <link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png" />
 <link rel="stylesheet" href="./assets/style.css" />
 <link rel="sitemap" type="application/xml" href="https://zqs1qiwan.github.io/checkq/sitemap.xml" />
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zqs1qiwan.github.io/checkq/#website","url":"https://zqs1qiwan.github.io/checkq/","name":"CheckQ 文档","inLanguage":"zh-CN","description":"CheckQ 是开源的可视化 HTTP 自动化流程引擎：积木式流程、调度与失败重试、日志与通知、模板联动、REST API 与 MCP。","publisher":{"@type":"Organization","name":"CheckQ","url":"https://github.com/zqs1qiwan/checkq","logo":{"@type":"ImageObject","url":"https://zqs1qiwan.github.io/checkq/assets/brand/checkq-mark.svg","width":120,"height":120}}},{"@type":"TechArticle","@id":"https://zqs1qiwan.github.io/checkq/reference-mcp.html#article","headline":"MCP 工具","name":"MCP 工具","description":"CheckQ MCP 服务（stdio 与 HTTP /api/mcp）的 22 个工具清单、参数说明与客户端接入方式。","url":"https://zqs1qiwan.github.io/checkq/reference-mcp.html","mainEntityOfPage":"https://zqs1qiwan.github.io/checkq/reference-mcp.html","inLanguage":"zh-CN","dateModified":"2026-11-27","isPartOf":{"@id":"https://zqs1qiwan.github.io/checkq/#website"},"image":"https://zqs1qiwan.github.io/checkq/assets/social-preview.png","publisher":{"@type":"Organization","name":"CheckQ","url":"https://github.com/zqs1qiwan/checkq"}}]}</script>
-<script>(function(){try{var k='checkq-wiki-theme';var s=window.localStorage.getItem(k);var m=(s==='light'||s==='dark')?s:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');document.documentElement.setAttribute('data-mode',m);}catch(e){}document.documentElement.classList.add('js');})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zqs1qiwan.github.io/checkq/#website","url":"https://zqs1qiwan.github.io/checkq/","name":"CheckQ 文档","inLanguage":"zh-CN","description":"CheckQ 是开源的可视化 HTTP 自动化流程引擎：积木式流程、调度与失败重试、日志与通知、模板联动、REST API 与 MCP。","publisher":{"@type":"Organization","name":"CheckQ","url":"https://github.com/zqs1qiwan/checkq","logo":{"@type":"ImageObject","url":"https://zqs1qiwan.github.io/checkq/assets/brand/checkq-mark.svg","width":120,"height":120}}},{"@type":"TechArticle","@id":"https://zqs1qiwan.github.io/checkq/reference-mcp.html#article","headline":"MCP 工具","name":"MCP 工具","description":"CheckQ MCP 服务（stdio 与 HTTP /api/mcp）的 22 个工具清单、参数说明与客户端接入方式。","url":"https://zqs1qiwan.github.io/checkq/reference-mcp.html","mainEntityOfPage":"https://zqs1qiwan.github.io/checkq/reference-mcp.html","inLanguage":"zh-CN","dateModified":"2026-12-08","isPartOf":{"@id":"https://zqs1qiwan.github.io/checkq/#website"},"image":"https://zqs1qiwan.github.io/checkq/assets/social-preview.png","publisher":{"@type":"Organization","name":"CheckQ 文档","url":"https://github.com/zqs1qiwan/checkq"}}]}</script>
+<script>(function(){try{var k='checkq-wiki-theme';var s=window.localStorage.getItem(k);var m=(s==='light'||s==='dark')?s:'dark';document.documentElement.setAttribute('data-mode',m);}catch(e){}document.documentElement.classList.add('js');})();</script>
 <noscript><style>.copy-btn,.search{display:none !important}</style></noscript>
 </head>
 <body id="top">
 <a class="skip-link" href="#main">跳到正文</a>
 <header class="topbar">
-  <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="打开文档导航">
+  <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="文档">
     <svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
   </button>
   <a class="brand" href="./index.html">
     <img class="brand-mark" src="./assets/brand/checkq-mark.svg" width="26" height="26" alt="" />
     <span class="brand-word">Check<em>Q</em></span>
-    <span class="brand-ver">v0.6.6</span>
   </a>
   <span class="topbar-title">文档</span>
   <div class="topbar-links">
@@ -52,6 +51,7 @@
     <svg class="ico ico-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
     <svg class="ico ico-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
   </button>
+  <a class="lang-toggle" id="lang-toggle" href="./en/reference-mcp.html" aria-label="Switch to English" title="Switch to English">EN</a>
 </header>
 <div class="shell">
   <aside class="sidenav" id="sidenav" aria-label="文档导航">
@@ -60,7 +60,7 @@
         <label class="sr-only" for="search">搜索文档</label>
         <input id="search" class="search-input" type="search" placeholder="搜索文档…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-haspopup="listbox" />
         <kbd class="search-hint" aria-hidden="true">/</kbd>
-        <div class="search-results" id="results" role="listbox" aria-label="搜索结果" hidden></div>
+        <div class="search-results" id="results" role="listbox" aria-label="搜索文档" hidden></div>
         <p class="sr-only" id="search-status" role="status" aria-live="polite"></p>
       </div>
       <nav class="sidenav-nav" aria-label="文档页面">
@@ -72,7 +72,15 @@
 <a class="nav-link" href="./deploy.html">部署与备份<em>Docker、数据目录、备份恢复</em></a>
 <p class="nav-group">参考</p><a class="nav-link" href="./api.html">API 与 MCP<em>给外部程序 / Agent 用的接口</em></a>
 <a class="nav-link" href="./reference-api.html">API 参考<em>全部端点</em></a>
-<a class="nav-link is-active" href="./reference-mcp.html" aria-current="page">MCP 工具<em>工具清单与接入</em></a>
+<a class="nav-link is-active" href="./reference-mcp.html" aria-current="page">MCP 工具<em>工具清单与接入</em></a><div class="sidenav-subitems"><a class="sidenav-subitem" href="#1-快速启动" data-sec="1-快速启动">1. 快速启动</a>
+<a class="sidenav-subitem" href="#2-环境变量" data-sec="2-环境变量">2. 环境变量</a>
+<a class="sidenav-subitem" href="#25-鉴权方式给外部-agent-用" data-sec="25-鉴权方式给外部-agent-用">2.5 鉴权方式（给外部 Agent 用）</a>
+<a class="sidenav-subitem" href="#3-工具定义20-个" data-sec="3-工具定义20-个">3. 工具定义（20 个）</a>
+<a class="sidenav-subitem" href="#4-json-rpc-示例" data-sec="4-json-rpc-示例">4. JSON-RPC 示例</a>
+<a class="sidenav-subitem" href="#5-agent-接入模式dogfood" data-sec="5-agent-接入模式dogfood">5. Agent 接入模式（dogfood）</a>
+<a class="sidenav-subitem" href="#6-安全" data-sec="6-安全">6. 安全</a>
+<a class="sidenav-subitem" href="#7-客户端配置示例" data-sec="7-客户端配置示例">7. 客户端配置示例</a>
+<a class="sidenav-subitem" href="#8-扩展工具" data-sec="8-扩展工具">8. 扩展工具</a></div>
 <a class="nav-link" href="./reference-agent.html">Agent 接入指南<em>给外部 Agent 什么</em></a>
 <a class="nav-link" href="./reference-security.html">安全说明<em>威胁与防护全表</em></a>
 <p class="nav-group">更多</p><a class="nav-link" href="./faq.html">常见问题<em>排障速查</em></a>
@@ -80,32 +88,16 @@
       </nav>
       <div class="sidenav-foot">
         <a href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
-        <a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">反馈问题</a>
+        <a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a>
       </div>
     </div>
   </aside>
   <div class="scrim" id="scrim" hidden></div>
   <main class="main" id="main" tabindex="-1">
-    <nav class="crumbs" aria-label="面包屑"><a href="./index.html">文档</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">MCP 工具</span></nav>
-    <details class="toc-mobile">
-<summary>本页目录</summary>
-<nav class="toc-nav toc-nav-mobile" aria-label="本页目录"><p class="toc-title">本页目录</p>
-<a class="toc-l2" href="#1-快速启动">1. 快速启动</a>
-<a class="toc-l2" href="#2-环境变量">2. 环境变量</a>
-<a class="toc-l2" href="#25-鉴权方式给外部-agent-用">2.5 鉴权方式（给外部 Agent 用）</a>
-<a class="toc-l2" href="#3-工具定义20-个">3. 工具定义（20 个）</a>
-<a class="toc-l2" href="#4-json-rpc-示例">4. JSON-RPC 示例</a>
-<a class="toc-l2" href="#5-agent-接入模式dogfood">5. Agent 接入模式（dogfood）</a>
-<a class="toc-l2" href="#6-安全">6. 安全</a>
-<a class="toc-l2" href="#7-客户端配置示例">7. 客户端配置示例</a>
-<a class="toc-l3" href="#claude-desktop-claude_desktop_configjson">Claude Desktop (claude_desktop_config.json)</a>
-<a class="toc-l3" href="#cursor-opencode">Cursor / OpenCode</a>
-<a class="toc-l2" href="#8-扩展工具">8. 扩展工具</a>
-</nav>
-</details>
+    <nav class="crumbs" aria-label="文档"><a href="./index.html">文档</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">MCP 工具</span></nav>
     <article class="doc">
 <h1 id="checkq-mcp-server-ai-ready-接入指南">CheckQ MCP Server — AI-ready 接入指南<a class="h-anchor" href="#checkq-mcp-server-ai-ready-接入指南" aria-label="本节永久链接">#</a></h1>
-<p class="doc-meta"><span>v0.6.6</span><span>更新于 2026-11-27</span><a class="edit-link" href="https://github.com/zqs1qiwan/checkq/edit/main/docs/MCP.md" target="_blank" rel="noopener noreferrer">在 GitHub 编辑此页 ↗</a></p>
+<p class="doc-meta"><span>v0.6.6</span><span>更新于 2026-12-08</span><a class="edit-link" href="https://github.com/zqs1qiwan/checkq/edit/main/docs/MCP.md" target="_blank" rel="noopener noreferrer">在 GitHub 编辑此页 ↗</a></p>
 <blockquote><p>MCP (Model Context Protocol) 服务端：<code>mcp/checkq-mcp.cjs</code>，零依赖，Node 18+，stdio JSON-RPC 2.0。
 任何支持 MCP 的 Agent（Claude Desktop / Cursor / OpenCode / 自研 Agent）都能直接接入。
 端口口径：服务端默认监听 <code>8888</code>；下文示例的 <code>18888</code> 是 <code>docker-compose.yml</code> 为本地测试方便设的宿主映射，生产直连请用 <code>8888</code>。</p></blockquote>
@@ -114,11 +106,11 @@
 export CHECKQ_PASSWORD=&quot;your-password&quot;          # 或 CHECKQ_API_KEY
 node mcp/checkq-mcp.cjs</code></pre></div>
 <h2 id="2-环境变量">2. 环境变量<a class="h-anchor" href="#2-环境变量" aria-label="本节永久链接">#</a></h2>
-<div class="table-wrap"><table><thead><tr><th>变量</th><th>必填</th><th>说明</th></tr></thead><tbody><tr><td>CHECKQ_URL</td><td>✅</td><td>CheckQ 基址（无尾斜杠）</td></tr><tr><td>CHECKQ_USERNAME</td><td>可选</td><td>用户名（多账号密码登录时使用）</td></tr><tr><td>CHECKQ_PASSWORD</td><td>二选一</td><td>登录密码（服务端会换 cookie，401 自动重登）</td></tr><tr><td>CHECKQ_API_KEY</td><td>二选一</td><td>X-API-Key（推荐，免登录、免会话过期；也可直接直连 <code>POST /api/mcp</code>）</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>变量</th><th>必填</th><th>说明</th></tr></thead><tbody><tr><td data-label="变量">CHECKQ_URL</td><td data-label="必填">✅</td><td data-label="说明">CheckQ 基址（无尾斜杠）</td></tr><tr><td data-label="变量">CHECKQ_USERNAME</td><td data-label="必填">可选</td><td data-label="说明">用户名（多账号密码登录时使用）</td></tr><tr><td data-label="变量">CHECKQ_PASSWORD</td><td data-label="必填">二选一</td><td data-label="说明">登录密码（服务端会换 cookie，401 自动重登）</td></tr><tr><td data-label="变量">CHECKQ_API_KEY</td><td data-label="必填">二选一</td><td data-label="说明">X-API-Key（推荐，免登录、免会话过期；也可直接直连 <code>POST /api/mcp</code>）</td></tr></tbody></table></div>
 <h2 id="25-鉴权方式给外部-agent-用">2.5 鉴权方式（给外部 Agent 用）<a class="h-anchor" href="#25-鉴权方式给外部-agent-用" aria-label="本节永久链接">#</a></h2>
 <ul><li>推荐 <code>CHECKQ_API_KEY</code>：面板「设置 → API Key」生成，<strong>可按作用域发放</strong>（只读 / 可运行 / 可修改）；</li><li>也支持 <code>CHECKQ_PASSWORD</code>（走登录流程）—— <strong>不要把账号密码给外部 Agent</strong>；</li><li>只读 Key 调用运行类工具会返回 403「API Key 权限不足：需要 run」；</li><li>详见 <code>docs/AGENT-ACCESS.md</code>。</li></ul>
 <h2 id="3-工具定义20-个">3. 工具定义（20 个）<a class="h-anchor" href="#3-工具定义20-个" aria-label="本节永久链接">#</a></h2>
-<div class="table-wrap"><table><thead><tr><th>工具</th><th>参数</th><th>说明</th></tr></thead><tbody><tr><td>health</td><td>{}</td><td>健康检查</td></tr><tr><td>flows_list</td><td>{}</td><td>列出所有任务（含 cron/enabled/nextRunAt）</td></tr><tr><td>flow_get</td><td>{ id }</td><td>读取任务完整定义（nodes/edges/vars/log）</td></tr><tr><td>flow_run</td><td>{ id, wait?, debug? }</td><td>运行任务（<code>wait=false</code> 异步排队）并返回日志 + 摘要</td></tr><tr><td>flow_validate</td><td>{ name?, nodes, edges? }</td><td>静态校验流程定义（节点/连线/允许请求源，不落库）</td></tr><tr><td>flow_update_vars</td><td>{ id, vars }</td><td>安全合并任务变量（走 <code>PATCH /api/flows/:id/vars</code>，不回显明文）</td></tr><tr><td>runs_list</td><td>{ flowId, limit? }</td><td>历史运行记录</td></tr><tr><td>run_get</td><td>{ id }</td><td>单次运行完整日志与变量快照</td></tr><tr><td>run_cancel</td><td>{ id }</td><td>取消排队或运行中的一次运行（需要 <code>run</code> 作用域）</td></tr><tr><td>templates_list</td><td>{}</td><td>模板列表</td></tr><tr><td>stats</td><td>{}</td><td>运维健康统计</td></tr><tr><td>notifications_list</td><td>{ limit? }</td><td>站内通知列表（含未读数）</td></tr><tr><td>whoami</td><td>{}</td><td>当前身份与权限自检</td></tr><tr><td>flow_logs</td><td>{ id, limit?, before? }</td><td>连续日志流（多次运行的人话日志）</td></tr><tr><td>flow_update</td><td>{ id, name?, cron?, timezone?, jitterMinutes?, enabled?, note?, group? }</td><td>改任务基础配置</td></tr><tr><td>flow_toggle</td><td>{ id, enabled }</td><td>启用/停用定时调度</td></tr><tr><td>flow_create</td><td>{ name, cron?, vars?, templateId?, enabled? }</td><td>新建任务（可从模板克隆）</td></tr><tr><td>flow_delete</td><td>{ id }</td><td>删除任务（不可恢复；需要 write 作用域）</td></tr><tr><td>flow_notify_test</td><td>{ id }</td><td>向已配置渠道发测试通知</td></tr><tr><td>template_get</td><td>{ id }</td><td>模板详情（变量名与默认值）</td></tr><tr><td>template_instantiate</td><td>{ id, name?, vars?, note? }</td><td>从模板创建任务</td></tr><tr><td>import_curl</td><td>{ command }</td><td>把 cURL 命令解析为 http 节点配置（不创建任务）</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>工具</th><th>参数</th><th>说明</th></tr></thead><tbody><tr><td data-label="工具">health</td><td data-label="参数">{}</td><td data-label="说明">健康检查</td></tr><tr><td data-label="工具">flows_list</td><td data-label="参数">{}</td><td data-label="说明">列出所有任务（含 cron/enabled/nextRunAt）</td></tr><tr><td data-label="工具">flow_get</td><td data-label="参数">{ id }</td><td data-label="说明">读取任务完整定义（nodes/edges/vars/log）</td></tr><tr><td data-label="工具">flow_run</td><td data-label="参数">{ id, wait?, debug? }</td><td data-label="说明">运行任务（<code>wait=false</code> 异步排队）并返回日志 + 摘要</td></tr><tr><td data-label="工具">flow_validate</td><td data-label="参数">{ name?, nodes, edges? }</td><td data-label="说明">静态校验流程定义（节点/连线/允许请求源，不落库）</td></tr><tr><td data-label="工具">flow_update_vars</td><td data-label="参数">{ id, vars }</td><td data-label="说明">安全合并任务变量（走 <code>PATCH /api/flows/:id/vars</code>，不回显明文）</td></tr><tr><td data-label="工具">runs_list</td><td data-label="参数">{ flowId, limit? }</td><td data-label="说明">历史运行记录</td></tr><tr><td data-label="工具">run_get</td><td data-label="参数">{ id }</td><td data-label="说明">单次运行完整日志与变量快照</td></tr><tr><td data-label="工具">run_cancel</td><td data-label="参数">{ id }</td><td data-label="说明">取消排队或运行中的一次运行（需要 <code>run</code> 作用域）</td></tr><tr><td data-label="工具">templates_list</td><td data-label="参数">{}</td><td data-label="说明">模板列表</td></tr><tr><td data-label="工具">stats</td><td data-label="参数">{}</td><td data-label="说明">运维健康统计</td></tr><tr><td data-label="工具">notifications_list</td><td data-label="参数">{ limit? }</td><td data-label="说明">站内通知列表（含未读数）</td></tr><tr><td data-label="工具">whoami</td><td data-label="参数">{}</td><td data-label="说明">当前身份与权限自检</td></tr><tr><td data-label="工具">flow_logs</td><td data-label="参数">{ id, limit?, before? }</td><td data-label="说明">连续日志流（多次运行的人话日志）</td></tr><tr><td data-label="工具">flow_update</td><td data-label="参数">{ id, name?, cron?, timezone?, jitterMinutes?, enabled?, note?, group? }</td><td data-label="说明">改任务基础配置</td></tr><tr><td data-label="工具">flow_toggle</td><td data-label="参数">{ id, enabled }</td><td data-label="说明">启用/停用定时调度</td></tr><tr><td data-label="工具">flow_create</td><td data-label="参数">{ name, cron?, vars?, templateId?, enabled? }</td><td data-label="说明">新建任务（可从模板克隆）</td></tr><tr><td data-label="工具">flow_delete</td><td data-label="参数">{ id }</td><td data-label="说明">删除任务（不可恢复；需要 write 作用域）</td></tr><tr><td data-label="工具">flow_notify_test</td><td data-label="参数">{ id }</td><td data-label="说明">向已配置渠道发测试通知</td></tr><tr><td data-label="工具">template_get</td><td data-label="参数">{ id }</td><td data-label="说明">模板详情（变量名与默认值）</td></tr><tr><td data-label="工具">template_instantiate</td><td data-label="参数">{ id, name?, vars?, note? }</td><td data-label="说明">从模板创建任务</td></tr><tr><td data-label="工具">import_curl</td><td data-label="参数">{ command }</td><td data-label="说明">把 cURL 命令解析为 http 节点配置（不创建任务）</td></tr></tbody></table></div>
 <h2 id="4-json-rpc-示例">4. JSON-RPC 示例<a class="h-anchor" href="#4-json-rpc-示例" aria-label="本节永久链接">#</a></h2>
 <div class="code-block"><div class="code-head"><span class="code-lang">jsonc</span><button class="copy-btn" type="button" data-copy hidden>复制</button></div><pre class="code" tabindex="0"><code class="language-jsonc">// initialize
 {&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2024-11-05&quot;,&quot;capabilities&quot;:{}}}
@@ -150,7 +142,7 @@ node mcp/checkq-mcp.cjs</code></pre></div>
 <h2 id="8-扩展工具">8. 扩展工具<a class="h-anchor" href="#8-扩展工具" aria-label="本节永久链接">#</a></h2>
 <p>当前文档列出的 20 个工具均已实现；后续可评估：<code>flow_clone</code>、<code>flow_export</code>、<code>template_export</code>、<code>batch_run</code> 等。新增工具必须同时更新本节与 <code>tools/project-audit.cjs</code> 的对照检查。</p>
     </article>
-<nav class="pager" aria-label="页面翻页">
+<nav class="pager" aria-label="文档">
 <a class="pager-link prev" href="./reference-api.html" rel="prev"><span class="dir">← 上一页</span><span class="ttl">API 参考</span></a><a class="pager-link next" href="./reference-agent.html" rel="next"><span class="dir">下一页 →</span><span class="ttl">Agent 接入指南</span></a>
 </nav>
     <footer class="site-foot" role="contentinfo">
@@ -181,26 +173,11 @@ node mcp/checkq-mcp.cjs</code></pre></div>
         </div>
       </div>
       <div class="foot-meta">
-        <p>v0.6.6 · 生成于 2026-11-27 14:39 UTC · 由 <code>tools/build-wiki.cjs</code> 从 <code>docs/</code> 与内置页面生成</p>
+        <p>v0.6.6 · 生成于 2026-12-08 03:37 UTC · 由 <code>tools/build-wiki.cjs</code> 从 <code>docs/</code> 与内置页面生成</p>
         <p><a class="to-top" href="#top">↑ 返回顶部</a></p>
       </div>
     </footer>
   </main>
-  <aside class="toc-col" aria-label="本页目录">
-<nav class="toc-nav" aria-label="本页目录"><p class="toc-title">本页目录</p>
-<a class="toc-l2" href="#1-快速启动">1. 快速启动</a>
-<a class="toc-l2" href="#2-环境变量">2. 环境变量</a>
-<a class="toc-l2" href="#25-鉴权方式给外部-agent-用">2.5 鉴权方式（给外部 Agent 用）</a>
-<a class="toc-l2" href="#3-工具定义20-个">3. 工具定义（20 个）</a>
-<a class="toc-l2" href="#4-json-rpc-示例">4. JSON-RPC 示例</a>
-<a class="toc-l2" href="#5-agent-接入模式dogfood">5. Agent 接入模式（dogfood）</a>
-<a class="toc-l2" href="#6-安全">6. 安全</a>
-<a class="toc-l2" href="#7-客户端配置示例">7. 客户端配置示例</a>
-<a class="toc-l3" href="#claude-desktop-claude_desktop_configjson">Claude Desktop (claude_desktop_config.json)</a>
-<a class="toc-l3" href="#cursor-opencode">Cursor / OpenCode</a>
-<a class="toc-l2" href="#8-扩展工具">8. 扩展工具</a>
-</nav>
-</aside>
 </div>
 <script src="./assets/site.js" defer></script>
 </body>

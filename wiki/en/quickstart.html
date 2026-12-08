@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" data-mode="dark" data-base="../" data-search="./search-index.json">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark light" />
+<meta name="theme-color" content="#0b0e11" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#f3f5f6" media="(prefers-color-scheme: light)" />
+<title>Quick start · CheckQ Docs</title>
+<meta name="description" content="Get your first CheckQ task running in three steps: create, run once, then set scheduling and retries. Also covers notifications, templates and external Agent access." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://zqs1qiwan.github.io/checkq/en/quickstart.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="CheckQ Docs" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="Quick start · CheckQ Docs" />
+<meta property="og:description" content="Get your first CheckQ task running in three steps: create, run once, then set scheduling and retries. Also covers notifications, templates and external Agent access." />
+<meta property="og:url" content="https://zqs1qiwan.github.io/checkq/en/quickstart.html" />
+<meta property="og:image" content="https://zqs1qiwan.github.io/checkq/assets/social-preview.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="640" />
+<meta property="og:image:alt" content="CheckQ Docs — open-source visual HTTP automation engine" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Quick start · CheckQ Docs" />
+<meta name="twitter:description" content="Get your first CheckQ task running in three steps: create, run once, then set scheduling and retries. Also covers notifications, templates and external Agent access." />
+<meta name="twitter:image" content="https://zqs1qiwan.github.io/checkq/assets/social-preview.png" />
+<link rel="icon" href="../assets/brand/checkq-mark.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" />
+<link rel="stylesheet" href="../assets/style.css" />
+<link rel="sitemap" type="application/xml" href="https://zqs1qiwan.github.io/checkq/sitemap.xml" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zqs1qiwan.github.io/checkq/#website","url":"https://zqs1qiwan.github.io/checkq/","name":"CheckQ Docs","inLanguage":"en","description":"CheckQ 是开源的可视化 HTTP 自动化流程引擎：积木式流程、调度与失败重试、日志与通知、模板联动、REST API 与 MCP。","publisher":{"@type":"Organization","name":"CheckQ","url":"https://github.com/zqs1qiwan/checkq","logo":{"@type":"ImageObject","url":"https://zqs1qiwan.github.io/checkq/assets/brand/checkq-mark.svg","width":120,"height":120}}},{"@type":"TechArticle","@id":"https://zqs1qiwan.github.io/checkq/en/quickstart.html#article","headline":"Quick start","name":"Quick start","description":"Get your first CheckQ task running in three steps: create, run once, then set scheduling and retries. Also covers notifications, templates and external Agent access.","url":"https://zqs1qiwan.github.io/checkq/en/quickstart.html","mainEntityOfPage":"https://zqs1qiwan.github.io/checkq/en/quickstart.html","inLanguage":"en","dateModified":"2026-12-08","isPartOf":{"@id":"https://zqs1qiwan.github.io/checkq/#website"},"image":"https://zqs1qiwan.github.io/checkq/assets/social-preview.png","publisher":{"@type":"Organization","name":"CheckQ Docs","url":"https://github.com/zqs1qiwan/checkq"}}]}</script>
+<script>(function(){try{var k='checkq-wiki-theme';var s=window.localStorage.getItem(k);var m=(s==='light'||s==='dark')?s:'dark';document.documentElement.setAttribute('data-mode',m);}catch(e){}document.documentElement.classList.add('js');})();</script>
+<noscript><style>.copy-btn,.search{display:none !important}</style></noscript>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="Docs">
+    <svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <a class="brand" href="./index.html">
+    <img class="brand-mark" src="../assets/brand/checkq-mark.svg" width="26" height="26" alt="" />
+    <span class="brand-word">Check<em>Q</em></span>
+  </a>
+  <span class="topbar-title">Docs</span>
+  <div class="topbar-links">
+    <a class="tb-link" href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="tb-link" href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+  </div>
+  <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle dark / light theme" title="Toggle dark / light theme">
+    <svg class="ico ico-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+    <svg class="ico ico-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+  </button>
+  <a class="lang-toggle" id="lang-toggle" href="../quickstart.html" aria-label="切换到简体中文" title="切换到简体中文">中</a>
+</header>
+<div class="shell">
+  <aside class="sidenav" id="sidenav" aria-label="文档导航">
+    <div class="sidenav-inner">
+      <div class="search">
+        <label class="sr-only" for="search">Search docs</label>
+        <input id="search" class="search-input" type="search" placeholder="Search docs…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-haspopup="listbox" />
+        <kbd class="search-hint" aria-hidden="true">/</kbd>
+        <div class="search-results" id="results" role="listbox" aria-label="Search docs" hidden></div>
+        <p class="sr-only" id="search-status" role="status" aria-live="polite"></p>
+      </div>
+      <nav class="sidenav-nav" aria-label="文档页面">
+<p class="nav-group">Get started</p><a class="nav-link" href="./index.html">Overview<em>What CheckQ does</em></a>
+<a class="nav-link is-active" href="./quickstart.html" aria-current="page">Quick start<em>Your first task in 3 steps</em></a><div class="sidenav-subitems"><a class="sidenav-subitem" href="#1-start-the-service" data-sec="1-start-the-service">1. Start the service</a>
+<a class="sidenav-subitem" href="#2-create-your-first-task" data-sec="2-create-your-first-task">2. Create your first task</a>
+<a class="sidenav-subitem" href="#3-make-success-and-failure-determinable" data-sec="3-make-success-and-failure-determinable">3. Make success and failure determinable</a>
+<a class="sidenav-subitem" href="#4-set-scheduling-and-retries" data-sec="4-set-scheduling-and-retries">4. Set scheduling and retries</a>
+<a class="sidenav-subitem" href="#5-configure-notifications" data-sec="5-configure-notifications">5. Configure notifications</a>
+<a class="sidenav-subitem" href="#6-save-as-a-template-optional" data-sec="6-save-as-a-template-optional">6. Save as a template (optional)</a>
+<a class="sidenav-subitem" href="#7-connect-an-external-agent-optional" data-sec="7-connect-an-external-agent-optional">7. Connect an external agent (optional)</a>
+<a class="sidenav-subitem" href="#8-next-steps" data-sec="8-next-steps">8. Next steps</a></div>
+<p class="nav-group">Usage</p><a class="nav-link" href="./tasks.html">Tasks &amp; flows<em>Nodes, variables, groups, scheduling, retries</em></a>
+<a class="nav-link" href="./logs.html">Logs &amp; notifications<em>Run records, streamed logs, channels</em></a>
+<a class="nav-link" href="./security.html">Accounts &amp; security<em>Multi-user, 2FA, credential protection</em></a>
+<a class="nav-link" href="./deploy.html">Deploy &amp; backup<em>Docker, data dir, backup and restore</em></a>
+<p class="nav-group">Reference</p><a class="nav-link" href="./api.html">API &amp; MCP<em>Endpoints for programs / agents</em></a>
+<a class="nav-link" href="./reference-api.html">API reference<em>All endpoints</em></a>
+<a class="nav-link" href="./reference-mcp.html">MCP tools<em>Tool list and client setup</em></a>
+<a class="nav-link" href="./reference-agent.html">Agent access guide<em>What external agents get</em></a>
+<a class="nav-link" href="./reference-security.html">Security notes<em>Threats and defenses</em></a>
+<p class="nav-group">More</p><a class="nav-link" href="./faq.html">FAQ<em>Troubleshooting quick reference</em></a>
+<a class="nav-link" href="./changelog.html">Changelog<em>Features and fixes</em></a>
+      </nav>
+      <div class="sidenav-foot">
+        <a href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+      </div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main class="main" id="main" tabindex="-1">
+    <nav class="crumbs" aria-label="Docs"><a href="./index.html">Docs</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">Quick start</span></nav>
+    <article class="doc">
+<h1 id="quick-start">Quick start<a class="h-anchor" href="#quick-start" aria-label="Link to this section">#</a></h1>
+<p class="doc-meta"><span>v0.6.6</span><span>Updated 2026-12-08</span><a class="edit-link" href="https://github.com/zqs1qiwan/checkq/edit/main/docs/wiki-src-en/quickstart.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></p>
+<p>Follow the steps below in order to go from an empty container to a task that runs automatically every day and notifies you on failure.</p>
+<h2 id="1-start-the-service">1. Start the service<a class="h-anchor" href="#1-start-the-service" aria-label="Link to this section">#</a></h2>
+<h3 id="docker-hub-image">Docker Hub image<a class="h-anchor" href="#docker-hub-image" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" data-copy hidden>Copy</button></div><pre class="code" tabindex="0"><code class="language-bash">docker pull zqs1qiwan/checkq:0.6.6
+docker run -d --name checkq --restart unless-stopped \
+  -p 18888:8888 \
+  -v &quot;$PWD/data:/data&quot; \
+  -e TZ=Asia/Shanghai \
+  -e ADMIN_PASSWORD=&#39;replace with your own strong password&#39; \
+  zqs1qiwan/checkq:0.6.6</code></pre></div>
+<p>Open <code>http://&lt;server IP&gt;:18888</code>. <code>latest</code> tracks the newest stable release; for production, pin a specific version and back up <code>data/</code> before upgrading.</p>
+<h3 id="docker-compose-build-from-source">Docker Compose (build from source)<a class="h-anchor" href="#docker-compose-build-from-source" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" data-copy hidden>Copy</button></div><pre class="code" tabindex="0"><code class="language-bash">git clone https://github.com/zqs1qiwan/checkq.git
+cd checkq
+export ADMIN_PASSWORD=&#39;replace with your own strong password&#39;
+docker compose up -d --build</code></pre></div>
+<p>The development compose maps <code>18888:8888</code>, and the production compose maps <code>8888:8888</code>. Both mount <code>./data:/data</code>.</p>
+<blockquote><p><code>ADMIN_PASSWORD</code> must be set on first start. If it is not set, the server generates a random password and prints it only once in the startup log. Change it right after logging in under &quot;Account Security&quot;.</p></blockquote>
+<h2 id="2-create-your-first-task">2. Create your first task<a class="h-anchor" href="#2-create-your-first-task" aria-label="Link to this section">#</a></h2>
+<ol><li>Top bar &quot;+ New&quot; → &quot;Blank flow&quot; (or &quot;Quick assemble&quot; to generate a draft from a one-line description).</li><li>Drag <code>HTTP request</code> in from the &quot;Blocks&quot; panel on the left, then drag in <code>Log</code>, and connect <code>HTTP request → success</code> to <code>Log</code>.</li><li>Click the HTTP node and fill in the URL, method, headers, and body; if login state is needed, fill in the Cookie first.</li><li>Click &quot;Run&quot; and check the status code and response in the log drawer.</li></ol>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" data-copy hidden>Copy</button></div><pre class="code" tabindex="0"><code class="language-text">HTTP request (GET https://example.com/api/checkin)
+  ├─ success → Log (check-in succeeded)
+  └─ failure → Log (check-in failed)</code></pre></div>
+<h2 id="3-make-success-and-failure-determinable">3. Make success and failure determinable<a class="h-anchor" href="#3-make-success-and-failure-determinable" aria-label="Link to this section">#</a></h2>
+<p>Sending a request alone is not enough; you also need to tell CheckQ what counts as success.</p>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Configuration</th><th>Example</th></tr></thead><tbody><tr><td data-label="Method">Status-code assertion</td><td data-label="Configuration">HTTP node → Assertion → Status code equals</td><td data-label="Example"><code>200</code></td></tr><tr><td data-label="Method">Regex assertion</td><td data-label="Configuration">Response body matches</td><td data-label="Example"><code>&quot;code&quot;:\s*0</code></td></tr><tr><td data-label="Method">Expression assertion</td><td data-label="Configuration"><code>expr</code> + <code>expect</code></td><td data-label="Example"><code>last.json.code</code> equals <code>0</code></td></tr><tr><td data-label="Method">Extract variable</td><td data-label="Configuration">Take a field from JSON / regex / response headers</td><td data-label="Example"><code>{{last.json.data.token}}</code></td></tr></tbody></table></div>
+<p>Only when all assertions pass does the flow take the <code>success</code> outlet; any failure takes <code>failed</code>. If nothing is connected to the <code>failed</code> outlet, the whole run is marked as failed.</p>
+<h2 id="4-set-scheduling-and-retries">4. Set scheduling and retries<a class="h-anchor" href="#4-set-scheduling-and-retries" aria-label="Link to this section">#</a></h2>
+<ol><li>Click &quot;Schedule&quot; in the editor top bar.</li><li>Enter a cron expression, for example <code>30 8 * * *</code>, which means 08:30 every day.</li><li>Choose a time zone (default <code>Asia/Shanghai</code>), and set random jitter of 0–30 minutes if needed.</li><li>Check &quot;Enable scheduled execution&quot;.</li><li>Retry on failure is enabled by default: up to 3 attempts, exponential backoff, first wait 5 seconds, maximum 5 minutes, with random jitter.</li></ol>
+<p>Scheduling takes effect only when <code>enabled &amp;&amp; cron</code> are both satisfied. If the previous run has not finished, is in backoff, or is queued, this tick is skipped rather than stacking concurrent runs.</p>
+<h2 id="5-configure-notifications">5. Configure notifications<a class="h-anchor" href="#5-configure-notifications" aria-label="Link to this section">#</a></h2>
+<ol><li>Editor &quot;More → Notification channels&quot;.</li><li>Add channels: in-app, Webhook, Bark, Telegram, ServerChan, PushPlus, DingTalk, WeCom, Feishu, Gotify, ntfy, email.</li><li>Select &quot;Notify on success&quot; / &quot;Notify on failure&quot;.</li><li>The default template is <code>[CheckQ] {{flow.name}} {{status}}\n{{message}}</code>; <code>{{duration}}</code> and <code>{{time}}</code> are available.</li><li>Click &quot;Test send&quot; to verify.</li></ol>
+<p>Delivery is parallel; a failure in one channel does not block the others, results are written to <code>run.notify</code>, and if all external channels fail, an in-app alert is added.</p>
+<h2 id="6-save-as-a-template-optional">6. Save as a template (optional)<a class="h-anchor" href="#6-save-as-a-template-optional" aria-label="Link to this section">#</a></h2>
+<ul><li>&quot;More → Save as template&quot; saves nodes, connections, variables, logs, and notifications together.</li><li>When creating a task from a template, notification channels are copied, and each task maintains them independently afterwards.</li><li>If a derived task changes its script content, it automatically becomes an independent task; changing only variable values still follows the template.</li></ul>
+<h2 id="7-connect-an-external-agent-optional">7. Connect an external agent (optional)<a class="h-anchor" href="#7-connect-an-external-agent-optional" aria-label="Link to this section">#</a></h2>
+<ol><li>Settings → Account Security → API Key → New.</li><li>Choose scopes: <code>read</code> / <code>run</code> / <code>write</code> / <code>secrets</code>.</li><li>You can restrict the task scope (<code>flowIds</code> / <code>groups</code>), the IP allowlist, and an expiry date.</li><li>MCP setup:</li></ol>
+<div class="code-block"><div class="code-head"><span class="code-lang">json</span><button class="copy-btn" type="button" data-copy hidden>Copy</button></div><pre class="code" tabindex="0"><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;checkq&quot;: {
+      &quot;command&quot;: &quot;node&quot;,
+      &quot;args&quot;: [&quot;/path/to/checkq/mcp/checkq-mcp.cjs&quot;],
+      &quot;env&quot;: { &quot;CHECKQ_URL&quot;: &quot;http://127.0.0.1:18888&quot;, &quot;CHECKQ_API_KEY&quot;: &quot;cq_...&quot; }
+    }
+  }
+}</code></pre></div>
+<p>External agents can create tasks, edit flows, run them, read logs, and fix assertions; humans only confirm the results and enable scheduling.</p>
+<h2 id="8-next-steps">8. Next steps<a class="h-anchor" href="#8-next-steps" aria-label="Link to this section">#</a></h2>
+<ul><li>Task nodes and variables: <a href="https://github.com/zqs1qiwan/checkq/blob/main/docs/tasks.md" target="_blank" rel="noopener noreferrer">Tasks and flows</a></li><li>Logs, diagnostics, and notifications: <a href="https://github.com/zqs1qiwan/checkq/blob/main/docs/logs.md" target="_blank" rel="noopener noreferrer">Logs and notifications</a></li><li>Accounts, 2FA, API keys: <a href="https://github.com/zqs1qiwan/checkq/blob/main/docs/security.md" target="_blank" rel="noopener noreferrer">Accounts and security</a></li><li>Deployment, backup, upgrades: <a href="https://github.com/zqs1qiwan/checkq/blob/main/docs/deploy.md" target="_blank" rel="noopener noreferrer">Deployment and backup</a></li></ul>
+    </article>
+<nav class="pager" aria-label="Docs">
+<a class="pager-link prev" href="./index.html" rel="prev"><span class="dir">← Previous</span><span class="ttl">Overview</span></a><a class="pager-link next" href="./tasks.html" rel="next"><span class="dir">Next →</span><span class="ttl">Tasks &amp; flows</span></a>
+</nav>
+    <footer class="site-foot" role="contentinfo">
+      <div class="foot-grid">
+        <div class="foot-about">
+          <a class="foot-logo" href="./index.html"><img src="../assets/brand/checkq-mark.svg" width="22" height="22" alt="" /><span>Check<em>Q</em></span></a>
+          <p>Open-source visual HTTP automation engine. This site covers framework capabilities only — no sign-in scripts, site rules or account data.</p>
+        </div>
+        <div class="foot-links">
+          <p class="foot-title">Project</p>
+          <ul>
+            <li><a href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/releases" target="_blank" rel="noopener noreferrer">Releases</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/blob/main/docs/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a></li>
+            <li><a href="https://github.com/zqs1qiwan/checkq/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a></li>
+          </ul>
+        </div>
+        <div class="foot-links">
+          <p class="foot-title">Docs</p>
+          <ul>
+            <li><a href="./quickstart.html">Quick start</a></li>
+            <li><a href="./reference-api.html">API reference</a></li>
+            <li><a href="./reference-mcp.html">MCP tools</a></li>
+            <li><a href="./faq.html">FAQ</a></li>
+            <li><a href="./changelog.html">Changelog</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-meta">
+        <p>v0.6.6 · built 2026-12-08 03:37 UTC · by <code>tools/build-wiki.cjs</code> from <code>docs/</code> and built-in pages</p>
+        <p><a class="to-top" href="#top">↑ Back to top</a></p>
+      </div>
+    </footer>
+  </main>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

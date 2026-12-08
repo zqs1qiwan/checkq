@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-mode="dark" data-base="./">
+<html lang="zh-CN" data-mode="dark" data-base="./" data-search="./search-index.json">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -28,20 +28,19 @@
 <link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png" />
 <link rel="stylesheet" href="./assets/style.css" />
 <link rel="sitemap" type="application/xml" href="https://zqs1qiwan.github.io/checkq/sitemap.xml" />
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zqs1qiwan.github.io/checkq/#website","url":"https://zqs1qiwan.github.io/checkq/","name":"CheckQ 文档","inLanguage":"zh-CN","description":"CheckQ 是开源的可视化 HTTP 自动化流程引擎：积木式流程、调度与失败重试、日志与通知、模板联动、REST API 与 MCP。","publisher":{"@type":"Organization","name":"CheckQ","url":"https://github.com/zqs1qiwan/checkq","logo":{"@type":"ImageObject","url":"https://zqs1qiwan.github.io/checkq/assets/brand/checkq-mark.svg","width":120,"height":120}}},{"@type":"TechArticle","@id":"https://zqs1qiwan.github.io/checkq/security.html#article","headline":"账号与安全","name":"账号与安全","description":"CheckQ 账号与安全：多用户与角色、TOTP 两步验证与恢复码、会话与 API Key 作用域、IP 允许名单与黑名单、AES-256-GCM 凭据加密与 Web 加固。","url":"https://zqs1qiwan.github.io/checkq/security.html","mainEntityOfPage":"https://zqs1qiwan.github.io/checkq/security.html","inLanguage":"zh-CN","dateModified":"2026-11-27","isPartOf":{"@id":"https://zqs1qiwan.github.io/checkq/#website"},"image":"https://zqs1qiwan.github.io/checkq/assets/social-preview.png","publisher":{"@type":"Organization","name":"CheckQ","url":"https://github.com/zqs1qiwan/checkq"}}]}</script>
-<script>(function(){try{var k='checkq-wiki-theme';var s=window.localStorage.getItem(k);var m=(s==='light'||s==='dark')?s:((window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)?'light':'dark');document.documentElement.setAttribute('data-mode',m);}catch(e){}document.documentElement.classList.add('js');})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zqs1qiwan.github.io/checkq/#website","url":"https://zqs1qiwan.github.io/checkq/","name":"CheckQ 文档","inLanguage":"zh-CN","description":"CheckQ 是开源的可视化 HTTP 自动化流程引擎：积木式流程、调度与失败重试、日志与通知、模板联动、REST API 与 MCP。","publisher":{"@type":"Organization","name":"CheckQ","url":"https://github.com/zqs1qiwan/checkq","logo":{"@type":"ImageObject","url":"https://zqs1qiwan.github.io/checkq/assets/brand/checkq-mark.svg","width":120,"height":120}}},{"@type":"TechArticle","@id":"https://zqs1qiwan.github.io/checkq/security.html#article","headline":"账号与安全","name":"账号与安全","description":"CheckQ 账号与安全：多用户与角色、TOTP 两步验证与恢复码、会话与 API Key 作用域、IP 允许名单与黑名单、AES-256-GCM 凭据加密与 Web 加固。","url":"https://zqs1qiwan.github.io/checkq/security.html","mainEntityOfPage":"https://zqs1qiwan.github.io/checkq/security.html","inLanguage":"zh-CN","dateModified":"2026-12-08","isPartOf":{"@id":"https://zqs1qiwan.github.io/checkq/#website"},"image":"https://zqs1qiwan.github.io/checkq/assets/social-preview.png","publisher":{"@type":"Organization","name":"CheckQ 文档","url":"https://github.com/zqs1qiwan/checkq"}}]}</script>
+<script>(function(){try{var k='checkq-wiki-theme';var s=window.localStorage.getItem(k);var m=(s==='light'||s==='dark')?s:'dark';document.documentElement.setAttribute('data-mode',m);}catch(e){}document.documentElement.classList.add('js');})();</script>
 <noscript><style>.copy-btn,.search{display:none !important}</style></noscript>
 </head>
 <body id="top">
 <a class="skip-link" href="#main">跳到正文</a>
 <header class="topbar">
-  <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="打开文档导航">
+  <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-controls="sidenav" aria-expanded="false" aria-label="文档">
     <svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
   </button>
   <a class="brand" href="./index.html">
     <img class="brand-mark" src="./assets/brand/checkq-mark.svg" width="26" height="26" alt="" />
     <span class="brand-word">Check<em>Q</em></span>
-    <span class="brand-ver">v0.6.6</span>
   </a>
   <span class="topbar-title">文档</span>
   <div class="topbar-links">
@@ -52,6 +51,7 @@
     <svg class="ico ico-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
     <svg class="ico ico-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
   </button>
+  <a class="lang-toggle" id="lang-toggle" href="./en/security.html" aria-label="Switch to English" title="Switch to English">EN</a>
 </header>
 <div class="shell">
   <aside class="sidenav" id="sidenav" aria-label="文档导航">
@@ -60,7 +60,7 @@
         <label class="sr-only" for="search">搜索文档</label>
         <input id="search" class="search-input" type="search" placeholder="搜索文档…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-haspopup="listbox" />
         <kbd class="search-hint" aria-hidden="true">/</kbd>
-        <div class="search-results" id="results" role="listbox" aria-label="搜索结果" hidden></div>
+        <div class="search-results" id="results" role="listbox" aria-label="搜索文档" hidden></div>
         <p class="sr-only" id="search-status" role="status" aria-live="polite"></p>
       </div>
       <nav class="sidenav-nav" aria-label="文档页面">
@@ -68,7 +68,17 @@
 <a class="nav-link" href="./quickstart.html">快速开始<em>3 步跑通第一个任务</em></a>
 <p class="nav-group">使用</p><a class="nav-link" href="./tasks.html">任务与流程<em>节点、变量、分组、调度、重试</em></a>
 <a class="nav-link" href="./logs.html">日志与通知<em>运行记录、连续日志、通知渠道</em></a>
-<a class="nav-link is-active" href="./security.html" aria-current="page">账号与安全<em>多用户、两步验证、凭据保护</em></a>
+<a class="nav-link is-active" href="./security.html" aria-current="page">账号与安全<em>多用户、两步验证、凭据保护</em></a><div class="sidenav-subitems"><a class="sidenav-subitem" href="#1-用户与角色" data-sec="1-用户与角色">1. 用户与角色</a>
+<a class="sidenav-subitem" href="#2-密码" data-sec="2-密码">2. 密码</a>
+<a class="sidenav-subitem" href="#3-两步验证totp" data-sec="3-两步验证totp">3. 两步验证（TOTP）</a>
+<a class="sidenav-subitem" href="#4-会话" data-sec="4-会话">4. 会话</a>
+<a class="sidenav-subitem" href="#5-api-key" data-sec="5-api-key">5. API Key</a>
+<a class="sidenav-subitem" href="#6-ip-控制" data-sec="6-ip-控制">6. IP 控制</a>
+<a class="sidenav-subitem" href="#7-凭据加密" data-sec="7-凭据加密">7. 凭据加密</a>
+<a class="sidenav-subitem" href="#8-审计" data-sec="8-审计">8. 审计</a>
+<a class="sidenav-subitem" href="#9-web-加固" data-sec="9-web-加固">9. Web 加固</a>
+<a class="sidenav-subitem" href="#10-已知风险与取舍" data-sec="10-已知风险与取舍">10. 已知风险与取舍</a>
+<a class="sidenav-subitem" href="#11-加固清单" data-sec="11-加固清单">11. 加固清单</a></div>
 <a class="nav-link" href="./deploy.html">部署与备份<em>Docker、数据目录、备份恢复</em></a>
 <p class="nav-group">参考</p><a class="nav-link" href="./api.html">API 与 MCP<em>给外部程序 / Agent 用的接口</em></a>
 <a class="nav-link" href="./reference-api.html">API 参考<em>全部端点</em></a>
@@ -80,44 +90,45 @@
       </nav>
       <div class="sidenav-foot">
         <a href="https://github.com/zqs1qiwan/checkq" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
-        <a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">反馈问题</a>
+        <a href="https://github.com/zqs1qiwan/checkq/issues" target="_blank" rel="noopener noreferrer">Issues</a>
       </div>
     </div>
   </aside>
   <div class="scrim" id="scrim" hidden></div>
   <main class="main" id="main" tabindex="-1">
-    <nav class="crumbs" aria-label="面包屑"><a href="./index.html">文档</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">账号与安全</span></nav>
-    <details class="toc-mobile">
-<summary>本页目录</summary>
-<nav class="toc-nav toc-nav-mobile" aria-label="本页目录"><p class="toc-title">本页目录</p>
-<a class="toc-l2" href="#账号与角色">账号与角色</a>
-<a class="toc-l2" href="#两步验证">两步验证</a>
-<a class="toc-l2" href="#会话与-api-key">会话与 API Key</a>
-<a class="toc-l2" href="#访问控制">访问控制</a>
-<a class="toc-l2" href="#凭据存储">凭据存储</a>
-<a class="toc-l2" href="#web-加固">Web 加固</a>
-</nav>
-</details>
+    <nav class="crumbs" aria-label="文档"><a href="./index.html">文档</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">账号与安全</span></nav>
     <article class="doc">
 <h1 id="账号与安全">账号与安全<a class="h-anchor" href="#账号与安全" aria-label="本节永久链接">#</a></h1>
-<p class="doc-meta"><span>v0.6.6</span><span>更新于 2026-11-27</span><a class="edit-link" href="https://github.com/zqs1qiwan/checkq/edit/main/tools/build-wiki.cjs" target="_blank" rel="noopener noreferrer">在 GitHub 编辑此页 ↗</a></p>
-<h2 id="账号与角色">账号与角色<a class="h-anchor" href="#账号与角色" aria-label="本节永久链接">#</a></h2>
-<ul><li>多用户：用户名 + 密码；角色 admin（全部）/ operator（不能管账号）/ viewer（只读，写操作 403）。</li><li>密码 scrypt 加盐哈希存储，明文永不落盘；改用户名需当前密码，改完强制重新登录。</li></ul>
-<h2 id="两步验证">两步验证<a class="h-anchor" href="#两步验证" aria-label="本节永久链接">#</a></h2>
-<p>TOTP（Google Authenticator / Authy / Aegis）：启用后给 10 个一次性恢复码（只显示一次，服务端只存摘要）。
-忘记验证器：恢复码登录，或管理员在「用户管理」重置该用户的 2FA。</p>
-<h2 id="会话与-api-key">会话与 API Key<a class="h-anchor" href="#会话与-api-key" aria-label="本节永久链接">#</a></h2>
-<ul><li>会话：httpOnly + SameSite=Strict，7 天绝对有效期 + 24 小时空闲失效，可查看 / 吊销 / 退出所有设备。</li><li>API Key：可命名、按作用域发放（只读 / 可运行 / 可修改）、可设回收日期（到期自动回收）、可随时吊销；列表显示调用次数与来源 IP。</li></ul>
-<h2 id="访问控制">访问控制<a class="h-anchor" href="#访问控制" aria-label="本节永久链接">#</a></h2>
-<ul><li>每把 Key 可设 <strong>IP 允许名单</strong>（CIDR）。</li><li>全局 <strong>IP 黑名单</strong>：被拉黑的 IP 登录与 API Key 一并拦截。</li></ul>
-<h2 id="凭据存储">凭据存储<a class="h-anchor" href="#凭据存储" aria-label="本节永久链接">#</a></h2>
-<p>cookie / token / SMTP 密码等以 AES-256-GCM 加密落盘；密钥在 <code>data/.secret</code>（600）或环境变量 <code>CHECKQ_SECRET</code>。
-备份默认脱敏；完整备份需再次输入当前密码。</p>
-<aside class="callout callout-warn" role="note"><p class="callout-title">备份别漏掉密钥</p><p>迁移或重建环境时，<code>data/.secret</code> 必须与数据一起备份；丢了它，已加密的 cookie / token 无法解密。</p></aside>
-<h2 id="web-加固">Web 加固<a class="h-anchor" href="#web-加固" aria-label="本节永久链接">#</a></h2>
-<p>CSP / X-Frame-Options / nosniff / Referrer-Policy；写操作校验 Origin 同源（CSRF）；登录按 IP 与账号双层限流；审计日志记录关键动作。</p>
+<p class="doc-meta"><span>v0.6.6</span><span>更新于 2026-12-08</span><a class="edit-link" href="https://github.com/zqs1qiwan/checkq/edit/main/docs/wiki-src/security.md" target="_blank" rel="noopener noreferrer">在 GitHub 编辑此页 ↗</a></p>
+<p>CheckQ 默认是单机自托管：账号、会话、API Key、凭据都在本地。安全边界按「账号 → 会话 → 密钥 → 网络 → 数据」分层。</p>
+<h2 id="1-用户与角色">1. 用户与角色<a class="h-anchor" href="#1-用户与角色" aria-label="本节永久链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>角色</th><th>权限</th><th>界面标签</th></tr></thead><tbody><tr><td data-label="角色"><code>admin</code></td><td data-label="权限">全部，含用户管理、审计、AI 配置、完整备份</td><td data-label="界面标签">管理员</td></tr><tr><td data-label="角色"><code>operator</code></td><td data-label="权限">任务 / 运行 / 模板 / 通知 / 系统设置；不能管账号</td><td data-label="界面标签">操作员</td></tr><tr><td data-label="角色"><code>viewer</code></td><td data-label="权限">只读；任何写操作返回 403</td><td data-label="界面标签">只读</td></tr></tbody></table></div>
+<p>保护规则：</p>
+<ul><li>不能降低自己的管理员权限。</li><li>不能停用或删除自己。</li><li>至少保留一个管理员。</li><li>管理员可重置他人密码 / 2FA；都会吊销该用户全部会话并进审计。</li></ul>
+<h2 id="2-密码">2. 密码<a class="h-anchor" href="#2-密码" aria-label="本节永久链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>项</th><th>事实</th></tr></thead><tbody><tr><td data-label="项">存储</td><td data-label="事实">scrypt（N=16384, r=8, p=1），32 字节输出，16 字节随机盐</td></tr><tr><td data-label="项">比较</td><td data-label="事实"><code>timingSafeEqual</code>；用户不存在时也执行一次等价 scrypt</td></tr><tr><td data-label="项">明文</td><td data-label="事实">永不落盘；初始密码只在启动日志打印一次</td></tr><tr><td data-label="项">策略</td><td data-label="事实">≥10 位；至少两类字符；弱口令表；不含用户名</td></tr><tr><td data-label="项">改密</td><td data-label="事实">需旧密码；新密码不能与当前相同；其它会话立即失效</td></tr></tbody></table></div>
+<h2 id="3-两步验证totp">3. 两步验证（TOTP）<a class="h-anchor" href="#3-两步验证totp" aria-label="本节永久链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>项</th><th>事实</th></tr></thead><tbody><tr><td data-label="项">参数</td><td data-label="事实">HMAC-SHA1 / 30 秒 / 6 位</td></tr><tr><td data-label="项">兼容</td><td data-label="事实">Google Authenticator、Authy、Aegis、1Password 等</td></tr><tr><td data-label="项">密钥</td><td data-label="事实">20 字节随机，Base32 展示，<code>otpauth://</code> URI</td></tr><tr><td data-label="项">绑定</td><td data-label="事实">密码 → 生成密钥 → 输入 6 位码 → 启用 + 10 个恢复码</td></tr><tr><td data-label="项">校验</td><td data-label="事实">允许 ±1 个时间步；记录 <code>lastLoginStep</code> 防重放</td></tr><tr><td data-label="项">恢复码</td><td data-label="事实">10 个，<code>XXXX-XXXX-XXXX</code>；服务端只存 sha256，一次性</td></tr><tr><td data-label="项">关闭 / 重置</td><td data-label="事实">需密码 + 当前动态码；管理员可重置他人 2FA</td></tr><tr><td data-label="项">限流</td><td data-label="事实">2FA 确认 / 关闭 / 重置失败 5 次 / 10 分钟 → 429</td></tr></tbody></table></div>
+<h2 id="4-会话">4. 会话<a class="h-anchor" href="#4-会话" aria-label="本节永久链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>项</th><th>事实</th></tr></thead><tbody><tr><td data-label="项">Cookie</td><td data-label="事实"><code>qsid</code>，<code>httpOnly</code> + <code>SameSite=Strict</code>，7 天</td></tr><tr><td data-label="项">服务端</td><td data-label="事实">内存 Map：用户、创建时间、最后活跃、IP、UA、过期时间</td></tr><tr><td data-label="项">过期</td><td data-label="事实">绝对 7 天 + 空闲 24 小时</td></tr><tr><td data-label="项">管理</td><td data-label="事实">列出、吊销单个、退出所有设备</td></tr><tr><td data-label="项">吊销时机</td><td data-label="事实">停用 / 删号 / 改密 / 重置 2FA / 改用户名</td></tr><tr><td data-label="项">重启</td><td data-label="事实">会话不落盘，重启后全部失效</td></tr></tbody></table></div>
+<blockquote><p>应用本身只监听 HTTP，Cookie 没有 <code>Secure</code>。公网部署必须前置 HTTPS 反代，并在反代层补 HSTS 与 Secure。</p></blockquote>
+<h2 id="5-api-key">5. API Key<a class="h-anchor" href="#5-api-key" aria-label="本节永久链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>项</th><th>事实</th></tr></thead><tbody><tr><td data-label="项">生成</td><td data-label="事实"><code>cq_</code> + 24 字节随机 base64url；服务端只存 sha256</td></tr><tr><td data-label="项">明文</td><td data-label="事实">只在创建时返回一次</td></tr><tr><td data-label="项">作用域</td><td data-label="事实"><code>read</code> / <code>run</code> / <code>write</code> / <code>secrets</code></td></tr><tr><td data-label="项">旧 Key</td><td data-label="事实">未声明作用域时默认 <code>read/run/write</code>，不含 <code>secrets</code></td></tr><tr><td data-label="项">任务范围</td><td data-label="事实"><code>flowIds</code> 或 <code>groups</code>，并集；都为空 = 全部</td></tr><tr><td data-label="项">受限 Key</td><td data-label="事实">不能创建 / 克隆任务或模板；不能批量改分组；不能导出全量备份</td></tr><tr><td data-label="项">回收日期</td><td data-label="事实"><code>expiresAt</code>；过期自动失效并删除，返回 401</td></tr><tr><td data-label="项">IP 允许名单</td><td data-label="事实">每把 Key 可设 IP / CIDR；名单外 403</td></tr><tr><td data-label="项">统计</td><td data-label="事实">使用次数、最后使用时间、最后使用 IP；首次使用进审计</td></tr><tr><td data-label="项">管理</td><td data-label="事实">列表、创建、修改、吊销</td></tr></tbody></table></div>
+<h2 id="6-ip-控制">6. IP 控制<a class="h-anchor" href="#6-ip-控制" aria-label="本节永久链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>能力</th><th>事实</th></tr></thead><tbody><tr><td data-label="能力">Key 级允许名单</td><td data-label="事实">空 = 不限；支持 IPv4 / IPv6 + CIDR</td></tr><tr><td data-label="能力">全局黑名单</td><td data-label="事实">登录与 API Key 同时拦截；命中 403</td></tr><tr><td data-label="能力">来源 IP</td><td data-label="事实">默认：连接来源是本机 / 私有网段时取 <code>X-Forwarded-For</code> 第一个地址；公网直连不信任</td></tr><tr><td data-label="能力">信任开关</td><td data-label="事实"><code>CHECKQ_TRUST_PROXY=1/0/CIDR 列表</code></td></tr><tr><td data-label="能力">界面</td><td data-label="事实">设置 → 账号安全 → 访问控制；API Key 编辑 → 允许的 IP / CIDR</td></tr></tbody></table></div>
+<p>Docker NAT 下容器看到的来源常是网关地址（如 <code>172.17.0.1</code>）；需要按真实客户端 IP 限制时，让反代带 XFF，或改用 host 网络。</p>
+<h2 id="7-凭据加密">7. 凭据加密<a class="h-anchor" href="#7-凭据加密" aria-label="本节永久链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>项</th><th>事实</th></tr></thead><tbody><tr><td data-label="项">算法</td><td data-label="事实">AES-256-GCM（带认证标签），格式 <code>enc:v1:&lt;base64(iv、tag、cipher)&gt;</code></td></tr><tr><td data-label="项">密钥</td><td data-label="事实">优先 <code>CHECKQ_SECRET</code>（≥8 位，sha256 派生）；否则 <code>data/.secret</code>（32 字节随机，600）</td></tr><tr><td data-label="项">加密范围</td><td data-label="事实">敏感名变量、含内联凭据的 HTTP 节点、含凭据的通知节点、通知渠道的 token / key / pass / secret / url / user、AI API Key</td></tr><tr><td data-label="项">不加密</td><td data-label="事实">普通变量、流程图、脚本代码、日志记录</td></tr><tr><td data-label="项">工作方式</td><td data-label="事实">内存明文，写盘加密，读盘解密；旧明文渐进迁移</td></tr><tr><td data-label="项">解密失败</td><td data-label="事实">中止启动并保留原始文件，不静默清空</td></tr><tr><td data-label="项">备份</td><td data-label="事实"><code>.secret</code> 不进网页备份；冷备必须一起复制</td></tr></tbody></table></div>
+<h2 id="8-审计">8. 审计<a class="h-anchor" href="#8-审计" aria-label="本节永久链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>项</th><th>事实</th></tr></thead><tbody><tr><td data-label="项">存储</td><td data-label="事实"><code>meta.audit</code>，最多 500 条，最新在前</td></tr><tr><td data-label="项">内容</td><td data-label="事实">时间、动作、详情（≤300 字符）、操作者</td></tr><tr><td data-label="项">典型动作</td><td data-label="事实">登录成功 / 失败、2FA 失败、改密、用户增删改、API Key、IP 规则、AI 配置、完整备份、每日通知</td></tr><tr><td data-label="项">查看</td><td data-label="事实"><code>GET /api/system/audit</code>，仅管理员，默认 100 条</td></tr><tr><td data-label="项">边界</td><td data-label="事实">只记动作与账号，不记值</td></tr></tbody></table></div>
+<h2 id="9-web-加固">9. Web 加固<a class="h-anchor" href="#9-web-加固" aria-label="本节永久链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>项</th><th>事实</th></tr></thead><tbody><tr><td data-label="项">响应头</td><td data-label="事实"><code>nosniff</code>、<code>X-Frame-Options: DENY</code>、<code>Referrer-Policy: same-origin</code>、<code>Permissions-Policy</code> 关闭定位 / 麦克风 / 摄像头</td></tr><tr><td data-label="项">CSP</td><td data-label="事实"><code>default-src &#39;self&#39;</code>；脚本仅 self；<code>frame-ancestors &#39;none&#39;</code></td></tr><tr><td data-label="项">COOP</td><td data-label="事实"><code>same-origin</code>，仅 HTTPS 或 localhost 发送</td></tr><tr><td data-label="项">CSRF</td><td data-label="事实">写操作校验 Origin 与 Host 同源；跨站 403</td></tr><tr><td data-label="项">Cookie</td><td data-label="事实"><code>httpOnly</code> + <code>SameSite=Strict</code></td></tr><tr><td data-label="项">注入面</td><td data-label="事实">模板表达式走白名单函数 + jexl，不用 eval</td></tr><tr><td data-label="项">登录限流</td><td data-label="事实">IP：10 分钟 5 次失败 → 429；账号：连续 8 次失败锁定 15 分钟</td></tr></tbody></table></div>
+<h2 id="10-已知风险与取舍">10. 已知风险与取舍<a class="h-anchor" href="#10-已知风险与取舍" aria-label="本节永久链接">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th>风险</th><th>说明</th></tr></thead><tbody><tr><td data-label="风险">明文 HTTP</td><td data-label="说明">直接 HTTP 部署时 Cookie / 密码在链路上明文；必须前置 HTTPS</td></tr><tr><td data-label="风险">单机 JSON</td><td data-label="说明">拿到 <code>meta.json</code> 可离线爆破密码哈希；建议 600 权限、加密、不进版本库</td></tr><tr><td data-label="风险">无 Passkey</td><td data-label="说明">只有密码 + TOTP</td></tr><tr><td data-label="风险">无异地备份</td><td data-label="说明"><code>data/</code> 是唯一数据源</td></tr><tr><td data-label="风险">审计本机</td><td data-label="说明">有 root 可改</td></tr><tr><td data-label="风险">会话内存</td><td data-label="说明">重启失效（刻意取舍）</td></tr><tr><td data-label="风险">容器 root</td><td data-label="说明">Dockerfile 仍以 root 运行</td></tr><tr><td data-label="风险">无邮箱找回</td><td data-label="说明">忘记密码靠管理员重置或容器内改 <code>meta.json</code></td></tr></tbody></table></div>
+<h2 id="11-加固清单">11. 加固清单<a class="h-anchor" href="#11-加固清单" aria-label="本节永久链接">#</a></h2>
+<ul><li>公网访问：HTTPS 反代 + HSTS；不要直接暴露 8888。</li><li>管理员：强密码 + TOTP；恢复码离线保存。</li><li>API Key：最小作用域、限定任务范围、设置回收日期与 IP 名单。</li><li>数据：<code>data/</code> 权限 600；<code>.secret</code> 与 JSON 一起冷备。</li><li>网络：只开必要端口；Docker 不要用 <code>--network host</code> 暴露到公网。</li><li>审计：定期看登录失败、Key 使用与备份记录。</li></ul>
     </article>
-<nav class="pager" aria-label="页面翻页">
+<nav class="pager" aria-label="文档">
 <a class="pager-link prev" href="./logs.html" rel="prev"><span class="dir">← 上一页</span><span class="ttl">日志与通知</span></a><a class="pager-link next" href="./deploy.html" rel="next"><span class="dir">下一页 →</span><span class="ttl">部署与备份</span></a>
 </nav>
     <footer class="site-foot" role="contentinfo">
@@ -148,21 +159,11 @@
         </div>
       </div>
       <div class="foot-meta">
-        <p>v0.6.6 · 生成于 2026-11-27 14:39 UTC · 由 <code>tools/build-wiki.cjs</code> 从 <code>docs/</code> 与内置页面生成</p>
+        <p>v0.6.6 · 生成于 2026-12-08 03:37 UTC · 由 <code>tools/build-wiki.cjs</code> 从 <code>docs/</code> 与内置页面生成</p>
         <p><a class="to-top" href="#top">↑ 返回顶部</a></p>
       </div>
     </footer>
   </main>
-  <aside class="toc-col" aria-label="本页目录">
-<nav class="toc-nav" aria-label="本页目录"><p class="toc-title">本页目录</p>
-<a class="toc-l2" href="#账号与角色">账号与角色</a>
-<a class="toc-l2" href="#两步验证">两步验证</a>
-<a class="toc-l2" href="#会话与-api-key">会话与 API Key</a>
-<a class="toc-l2" href="#访问控制">访问控制</a>
-<a class="toc-l2" href="#凭据存储">凭据存储</a>
-<a class="toc-l2" href="#web-加固">Web 加固</a>
-</nav>
-</aside>
 </div>
 <script src="./assets/site.js" defer></script>
 </body>
