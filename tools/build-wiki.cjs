@@ -1118,6 +1118,11 @@ const SITE_JS = `(function () {
   var base = root.getAttribute('data-base') || './';
   var THEME_KEY = 'checkq-wiki-theme';
 
+  function ui(key, fallback) {
+    var v = root.getAttribute('data-i18n-' + key);
+    return v == null ? fallback : v;
+  }
+
   function mode() { return root.getAttribute('data-mode') === 'light' ? 'light' : 'dark'; }
 
   /* ---------- 主题切换 ---------- */
@@ -1125,7 +1130,7 @@ const SITE_JS = `(function () {
   function syncTheme() {
     if (!themeBtn) return;
     var light = mode() === 'light';
-    var label = light ? '${T.themeToDark}' : '${T.themeToLight}';
+    var label = light ? ui('themeToDark', 'Switch to dark theme') : ui('themeToLight', 'Switch to light theme');
     themeBtn.setAttribute('aria-pressed', light ? 'true' : 'false');
     themeBtn.setAttribute('title', label);
     themeBtn.setAttribute('aria-label', label);
@@ -1237,10 +1242,10 @@ const SITE_JS = `(function () {
   }
   function render(q) {
     if (!hits.length) {
-      box.innerHTML = '<p class="search-empty">${T.searchEmpty}</p>';
+      box.innerHTML = '<p class="search-empty">' + ui('searchEmpty', 'No matching pages') + '</p>';
       box.hidden = false;
       input.setAttribute('aria-expanded', 'true');
-      if (statusEl) statusEl.textContent = '${T.searchNoResults}';
+      if (statusEl) statusEl.textContent = ui('searchNoResults', 'No results');
       return;
     }
     var html = '';
@@ -1251,7 +1256,7 @@ const SITE_JS = `(function () {
     box.innerHTML = html;
     box.hidden = false;
     input.setAttribute('aria-expanded', 'true');
-    if (statusEl) statusEl.textContent = hits.length + '${T.searchResults}';
+    if (statusEl) statusEl.textContent = hits.length + ui('searchResults', ' results');
   }
   function runSearch() {
     if (!input || !box) return;
@@ -1274,7 +1279,7 @@ const SITE_JS = `(function () {
       hits = found.slice(0, 8).map(function (x) { return x.item; });
       render(q);
     }).catch(function () {
-      box.innerHTML = '<p class="search-empty">${T.searchFail}</p>';
+      box.innerHTML = '<p class="search-empty">' + ui('searchFail', 'Search index unavailable') + '</p>';
       box.hidden = false;
     });
   }
@@ -1337,9 +1342,9 @@ const SITE_JS = `(function () {
       btn.hidden = false;
       btn.addEventListener('click', function () {
         copyText(code.textContent || '', function (ok) {
-          btn.textContent = ok ? '${T.copied}' : '${T.copyFail}';
+          btn.textContent = ok ? ui('copied', 'Copied') : ui('copyFail', 'Copy failed');
           btn.classList.toggle('is-done', ok);
-          window.setTimeout(function () { btn.textContent = '${T.copy}'; btn.classList.remove('is-done'); }, 1600);
+          window.setTimeout(function () { btn.textContent = ui('copy', 'Copy'); btn.classList.remove('is-done'); }, 1600);
         });
       });
     })(blocks[b]);
@@ -1533,7 +1538,11 @@ function page(opts) {
   const structured = opts.noindex ? '' : '<script type="application/ld+json">' + jsonLd({ canonical, title: articleTitle, description, article: !!opts.article }) + '</script>';
 
   return `<!doctype html>
-<html lang="${T.htmlLang}" data-mode="dark" data-base="${B}" data-search="${L}search-index.json">
+<html lang="${T.htmlLang}" data-mode="dark" data-base="${B}" data-search="${L}search-index.json"
+data-i18n-themeToLight="${escapeHtml(T.themeToLight)}" data-i18n-themeToDark="${escapeHtml(T.themeToDark)}"
+data-i18n-searchEmpty="${escapeHtml(T.searchEmpty)}" data-i18n-searchNoResults="${escapeHtml(T.searchNoResults)}"
+data-i18n-searchResults="${escapeHtml(T.searchResults)}" data-i18n-searchFail="${escapeHtml(T.searchFail)}"
+data-i18n-copy="${escapeHtml(T.copy)}" data-i18n-copied="${escapeHtml(T.copied)}" data-i18n-copyFail="${escapeHtml(T.copyFail)}">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />

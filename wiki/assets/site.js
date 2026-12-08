@@ -5,6 +5,11 @@
   var base = root.getAttribute('data-base') || './';
   var THEME_KEY = 'checkq-wiki-theme';
 
+  function ui(key, fallback) {
+    var v = root.getAttribute('data-i18n-' + key);
+    return v == null ? fallback : v;
+  }
+
   function mode() { return root.getAttribute('data-mode') === 'light' ? 'light' : 'dark'; }
 
   /* ---------- 主题切换 ---------- */
@@ -12,7 +17,7 @@
   function syncTheme() {
     if (!themeBtn) return;
     var light = mode() === 'light';
-    var label = light ? '切换到深色主题' : '切换到浅色主题';
+    var label = light ? ui('themeToDark', 'Switch to dark theme') : ui('themeToLight', 'Switch to light theme');
     themeBtn.setAttribute('aria-pressed', light ? 'true' : 'false');
     themeBtn.setAttribute('title', label);
     themeBtn.setAttribute('aria-label', label);
@@ -124,10 +129,10 @@
   }
   function render(q) {
     if (!hits.length) {
-      box.innerHTML = '<p class="search-empty">没有匹配的页面</p>';
+      box.innerHTML = '<p class="search-empty">' + ui('searchEmpty', 'No matching pages') + '</p>';
       box.hidden = false;
       input.setAttribute('aria-expanded', 'true');
-      if (statusEl) statusEl.textContent = '没有匹配结果';
+      if (statusEl) statusEl.textContent = ui('searchNoResults', 'No results');
       return;
     }
     var html = '';
@@ -138,7 +143,7 @@
     box.innerHTML = html;
     box.hidden = false;
     input.setAttribute('aria-expanded', 'true');
-    if (statusEl) statusEl.textContent = hits.length + ' 个结果';
+    if (statusEl) statusEl.textContent = hits.length + ui('searchResults', ' results');
   }
   function runSearch() {
     if (!input || !box) return;
@@ -161,7 +166,7 @@
       hits = found.slice(0, 8).map(function (x) { return x.item; });
       render(q);
     }).catch(function () {
-      box.innerHTML = '<p class="search-empty">搜索索引未加载，可直接使用左侧导航</p>';
+      box.innerHTML = '<p class="search-empty">' + ui('searchFail', 'Search index unavailable') + '</p>';
       box.hidden = false;
     });
   }
@@ -224,9 +229,9 @@
       btn.hidden = false;
       btn.addEventListener('click', function () {
         copyText(code.textContent || '', function (ok) {
-          btn.textContent = ok ? '已复制' : '复制失败';
+          btn.textContent = ok ? ui('copied', 'Copied') : ui('copyFail', 'Copy failed');
           btn.classList.toggle('is-done', ok);
-          window.setTimeout(function () { btn.textContent = '复制'; btn.classList.remove('is-done'); }, 1600);
+          window.setTimeout(function () { btn.textContent = ui('copy', 'Copy'); btn.classList.remove('is-done'); }, 1600);
         });
       });
     })(blocks[b]);
