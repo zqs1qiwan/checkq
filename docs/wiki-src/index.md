@@ -40,4 +40,4 @@ CheckQ 是一个可视化 HTTP 自动化流程引擎：把签到、打卡、查�
 - [日志与通知](logs.md)：运行记录、连续日志、12 种通知渠道。
 - [账号与安全](security.md)：多用户、2FA、API Key、凭据加密。
 - [部署与备份](deploy.md)：Docker、数据目录、备份恢复。
-- [API 与 MCP](api.md)：给外部程序与 Agent 用的接口。
+- [API 与 MCP](../API.md)：给外部程序与 Agent 用的接口。

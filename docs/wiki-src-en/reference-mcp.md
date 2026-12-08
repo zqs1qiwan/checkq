@@ -26,7 +26,7 @@ node mcp/checkq-mcp.cjs
 - Recommended: `CHECKQ_API_KEY`, generated in "Settings → API Key", **issuable per scope** (read-only / runnable / writable);
 - `CHECKQ_PASSWORD` is also supported (uses the login flow) — **do not give account credentials to external Agents**;
 - A read-only Key calling a run tool returns 403 "API Key 权限不足：需要 run";
-- See [AGENT-ACCESS.md](AGENT-ACCESS.html) for details.
+- See [AGENT-ACCESS.md](../AGENT-ACCESS.md) for details.
 
 ## 3. Tool definitions (20)
 

@@ -40,4 +40,4 @@ CheckQ is a visual HTTP automation workflow engine: it turns repetitive requests
 - [Logs and notifications](logs.md): run records, continuous logs, 12 notification channels.
 - [Accounts and security](security.md): multi-user, 2FA, API keys, credential encryption.
 - [Deployment and backup](deploy.md): Docker, data directory, backup and restore.
-- [API and MCP](api.md): interfaces for external programs and agents.
+- [API and MCP](../API.md): interfaces for external programs and agents.

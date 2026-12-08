@@ -2,7 +2,7 @@
 
 > Covers: account system, password storage, TOTP two-factor authentication, sessions, permissions, known risks and self-audit results, and an operations manual.
 
-> **2026-11-18 audit supplement**: `0.6.3` fixed log/default-backup redaction and the source-IP trust boundary (T02/T03/T04); `0.6.4` further added `script` subprocess isolation (T01), API Key task scope and `secrets` scope (T05), HTTP response body byte limit (T09), run cancellation/overall timeout/in-flight persistence (T12), and save failures blocking runs plus version conflicts (T15). See [§7 Self-audit: issues found and fixed](#7-self-audit-issues-found-and-fixed) below and the 0.6.4 entry in the [Changelog](CHANGELOG.md).
+> **2026-11-18 audit supplement**: `0.6.3` fixed log/default-backup redaction and the source-IP trust boundary (T02/T03/T04); `0.6.4` further added `script` subprocess isolation (T01), API Key task scope and `secrets` scope (T05), HTTP response body byte limit (T09), run cancellation/overall timeout/in-flight persistence (T12), and save failures blocking runs plus version conflicts (T15). See [§7 Self-audit: issues found and fixed](#7-self-audit-issues-found-and-fixed) below and the 0.6.4 entry in the [Changelog](../CHANGELOG.md).
 
 ## 0. Reporting a security issue
 

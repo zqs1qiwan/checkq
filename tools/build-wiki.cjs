@@ -108,11 +108,12 @@ function hrefFor(href) {
   }
   if (/^\/\//.test(href)) return { href: 'https:' + href, external: true };
   if (href.startsWith('#')) return { href, external: false };
-  const md = href.match(/^([A-Za-z0-9._-]+\.md)(#.*)?$/);
+  const md = href.match(/^(\.\.\/)?([A-Za-z0-9._-]+\.md)(#.*)?$/);
   if (md) {
-    const target = LINK_MAP[md[1]];
-    if (target) return { href: './' + target + (md[2] || ''), external: false };
-    return { href: `${REPO_URL}/blob/${BRANCH}/docs/${md[1]}${md[2] || ''}`, external: true };
+    const name = md[2];
+    const target = LINK_MAP[name];
+    if (target) return { href: './' + target + (md[3] || ''), external: false };
+    return { href: `${REPO_URL}/blob/${BRANCH}/docs/${name}${md[3] || ''}`, external: true };
   }
   return { href, external: false };
 }
@@ -1710,6 +1711,13 @@ for (const lang of ['zh', 'en']) {
   for (const p of PAGES_ACTIVE) {
     if (p.src) LINK_MAP[p.src] = p.file.replace(/\.md$/, '.html');
     if (p.auto === 'changelog') LINK_MAP['CHANGELOG.md'] = 'changelog.html';
+  }
+  // wiki-src/ 与 wiki-src-en/ 内的 ../XXX.md 跨目录引用映射回站内页
+  if (lang === 'zh') {
+    LINK_MAP.set('API.md', 'api.html');
+  } else {
+    LINK_MAP.set('AGENT-ACCESS.md', 'reference-agent.html');
+    LINK_MAP.set('CHANGELOG.md', 'changelog.html');
   }
 
   const searchIndex = [];

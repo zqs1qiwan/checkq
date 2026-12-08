@@ -31,7 +31,7 @@ curl -X POST -H "x-api-key: ***" http://checkq.local:8888/api/flows/<id>/run
 curl -H "x-api-key: ***" "http://checkq.local:8888/api/flows/<id>/logs?limit=200"
 ```
 
-For the full guide, see [AGENT-ACCESS.md](AGENT-ACCESS.html).
+For the full guide, see [AGENT-ACCESS.md](../AGENT-ACCESS.md).
 
 ## 1. Authentication
 
@@ -166,7 +166,7 @@ No authentication required. The version is not hardcoded in the docs.
 | GET | /api/system/events | Local event counts `{ events: { wizard_open: n, … } }` (stored only in meta.json, not exported in backups) |
 | POST | /api/system/events | `{ name }`, whitelist: `wizard_open / pick_apply / diag_action / guide_step / run_quick`; any other name returns 400 |
 
-### Template marketplace v1 (P0-5, index protocol: [TEMPLATE-MARKET.md](TEMPLATE-MARKET.html))
+### Template marketplace v1 (P0-5, index protocol: [TEMPLATE-MARKET.md](../TEMPLATE-MARKET.md))
 | Method | Path | Description |
 |---|---|---|
 | GET | /api/market/subscriptions | Subscribed indexes `{ items: [{ url, name, addedAt, lastCheckedAt, seenCount, count }] }` |
