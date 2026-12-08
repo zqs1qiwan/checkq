@@ -21,18 +21,6 @@ CheckQ is a visual HTTP automation workflow engine: it turns repetitive requests
 | Security | Multi-user and roles, TOTP two-factor authentication, session management, scoped API keys, IP allowlists, AES-256-GCM credential encryption, auditing |
 | External integration | REST API, MCP (stdio and HTTP), AI assistants turn a one-line request into an editable draft |
 
-## What this site covers
-
-- The framework itself: how to create tasks, schedule them, read logs, connect notifications, and deploy and back up.
-- External interfaces: REST API, MCP, agent integration methods, and permission boundaries.
-- The security model: accounts, keys, credential protection, and network exposure.
-
-## What this site does not cover
-
-- Specific check-in scripts, site rules, account information, or CAPTCHA bypass.
-- Any availability guarantee for third-party sites.
-- Specific content in the template marketplace (that has its own entry point).
-
 ## Where to go next
 
 - [Quick start](quickstart.md): get your first task running in 3 steps.

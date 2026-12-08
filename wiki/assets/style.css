@@ -63,7 +63,7 @@ html[data-mode='light'] .skip-link { color: #f5ffff; }
 }
 .topbar-title { color: var(--muted); font-size: 13px; padding-left: 10px; border-left: 1px solid var(--border); }
 .topbar-links { margin-left: auto; display: flex; gap: 4px; }
-.tb-link { padding: 5px 9px; border-radius: 7px; font-size: 13px; color: var(--text); }
+.tb-link { display:inline-flex; align-items:center; justify-content:center; width:72px; padding: 5px 0; border-radius: 7px; font-size: 13px; color: var(--text); white-space: nowrap; }
 .tb-link:hover { background: var(--panel2); text-decoration: none; color: var(--accent); }
 .theme-toggle { margin-left: 2px; }
 .lang-toggle {
@@ -197,6 +197,7 @@ h1:hover .h-anchor, h2:hover .h-anchor, h3:hover .h-anchor, .h-anchor:focus-visi
 .copy-btn {
   border: 1px solid var(--border); background: var(--panel); color: var(--text);
   border-radius: 6px; font-size: 11.5px; padding: 2px 8px; cursor: pointer;
+  min-width: 52px; text-align: center;
   transition: color .12s ease, border-color .12s ease;
 }
 .copy-btn:hover { border-color: var(--accent); color: var(--accent); }

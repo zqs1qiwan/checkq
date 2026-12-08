@@ -1,8 +1,6 @@
 # CheckQ Security Notes (v0.6.6)
 
-> Covers: account system, password storage, TOTP two-factor authentication, sessions, permissions, known risks and self-audit results, and an operations manual.
-
-> **2026-11-18 audit supplement**: `0.6.3` fixed log/default-backup redaction and the source-IP trust boundary (T02/T03/T04); `0.6.4` further added `script` subprocess isolation (T01), API Key task scope and `secrets` scope (T05), HTTP response body byte limit (T09), run cancellation/overall timeout/in-flight persistence (T12), and save failures blocking runs plus version conflicts (T15). See [§7 Self-audit: issues found and fixed](#7-self-audit-issues-found-and-fixed) below and the 0.6.4 entry in the [Changelog](../CHANGELOG.md).
+> Covers: account system, password storage, TOTP two-factor authentication, sessions, permissions, and an operations manual.
 
 ## 0. Reporting a security issue
 
@@ -85,25 +83,6 @@ Please report privately via GitHub Security Advisories: <https://github.com/zqs1
 | Implementation | `server/src/iprange.js`: IPv4/IPv6 + CIDR parsing and matching, IPv4-mapped IPv6 normalization, invalid entries ignored |
 | Source IP determination | By default, when the connection origin is local/private (including the Docker gateway and LAN reverse proxies), the first `X-Forwarded-For` address is used; public direct connections do not trust that header. To explicitly trust a proxy, set `CHECKQ_TRUST_PROXY=1`, `=0`, or a CIDR list; see `iprange.js` / `api.js clientIp` |
 
-## 7. Self-audit: issues found and fixed
-
-| # | Issue | Severity | Fix |
-|---|---|---|---|
-| 1 | `meta.plainHint` stored the initial password in plaintext | High | Removed; initial password printed only once in the startup log |
-| 2 | Single shared password (no identity, no individual revocation) | High | Upgraded to multi-user + roles + session revocation |
-| 3 | Password change did not clear sessions | High | Changed to "other devices immediately invalidated after a password change" |
-| 4 | `POST /api/logout` cleared **all** users' sessions | Medium | Now logs out only the current session; a separate "sign out all devices" action was added |
-| 5 | API Key stored in plaintext | Medium | Now stores only a sha256 digest plus a prefix display |
-| 6 | No 2FA | Medium | TOTP + recovery codes implemented |
-| 7 | No security headers / no CSRF protection | Medium | Added CSP/XFO/nosniff + same-origin Origin validation |
-| 8 | Username enumeration (different error text and response time) | Medium | Unified error text and scrypt still runs when the user does not exist |
-| 9 | Login failures rate-limited only by IP, bypassable | Low | Added account-level failure count and lockout |
-| 10 | Sessions had no expiry / idle timeout | Low | Absolute 7 days + idle 24 hours |
-| 11 | `verifyPwd` could throw on malformed hashes | Low | Safe fallback (dummy comparison then return false) |
-| 12 | No audit log | Low | Added auditing (login/password change/2FA/users/API Keys, etc., 500 entries retained) |
-| 13 | Password policy only 8 characters | Low | Raised to ≥10 characters + two character classes + weak-password list + no username inclusion |
-| 14 | Cookie `sameSite=lax` | Low | Changed to `strict` + `httpOnly` |
-
 ## 8. Comparison with qinglong / qiandao (2026-11 research)
 
 > Researched: `whyour/qinglong` (develop branch `back/api/user.ts`, `back/services/user.ts`, `back/shared/password.ts`, `src/pages/setting/security.tsx`) and `binux/qiandao` (`web/handlers/login.py`, `libs/mcrypto.py`).
@@ -162,17 +141,6 @@ API equivalents:
 | Current identity | GET | `/api/me` | — |
 | Enable 2FA | POST | `/api/system/2fa/enroll` → `/api/system/2fa/confirm` | `{ password }` → `{ code }` |
 | Disable 2FA | POST | `/api/system/2fa/disable` | `{ password, code }` |
-
-## 10. Remaining risks and recommendations (need your decision / external action)
-
-| Risk | Description | Recommendation |
-|---|---|---|
-| Plaintext HTTP transport | If deployed over plaintext HTTP directly, cookies and passwords are unencrypted on the wire | Put an HTTPS reverse proxy in front (self-signed or internal certificate) and add HSTS |
-| Single-machine JSON storage | `meta.json` stores only scrypt password hashes, and AI Keys / legacy API Keys are encrypted; but **possessing the file means offline brute-forcing of password hashes** | Restrict file permissions (600), encrypt `meta.json` or use a system keyring; keep the `data/` directory out of version control |
-| No Passkey / WebAuthn | Currently password + TOTP | A future version could add WebAuthn passwordless login |
-| No off-site backup | The `data/` directory is the only data source | Use "Settings → Backup" to export regularly and store encrypted copies elsewhere |
-| Audit log only on this machine | Can be modified by anyone with root | For serious scenarios, export to an external log system |
-| Sessions stored in memory | All sessions are invalidated after a container restart (re-login required) | This is a deliberate trade-off (no session persistence); for always-on use, switch to a persistent session table |
 
 ## 11. Operations manual
 
@@ -246,20 +214,6 @@ Other common operations:
 - Login logs do not record credentials; audit logs record only actions and accounts, not values;
 - Data directory file permissions tightened to `600` (`meta.json / flows.json / runs.json / templates.json / notifications.json`).
 
-### 12.3 Where we are stronger / weaker than the other two
-
-**Stronger**:
-1. Credentials encrypted at rest (AES-256-GCM) + authentication tag — qiandao uses AES-CBC (no authentication tag), qinglong uses plaintext;
-2. Default backups mask identified credentials and their known copies in ordinary variables, notes, and run summaries. Run summaries also use historical requests and responses for additional redaction, including old runs whose task no longer exists. Full backups require password re-verification and contain plaintext credentials.
-3. The key is independent of the user password (changing the password does not invalidate cookies) and can be injected from the environment (easier centralized management);
-4. The key file has 600 permissions and is not exposed in any interface.
-
-**Weaker / trade-offs**:
-1. No email verification or email recovery (no mail service);
-2. No 2FA QR code (avoids handing the TOTP secret to a third-party QR service);
-3. Task variables, notification channels, and HTTP node config with identified inline credentials support encryption at rest. Run history uses log redaction; history files may still retain unidentified values.
-4. Encryption happens at the application layer, so **disk backup/snapshot tools (e.g. NAS snapshots) still see ciphertext**, only decryptable with `.secret` — same as qiandao (key and ciphertext on the same machine).
-
 ### 12.4 Suggested follow-ups (optional)
 
 | Suggestion | Value | Cost |
@@ -270,9 +224,3 @@ Other common operations:
 | Extend encryption to response bodies in `runs.json` | Full-chain encryption at rest | Medium (large-file encryption overhead + harder searching) |
 | Move the key to a system keyring / KMS | Separate key from data | High (deployment-specific) |
 
-## 13. Self-tests
-
-```bash
-cd server && node test/auth.test.js     # 39 cases: login/2FA/sessions/user management/security headers/CSRF/audit
-cd server && for f in test/*.test.js; do node $f; done   # full suite, 272 cases
-```

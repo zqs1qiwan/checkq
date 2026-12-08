@@ -46,7 +46,7 @@ const I18N = {
     copy: '复制', copied: '已复制', copyFail: '复制失败', anchor: '本节永久链接',
     crumb: '文档', edit: '在 GitHub 编辑此页 ↗', toc: '本页目录',
     prev: '← 上一页', next: '下一页 →',
-    footAbout: '开源的可视化 HTTP 自动化流程引擎。本站只讲框架能力，不含具体签到脚本、站点规则或账号信息。',
+    footAbout: '开源可视化 HTTP 自动化流程引擎：积木式流程、独立调度、失败重试、12 种通知、REST API 与 MCP。',
     footProject: '项目', footDocs: '文档', footReleases: '版本发布', footSecurity: '安全说明', footLicense: 'MIT 许可证',
     footQuick: '快速开始', footApi: 'API 参考', footMcp: 'MCP 工具', footFaq: '常见问题', footChangelog: '更新日志',
     metaBuilt: ' · 生成于 ', metaFrom: ' · 由 ', metaAnd: ' 从 ', metaAnd2: ' 与内置页面生成',
@@ -54,7 +54,6 @@ const I18N = {
     calloutNOTE: '注意', calloutTIP: '提示', calloutWARNING: '小心', calloutIMPORTANT: '重要', calloutCAUTION: '小心',
     heroKicker: '开源 · 零依赖 · Docker 单容器', heroTitle: 'CheckQ 文档',
     heroLede: 'CheckQ 是一个<strong>可视化 HTTP 自动化流程引擎</strong>：把每天要做的签到、监控、定时请求，做成可编辑、可复用、可被外部程序驱动的流程。',
-    heroNote: '本站只讲<strong>框架能力</strong>与用法，<strong>不含任何具体签到脚本、站点规则、模板内容或账号信息</strong>。',
     heroQuick: '快速开始', heroTasks: '任务与流程', heroApi: 'API 与 MCP', heroGithub: 'GitHub 仓库',
     factVersion: '当前版本', factChannels: '通知渠道', factMcp: 'MCP 工具', factLicense: '许可证', factMcpVal: '22 个',
     docHome: 'CheckQ 文档 · 开源可视化 HTTP 自动化流程引擎', docSuffix: ' · CheckQ 文档',
@@ -72,7 +71,7 @@ const I18N = {
     copy: 'Copy', copied: 'Copied', copyFail: 'Copy failed', anchor: 'Link to this section',
     crumb: 'Docs', edit: 'Edit this page on GitHub ↗', toc: 'On this page',
     prev: '← Previous', next: 'Next →',
-    footAbout: 'Open-source visual HTTP automation engine. This site covers framework capabilities only — no sign-in scripts, site rules or account data.',
+    footAbout: 'Open-source visual HTTP automation engine: composable flows, independent scheduling, retries, 12 notification channels, REST API and MCP.',
     footProject: 'Project', footDocs: 'Docs', footReleases: 'Releases', footSecurity: 'Security', footLicense: 'MIT license',
     footQuick: 'Quick start', footApi: 'API reference', footMcp: 'MCP tools', footFaq: 'FAQ', footChangelog: 'Changelog',
     metaBuilt: ' · built ', metaFrom: ' · by ', metaAnd: ' from ', metaAnd2: ' and built-in pages',
@@ -80,7 +79,6 @@ const I18N = {
     calloutNOTE: 'Note', calloutTIP: 'Tip', calloutWARNING: 'Warning', calloutIMPORTANT: 'Important', calloutCAUTION: 'Caution',
     heroKicker: 'Open source · Zero dependencies · Single Docker container', heroTitle: 'CheckQ Docs',
     heroLede: 'CheckQ is a <strong>visual HTTP automation engine</strong>: turn daily sign-in, monitoring and scheduled requests into editable, reusable flows that external programs can drive.',
-    heroNote: 'This site covers <strong>framework capabilities</strong> and usage only. It contains <strong>no sign-in scripts, site rules, template content or account data</strong>.',
     heroQuick: 'Quick start', heroTasks: 'Tasks & flows', heroApi: 'API & MCP', heroGithub: 'GitHub',
     factVersion: 'Version', factChannels: 'Channels', factMcp: 'MCP tools', factLicense: 'License', factMcpVal: '22',
     docHome: 'CheckQ Docs · Visual HTTP automation engine', docSuffix: ' · CheckQ Docs',
@@ -319,7 +317,7 @@ const plainText = (md) => md
 const PAGES = [
   {
     file: 'index.md', title: '概览', group: '入门', blurb: 'CheckQ 能做什么', hero: true, src: 'wiki-src/index.md',
-    desc: 'CheckQ 是开源的可视化 HTTP 自动化流程引擎：积木式流程、点选生成逻辑、独立 cron 调度与失败重试、干净日志与 12 种通知、模板联动、REST API 与 MCP。本站只讲框架能力，不含具体签到脚本。',
+    desc: 'CheckQ 是开源的可视化 HTTP 自动化流程引擎：积木式流程、点选生成逻辑、独立 cron 调度与失败重试、干净日志与 12 种通知、模板联动、REST API 与 MCP。',
   },
   {
     file: 'quickstart.md', title: '快速开始', group: '入门', blurb: '3 步跑通第一个任务', src: 'wiki-src/quickstart.md',
@@ -358,7 +356,7 @@ const PAGES = [
     desc: '把 CheckQ 交给外部 Agent：如何生成受限 API Key、MCP 与 REST 两种接入方式对比、权限边界与安全建议。',
   },
   {
-    file: 'reference-security.md', title: '安全说明', group: '参考', blurb: '威胁与防护全表', src: 'SECURITY.md',
+    file: 'reference-security.md', title: '安全说明', group: '参考', blurb: '账号、密钥与凭据保护', src: 'wiki-src/reference-security.md',
     desc: 'CheckQ 安全模型与威胁清单：凭据加密、会话、API Key、网络暴露、备份与审计的防护措施与运维建议。',
   },
   {
@@ -374,7 +372,7 @@ const PAGES = [
 // 英文页面元数据（file 与中文一致；英文 markdown 源来自 docs/wiki-src-en/）
 const PAGES_EN = [
   { file: 'index.md', title: 'Overview', group: 'Get started', blurb: 'What CheckQ does', src: 'wiki-src-en/index.md', hero: true,
-    desc: 'CheckQ is an open-source visual HTTP automation engine: composable flows, point-and-click logic generation, independent cron scheduling with retries, clean logs and 12 notification channels, template linking, REST API and MCP. This site covers framework capabilities only — no specific sign-in scripts.' },
+    desc: 'CheckQ is an open-source visual HTTP automation engine: composable flows, point-and-click logic generation, independent cron scheduling with retries, clean logs and 12 notification channels, template linking, REST API and MCP.' },
   { file: 'quickstart.md', title: 'Quick start', group: 'Get started', blurb: 'Your first task in 3 steps', src: 'wiki-src-en/quickstart.md',
     desc: 'Get your first CheckQ task running in three steps: create, run once, then set scheduling and retries. Also covers notifications, templates and external Agent access.' },
   { file: 'tasks.md', title: 'Tasks & flows', group: 'Usage', blurb: 'Nodes, variables, groups, scheduling, retries', src: 'wiki-src-en/tasks.md',
@@ -768,7 +766,7 @@ html[data-mode='light'] .skip-link { color: #f5ffff; }
 }
 .topbar-title { color: var(--muted); font-size: 13px; padding-left: 10px; border-left: 1px solid var(--border); }
 .topbar-links { margin-left: auto; display: flex; gap: 4px; }
-.tb-link { padding: 5px 9px; border-radius: 7px; font-size: 13px; color: var(--text); }
+.tb-link { display:inline-flex; align-items:center; justify-content:center; width:72px; padding: 5px 0; border-radius: 7px; font-size: 13px; color: var(--text); white-space: nowrap; }
 .tb-link:hover { background: var(--panel2); text-decoration: none; color: var(--accent); }
 .theme-toggle { margin-left: 2px; }
 .lang-toggle {
@@ -902,6 +900,7 @@ h1:hover .h-anchor, h2:hover .h-anchor, h3:hover .h-anchor, .h-anchor:focus-visi
 .copy-btn {
   border: 1px solid var(--border); background: var(--panel); color: var(--text);
   border-radius: 6px; font-size: 11.5px; padding: 2px 8px; cursor: pointer;
+  min-width: 52px; text-align: center;
   transition: color .12s ease, border-color .12s ease;
 }
 .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
@@ -1403,7 +1402,6 @@ function heroHtml(B, L) {
   <p class="hero-kicker">${T.heroKicker}</p>
   <h1 id="hero-title">${T.heroTitle}</h1>
   <p class="hero-lede">${T.heroLede}</p>
-  <p class="hero-note">${T.heroNote}</p>
   <div class="hero-actions">
     <a class="btn btn-primary" href="${L}quickstart.html">${T.heroQuick}</a>
     <a class="btn" href="${L}tasks.html">${T.heroTasks}</a>
@@ -1570,7 +1568,7 @@ ${ogUrl}
 <meta name="twitter:image" content="${SITE}assets/social-preview.png" />
 <link rel="icon" href="${B}assets/brand/checkq-mark.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="${B}assets/brand/apple-touch-icon.png" />
-<link rel="stylesheet" href="${B}assets/style.css" />
+<link rel="stylesheet" href="${B}assets/style.css?v=${VERSION}" />
 <link rel="sitemap" type="application/xml" href="${SITE}sitemap.xml" />
 ${structured}
 <script>${THEME_JS}</script>
@@ -1657,7 +1655,7 @@ ${opts.pager === false ? '' : pagerHtml(file, L)}
     </footer>
   </main>
 </div>
-<script src="${B}assets/site.js" defer></script>
+<script src="${B}assets/site.js?v=${VERSION}" defer></script>
 </body>
 </html>
 `;

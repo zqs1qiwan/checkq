@@ -30,7 +30,7 @@ data-i18n-copy="复制" data-i18n-copied="已复制" data-i18n-copyFail="复制�
 <meta name="twitter:image" content="https://zqs1qiwan.github.io/checkq/assets/social-preview.png" />
 <link rel="icon" href="./assets/brand/checkq-mark.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="./assets/brand/apple-touch-icon.png" />
-<link rel="stylesheet" href="./assets/style.css" />
+<link rel="stylesheet" href="./assets/style.css?v=0.6.6" />
 <link rel="sitemap" type="application/xml" href="https://zqs1qiwan.github.io/checkq/sitemap.xml" />
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://zqs1qiwan.github.io/checkq/#website","url":"https://zqs1qiwan.github.io/checkq/","name":"CheckQ 文档","inLanguage":"zh-CN","description":"CheckQ 是开源的可视化 HTTP 自动化流程引擎：积木式流程、调度与失败重试、日志与通知、模板联动、REST API 与 MCP。","publisher":{"@type":"Organization","name":"CheckQ","url":"https://github.com/zqs1qiwan/checkq","logo":{"@type":"ImageObject","url":"https://zqs1qiwan.github.io/checkq/assets/brand/checkq-mark.svg","width":120,"height":120}}},{"@type":"TechArticle","@id":"https://zqs1qiwan.github.io/checkq/security.html#article","headline":"账号与安全","name":"账号与安全","description":"CheckQ 账号与安全：多用户与角色、TOTP 两步验证与恢复码、会话与 API Key 作用域、IP 允许名单与黑名单、AES-256-GCM 凭据加密与 Web 加固。","url":"https://zqs1qiwan.github.io/checkq/security.html","mainEntityOfPage":"https://zqs1qiwan.github.io/checkq/security.html","inLanguage":"zh-CN","dateModified":"2026-12-08","isPartOf":{"@id":"https://zqs1qiwan.github.io/checkq/#website"},"image":"https://zqs1qiwan.github.io/checkq/assets/social-preview.png","publisher":{"@type":"Organization","name":"CheckQ 文档","url":"https://github.com/zqs1qiwan/checkq"}}]}</script>
 <script>(function(){try{var k='checkq-wiki-theme';var s=window.localStorage.getItem(k);var m=(s==='light'||s==='dark')?s:'dark';document.documentElement.setAttribute('data-mode',m);}catch(e){}document.documentElement.classList.add('js');})();</script>
@@ -81,14 +81,13 @@ data-i18n-copy="复制" data-i18n-copied="已复制" data-i18n-copyFail="复制�
 <a class="sidenav-subitem" href="#7-凭据加密" data-sec="7-凭据加密">7. 凭据加密</a>
 <a class="sidenav-subitem" href="#8-审计" data-sec="8-审计">8. 审计</a>
 <a class="sidenav-subitem" href="#9-web-加固" data-sec="9-web-加固">9. Web 加固</a>
-<a class="sidenav-subitem" href="#10-已知风险与取舍" data-sec="10-已知风险与取舍">10. 已知风险与取舍</a>
 <a class="sidenav-subitem" href="#11-加固清单" data-sec="11-加固清单">11. 加固清单</a></div>
 <a class="nav-link" href="./deploy.html">部署与备份<em>Docker、数据目录、备份恢复</em></a>
 <p class="nav-group">参考</p><a class="nav-link" href="./api.html">API 与 MCP<em>给外部程序 / Agent 用的接口</em></a>
 <a class="nav-link" href="./reference-api.html">API 参考<em>全部端点</em></a>
 <a class="nav-link" href="./reference-mcp.html">MCP 工具<em>工具清单与接入</em></a>
 <a class="nav-link" href="./reference-agent.html">Agent 接入指南<em>给外部 Agent 什么</em></a>
-<a class="nav-link" href="./reference-security.html">安全说明<em>威胁与防护全表</em></a>
+<a class="nav-link" href="./reference-security.html">安全说明<em>账号、密钥与凭据保护</em></a>
 <p class="nav-group">更多</p><a class="nav-link" href="./faq.html">常见问题<em>排障速查</em></a>
 <a class="nav-link" href="./changelog.html">更新日志<em>新功能与修复</em></a>
       </nav>
@@ -127,8 +126,6 @@ data-i18n-copy="复制" data-i18n-copied="已复制" data-i18n-copyFail="复制�
 <div class="table-wrap"><table><thead><tr><th>项</th><th>事实</th></tr></thead><tbody><tr><td data-label="项">存储</td><td data-label="事实"><code>meta.audit</code>，最多 500 条，最新在前</td></tr><tr><td data-label="项">内容</td><td data-label="事实">时间、动作、详情（≤300 字符）、操作者</td></tr><tr><td data-label="项">典型动作</td><td data-label="事实">登录成功 / 失败、2FA 失败、改密、用户增删改、API Key、IP 规则、AI 配置、完整备份、每日通知</td></tr><tr><td data-label="项">查看</td><td data-label="事实"><code>GET /api/system/audit</code>，仅管理员，默认 100 条</td></tr><tr><td data-label="项">边界</td><td data-label="事实">只记动作与账号，不记值</td></tr></tbody></table></div>
 <h2 id="9-web-加固">9. Web 加固<a class="h-anchor" href="#9-web-加固" aria-label="本节永久链接">#</a></h2>
 <div class="table-wrap"><table><thead><tr><th>项</th><th>事实</th></tr></thead><tbody><tr><td data-label="项">响应头</td><td data-label="事实"><code>nosniff</code>、<code>X-Frame-Options: DENY</code>、<code>Referrer-Policy: same-origin</code>、<code>Permissions-Policy</code> 关闭定位 / 麦克风 / 摄像头</td></tr><tr><td data-label="项">CSP</td><td data-label="事实"><code>default-src &#39;self&#39;</code>；脚本仅 self；<code>frame-ancestors &#39;none&#39;</code></td></tr><tr><td data-label="项">COOP</td><td data-label="事实"><code>same-origin</code>，仅 HTTPS 或 localhost 发送</td></tr><tr><td data-label="项">CSRF</td><td data-label="事实">写操作校验 Origin 与 Host 同源；跨站 403</td></tr><tr><td data-label="项">Cookie</td><td data-label="事实"><code>httpOnly</code> + <code>SameSite=Strict</code></td></tr><tr><td data-label="项">注入面</td><td data-label="事实">模板表达式走白名单函数 + jexl，不用 eval</td></tr><tr><td data-label="项">登录限流</td><td data-label="事实">IP：10 分钟 5 次失败 → 429；账号：连续 8 次失败锁定 15 分钟</td></tr></tbody></table></div>
-<h2 id="10-已知风险与取舍">10. 已知风险与取舍<a class="h-anchor" href="#10-已知风险与取舍" aria-label="本节永久链接">#</a></h2>
-<div class="table-wrap"><table><thead><tr><th>风险</th><th>说明</th></tr></thead><tbody><tr><td data-label="风险">明文 HTTP</td><td data-label="说明">直接 HTTP 部署时 Cookie / 密码在链路上明文；必须前置 HTTPS</td></tr><tr><td data-label="风险">单机 JSON</td><td data-label="说明">拿到 <code>meta.json</code> 可离线爆破密码哈希；建议 600 权限、加密、不进版本库</td></tr><tr><td data-label="风险">无 Passkey</td><td data-label="说明">只有密码 + TOTP</td></tr><tr><td data-label="风险">无异地备份</td><td data-label="说明"><code>data/</code> 是唯一数据源</td></tr><tr><td data-label="风险">审计本机</td><td data-label="说明">有 root 可改</td></tr><tr><td data-label="风险">会话内存</td><td data-label="说明">重启失效（刻意取舍）</td></tr><tr><td data-label="风险">容器 root</td><td data-label="说明">Dockerfile 仍以 root 运行</td></tr><tr><td data-label="风险">无邮箱找回</td><td data-label="说明">忘记密码靠管理员重置或容器内改 <code>meta.json</code></td></tr></tbody></table></div>
 <h2 id="11-加固清单">11. 加固清单<a class="h-anchor" href="#11-加固清单" aria-label="本节永久链接">#</a></h2>
 <ul><li>公网访问：HTTPS 反代 + HSTS；不要直接暴露 8888。</li><li>管理员：强密码 + TOTP；恢复码离线保存。</li><li>API Key：最小作用域、限定任务范围、设置回收日期与 IP 名单。</li><li>数据：<code>data/</code> 权限 600；<code>.secret</code> 与 JSON 一起冷备。</li><li>网络：只开必要端口；Docker 不要用 <code>--network host</code> 暴露到公网。</li><li>审计：定期看登录失败、Key 使用与备份记录。</li></ul>
     </article>
@@ -139,7 +136,7 @@ data-i18n-copy="复制" data-i18n-copied="已复制" data-i18n-copyFail="复制�
       <div class="foot-grid">
         <div class="foot-about">
           <a class="foot-logo" href="./index.html"><img src="./assets/brand/checkq-mark.svg" width="22" height="22" alt="" /><span>Check<em>Q</em></span></a>
-          <p>开源的可视化 HTTP 自动化流程引擎。本站只讲框架能力，不含具体签到脚本、站点规则或账号信息。</p>
+          <p>开源可视化 HTTP 自动化流程引擎：积木式流程、独立调度、失败重试、12 种通知、REST API 与 MCP。</p>
         </div>
         <div class="foot-links">
           <p class="foot-title">项目</p>
@@ -163,12 +160,12 @@ data-i18n-copy="复制" data-i18n-copied="已复制" data-i18n-copyFail="复制�
         </div>
       </div>
       <div class="foot-meta">
-        <p>v0.6.6 · 生成于 2026-12-08 07:21 UTC · 由 <code>tools/build-wiki.cjs</code> 从 <code>docs/</code> 与内置页面生成</p>
+        <p>v0.6.6 · 生成于 2026-12-08 07:47 UTC · 由 <code>tools/build-wiki.cjs</code> 从 <code>docs/</code> 与内置页面生成</p>
         <p><a class="to-top" href="#top">↑ 返回顶部</a></p>
       </div>
     </footer>
   </main>
 </div>
-<script src="./assets/site.js" defer></script>
+<script src="./assets/site.js?v=0.6.6" defer></script>
 </body>
 </html>
